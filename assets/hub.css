@@ -94,3 +94,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 36px}
 .sun{transform-box:fill-box;transform-origin:center;animation:sunp 6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .dhead .shade{background:linear-gradient(180deg,rgba(18,16,70,.35),rgba(18,16,70,.8))}
+.upd{text-align:center;color:var(--mute);font-size:13px;font-weight:600;margin:18px 0 0}
+.hero .art,.hero .photo,.hero .shade,.dhead .art,.dhead .photo,.dhead .shade,.mart svg,.mart img{top:0;left:0;right:0;bottom:0}
+@supports not (aspect-ratio:1){.mart{height:0;padding-top:62.5%}}
+.dhead{min-height:240px}.dhead .art svg{min-height:240px}

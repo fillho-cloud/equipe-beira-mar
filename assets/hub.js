@@ -6,7 +6,7 @@ function open(d){
  var h=new Date().getHours(),g=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  document.getElementById('gate').remove();
  var hi=document.getElementById('hi');hi.hidden=false;document.getElementById('greet').textContent=g+', equipe! 🌴';
- chips(d);document.getElementById('mods').hidden=false;
+ chips(d);if(d.upd)document.getElementById('upd').textContent=d.upd;document.getElementById('mods').hidden=false;
  var ft=document.getElementById('foot');if(ft)ft.hidden=false;
  document.getElementById('sair').addEventListener('click',function(){HUBOUT();location.replace(location.pathname+'?sair='+Date.now())});
 }
