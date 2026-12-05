@@ -1,0 +1,8 @@
+Fotos da Beira Mar (opcionais)
+Coloque aqui fotos com estes nomes exatos (JPG, ate ~300 KB cada). Quando existirem, aparecem sozinhas por cima das ilustracoes.
+  hero.jpg                    -> foto grande da pagina inicial (paisagem, horizontal)
+  polo-artesanal.jpg          -> cartao do Polo Artesanal (16:10)
+  permissionario-legal.jpg    -> cartao do Permissionario Legal (16:10)
+  check-in-seguro.jpg         -> cartao do Check-in Seguro (16:10)
+  documentos.jpg              -> cartao e topo da pagina de Documentos
+Use apenas fotos com licenca livre (Unsplash, Pexels, Wikimedia Commons) ou suas.

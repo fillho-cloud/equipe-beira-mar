@@ -1,0 +1,30 @@
+(async function(){
+var MIME={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ods:'application/vnd.oasis.opendocument.spreadsheet',md:'text/markdown;charset=utf-8'};
+var key,esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var ck={};try{ck=JSON.parse(localStorage.getItem('bm-pend')||'{}')}catch(_){}
+function render(d){
+ document.getElementById('lockwrap').remove();document.getElementById('docs').hidden=false;
+ var gh='';d.grupos.forEach(function(g){
+  gh+='<section class="sec" style="--c:'+g.cor+'"><h2><i></i>'+esc(g.titulo)+'</h2><div class="flist">';
+  g.arquivos.forEach(function(a){gh+='<div class="file" style="--c:'+g.cor+'"><div class="ext">'+a.tipo.toUpperCase()+'</div><div class="finfo"><b>'+esc(a.nome)+'</b><span>'+esc(a.desc)+' · '+esc(a.tam)+'</span></div><button class="fbtn" data-id="'+a.id+'" data-t="'+a.tipo+'" data-n="'+esc(a.nome)+'">'+(a.tipo==='pdf'?'Abrir':'Baixar')+'</button></div>'});
+  gh+='</div></section>'});
+ document.getElementById('files').innerHTML=gh;
+ var ph='';d.pendencias.forEach(function(g){ph+='<h3>'+esc(g.titulo)+'</h3>';g.itens.forEach(function(it){var id=g.id+'-'+it.k;ph+='<label><input type="checkbox" data-k="'+id+'"'+(ck[id]?' checked':'')+'><span>'+it.t+'</span></label>'})});
+ document.getElementById('pend').innerHTML=ph;
+ document.getElementById('pend').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('bm-pend',JSON.stringify(ck))}catch(_){}});
+ document.getElementById('files').addEventListener('click',async function(e){var b=e.target.closest('.fbtn');if(!b)return;
+  var old=b.textContent;b.disabled=true;b.textContent='Abrindo…';
+  try{var r=await fetch('files/'+b.dataset.id+'.bin');var buf=new Uint8Array(await r.arrayBuffer());
+   var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+   var t=b.dataset.t,blob=new Blob([pt],{type:MIME[t]||'application/octet-stream'}),url=URL.createObjectURL(blob);
+   if(t==='pdf'){var w=window.open(url,'_blank');if(!w)location.href=url}
+   else{var a=document.createElement('a');a.href=url;a.download=b.dataset.n;document.body.appendChild(a);a.click();a.remove()}
+   setTimeout(function(){URL.revokeObjectURL(url)},60000)}
+  catch(err){alert('Não consegui abrir o arquivo. Tente de novo.')}
+  b.disabled=false;b.textContent=old});
+ document.getElementById('sair').addEventListener('click',function(){HUBOUT();location.replace('index.html')});
+}
+async function tryPw(p){key=await BM.key(p,DOCS.s,DOCS.n);var d=await BM.open(DOCS,key);render(d);return true}
+var s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
+BM.wire(tryPw);
+})();
