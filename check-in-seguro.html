@@ -457,6 +457,6 @@ function start(){
   const sb=$('sbar');window.addEventListener('scroll',()=>sb.classList.toggle('stuck',window.scrollY>60),{passive:true});
 }
 </script>
-<style>.hubback{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;background:#3a3fb5;color:#fff!important;text-decoration:none;font:800 14px Figtree,system-ui,sans-serif;padding:10px 16px;border-radius:99px;box-shadow:0 8px 20px -6px rgba(20,20,80,.6)}</style><a class="hubback" href="index.html">← Início</a>
+<style>body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}.hubback{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;display:grid;place-items:center;background:#3a3fb5;color:#fff!important;text-decoration:none;border-radius:50%;box-shadow:0 8px 20px -6px rgba(20,20,80,.6);opacity:.94}.hubback svg{width:22px;height:22px}</style><a class="hubback" href="index.html" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg></a>
 </body>
 </html>

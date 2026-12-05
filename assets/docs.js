@@ -13,14 +13,14 @@ function render(d){
  document.getElementById('pend').innerHTML=ph;
  document.getElementById('pend').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('bm-pend',JSON.stringify(ck))}catch(_){}});
  document.getElementById('files').addEventListener('click',async function(e){var b=e.target.closest('.fbtn');if(!b)return;
-  var old=b.textContent;b.disabled=true;b.textContent='Abrindo…';
+  var old=b.textContent,w=null;b.disabled=true;b.textContent='Abrindo…';if(b.dataset.t==='pdf'){try{w=window.open('','_blank')}catch(_){}}
   try{var r=await fetch('files/'+b.dataset.id+'.bin');var buf=new Uint8Array(await r.arrayBuffer());
    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
    var t=b.dataset.t,blob=new Blob([pt],{type:MIME[t]||'application/octet-stream'}),url=URL.createObjectURL(blob);
-   if(t==='pdf'){var w=window.open(url,'_blank');if(!w)location.href=url}
+   if(t==='pdf'){if(w){w.location.href=url}else{location.href=url}}
    else{var a=document.createElement('a');a.href=url;a.download=b.dataset.n;document.body.appendChild(a);a.click();a.remove()}
    setTimeout(function(){URL.revokeObjectURL(url)},60000)}
-  catch(err){alert('Não consegui abrir o arquivo. Tente de novo.')}
+  catch(err){if(w)try{w.close()}catch(_){}alert('Não consegui abrir o arquivo. Tente de novo.')}
   b.disabled=false;b.textContent=old});
  document.getElementById('sair').addEventListener('click',function(){HUBOUT();location.replace('index.html')});
 }
