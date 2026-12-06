@@ -98,3 +98,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 36px}
 .hero .art,.hero .photo,.hero .shade,.dhead .art,.dhead .photo,.dhead .shade,.mart svg,.mart img{top:0;left:0;right:0;bottom:0}
 @supports not (aspect-ratio:1){.mart{height:0;padding-top:62.5%}}
 .dhead{min-height:240px}.dhead .art svg{min-height:240px}
+/* caixas mais destacadas no tema escuro (celular) */
+@media (prefers-color-scheme:dark){
+:root{--bg:#0c0a24;--surface:#231e5e;--line:#4b44a8}
+.mod{border:2px solid #5a52c4;border-color:color-mix(in srgb,var(--c) 55%,#5a52c4);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 26px -6px color-mix(in srgb,var(--c) 45%,transparent),0 18px 36px -18px #000}
+.mod .mbody{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0))}
+.file,.pend{border:1.5px solid #4b44a8;box-shadow:0 8px 20px -12px #000}
+.file{border-color:color-mix(in srgb,var(--c) 45%,#4b44a8)}
+.mbody p{color:#c3bdf0}
+}
