@@ -101,3 +101,4 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 36px}
 
 .mod{border:1px solid #e3d6c3}
 .mod{border:2px solid #c9b394}.file,.pend{border:2px solid #c9b394}.pend label{border-top:1px dashed #d8c7ac}
+.mod:nth-child(5){animation-delay:.32s}
