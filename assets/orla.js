@@ -22,7 +22,7 @@ function stats(){
   var h='',tot=D.R.length,ca=0,cl=0;D.R.forEach(function(r){if(r.pl)ca++;if(r.al&&r.al.length)cl++});
   var cards=[{k:'*',n:'Todos',c:'#3a3fb5',v:tot,s:'permissionários'}].concat(D.G.map(function(g){return{k:g.k,n:g.nome,c:g.cor,v:D.R.filter(function(r){return r.g===g.k}).length,s:g.curto}}))
    .concat([{k:'@autos',n:'Com autos',c:'#d32f2f',v:ca,s:'na Op. Permissionário Legal'},{k:'@alerta',n:'Com alerta',c:'#e0a106',v:cl,s:'divergência no processo'}]);
-  cards.forEach(function(x){h+='<button class="st" role="radio" aria-checked="'+(x.k===flt)+'" data-k="'+esc(x.k)+'" style="--c:'+x.c+'"><b>'+x.v+'</b><span>'+esc(x.n)+'</span>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</button>'});
+  cards.forEach(function(x){h+='<button class="st" role="radio" aria-checked="'+(x.k===flt)+'" data-k="'+esc(x.k)+'" style="--c:'+x.c+'"><span>'+esc(x.n)+'</span><b>'+x.v+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</button>'});
   $('stats').innerHTML=h;
 }
 function rowSub(r){
