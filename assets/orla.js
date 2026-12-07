@@ -12,7 +12,7 @@ function match(r){
   if(!q)return true;
   var Q=nrm(q).trim(); if(!Q)return true;
   var dq=dig(Q);
-  if(/^[ABLEMC]\d{1,2}$/.test(Q.replace(/\s/g,''))){var c=Q.replace(/\s/g,'');return (r.pos&&r.pos.split('· ')[1]===c)||nrm(r.tpu).replace(/\s/g,'')===c||nrm(r.tpu).split(/,\s*/).indexOf(c)>=0}
+  if(/^[ABLEMC]\d{1,2}$/.test(Q.replace(/\s/g,''))){var c=Q.replace(/\s/g,'');return (r.pos&&r.pos.split('· ')[1].replace('ponto ','')===c)||nrm(r.tpu).replace(/\s/g,'')===c||nrm(r.tpu).split(/,\s*/).indexOf(c)>=0}
   var mb=Q.match(/^BOX\s*(\d+)$/); if(mb)return r.g==='Mercado dos Peixes'&&dig(r.tpu)===String(+mb[1]);
   if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return r.d.indexOf(dq)>=0||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq);
   var toks=Q.split(/\s+/),N=nrm(r.n);
@@ -28,8 +28,8 @@ function stats(){
 function rowSub(r){
   var g=G(r.g),a=[];
   a.push(g.nome);
+  if(r.tpu)a.push((/^(Box|Posição|[A-Z]\d)/.test(r.tpu)?'':'TPU nº ')+r.tpu);
   if(r.pos)a.push(r.pos);
-  if(r.tpu)a.push((/^(Box|Posição|[A-Z]\d)/.test(r.tpu)?'':'TPU ')+r.tpu);
   if(r.tip&&r.tip!=='BOX'&&r.tip!=='GALERIA'&&r.tip!=='ITINERANTE'&&r.tip!=='PACOTE TURÍSTICO')a.push(title(r.tip));
   return a.join(' · ');
 }
@@ -39,7 +39,7 @@ function detail(r,i){
   h+='<dt>Processo</dt><dd>'+esc(r.p||'—')+'</dd>';
   if(r.tpu)h+='<dt>'+(r.g==='Mercado dos Peixes'?'Box':r.g==='Galeria de Artes'?'Posição':r.g==='Quiosques'?'Quiosque':'Nº TPU')+'</dt><dd>'+esc(r.tpu.replace(/^(Box|Posição) /,''))+'</dd>';
   if(r.tip)h+='<dt>Tipo</dt><dd>'+esc(title(r.tip))+'</dd>';
-  if(r.pos)h+='<dt>No croqui</dt><dd>'+esc(r.pos)+'</dd>';
+  if(r.pos)h+='<dt>Ilha e ponto</dt><dd>'+esc(r.pos)+'</dd>';
   h+='<dt>Local</dt><dd>'+esc(g.local)+'</dd>';
   if(r.tb)h+='<dt>Também em</dt><dd>'+esc(r.tb.join('; '))+'</dd>';
   h+='</dl>';
