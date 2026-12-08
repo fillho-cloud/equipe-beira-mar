@@ -13,7 +13,7 @@ async function imp(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false
 async function dec(k,e){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.i)},k,u8(e.c))}
 /* senha de gestão (erasmo-…/aline-…): abre o cofre e devolve a senha da equipe; qualquer outra senha volta igual */
 window.HUBTRY=async function(p){p=String(p||'').trim();if(p in memo){return memo[p]}var r=p;pend=null;
- if(window.BMG&&/^(erasmo|aline)-/i.test(p)){var q=p.toLowerCase();for(var i=0;i<BMG.w.length;i++){try{var w=BMG.w[i];
+ if(window.BMG&&p){var q=p;for(var i=0;i<BMG.w.length;i++){try{var w=BMG.w[i];
   var raw=await dec(await kek(q,w.s,BMG.n),w);var kg=await imp(raw);r=new TextDecoder().decode(await dec(kg,BMG.t));pend=b64(raw);break}catch(e){}}}
  memo[p]=r;return r};
 window.HUBGKEY=async function(){var g=HUBG();if(!g||!window.BMG)return null;try{return await imp(u8(g))}catch(e){return null}};
