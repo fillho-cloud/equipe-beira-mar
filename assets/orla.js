@@ -14,7 +14,7 @@ function match(r){
   var dq=dig(Q);
   if(/^[ABLEMC]\d{1,2}$/.test(Q.replace(/\s/g,''))){var c=Q.replace(/\s/g,'');return (r.pos&&r.pos.split('· ')[1].replace('ponto ','')===c)||nrm(r.tpu).replace(/\s/g,'')===c||nrm(r.tpu).split(/,\s*/).indexOf(c)>=0}
   var mb=Q.match(/^BOX\s*(\d+)$/); if(mb)return r.g==='Mercado dos Peixes'&&dig(r.tpu)===String(+mb[1]);
-  if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return r.d.indexOf(dq)>=0||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq);
+  if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return HUBCPF(r.d,dq)||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq);
   var toks=Q.split(/\s+/),N=nrm(r.n);
   return toks.every(function(t){return N.indexOf(t)>=0});
 }
@@ -96,7 +96,7 @@ function start(d){
   window.addEventListener('resize',function(){if($('vw').classList.contains('on'))fit()});
   $('sair').addEventListener('click',function(){HUBOUT();location.replace('index.html')});
 }
-async function tryPw(p){key=await BM.key(p,ORLA.s,ORLA.n);var d=await BM.open(ORLA,key);start(d);return true}
+async function tryPw(p){key=await BM.key(p,ORLA.s,ORLA.n);var d=await BM.open(ORLA,key);d=await HUBFULL('orla',d);start(d);return true}
 var s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
 BM.wire(tryPw);
 })();

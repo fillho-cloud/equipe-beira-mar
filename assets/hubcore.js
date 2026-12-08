@@ -11,7 +11,7 @@ window.BM={
   eye.addEventListener('click',function(){var on=eye.getAttribute('aria-pressed')!=='true';eye.setAttribute('aria-pressed',String(on));pw.type=on?'text':'password';pw.focus({preventScroll:true})});
   if(!window.crypto||!crypto.subtle){msg.textContent='Este navegador não abre a página. Use Chrome ou Safari atualizados.';go.disabled=true;return}
   f.addEventListener('submit',async function(e){e.preventDefault();msg.textContent='';go.disabled=true;go.textContent='Abrindo…';
-   var p=pw.value.trim(),ok=false,keep=rem.checked;try{ok=await onPw(p)}catch(_){ok=false}
+   var p=pw.value.trim(),ok=false,keep=rem.checked;try{p=await HUBTRY(p);ok=await onPw(p)}catch(_){ok=false}
    if(ok){HUBSET(p,keep)}
    else{msg.textContent='Senha incorreta. Confira e tente de novo.';go.disabled=false;go.textContent='Entrar';pw.select()}});
   if(matchMedia('(hover:hover)').matches)pw.focus();
