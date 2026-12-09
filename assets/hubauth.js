@@ -24,7 +24,7 @@ function badge(){if(document.getElementById('gbadge'))return;var b=document.crea
 /* devolve os CPFs completos (só com a chave de gestão nesta sessão) */
 window.HUBFULL=async function(mod,p){var o=await HUBOV();if(!o)return p;try{
  if(mod==='perm'){p.forEach(function(x,i){if(o.perm[i])x.d=o.perm[i]})}
- else if(mod==='polo'){for(var a in o.polo){if(p.F[a])p.F[a][2]=o.polo[a]}}
+ else if(mod==='polo'){for(var a in o.polo){if(p.F[a])p.F[a][2]=o.polo[a]}(p.N||[]).forEach(function(x){if(o.polon&&o.polon[x.a])x.doc=o.polon[x.a]})}
  else if(mod==='orla'){p.R.forEach(function(r,i){var v=o.orla[i];if(v){r.d=v[0];r.cpf=v[1]}});if(o.inc)p.inc=o.inc}
  if(mod==='perm'&&o.permobs){p.forEach(function(x,i){(o.permobs[i]||[]).forEach(function(t,j){if(t!=null&&x.A[j])x.A[j].obs=t})})}
 }catch(e){}if(document.body)badge();else addEventListener('DOMContentLoaded',badge);return p};
