@@ -139,7 +139,7 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
 
   <div class="bar"><div class="search" role="search">
     <label for="q">CPF<br>NOME</label>
-    <input id="q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="CPF ou nome" aria-describedby="hint">
+    <input id="q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="CPF, nome ou nome fantasia" aria-describedby="hint">
     <button class="clear" id="clr" type="button" aria-label="Limpar busca">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -187,7 +187,7 @@ const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().re
 const fmtCpf=d=>d.length===11?d.replace(/(.{3})(.{3})(.{3})(.{2})/,"$1.$2.$3-$4"):d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5"):d;
 const fmtAuto=a=>a.replace(/(\d{3})$/,".$1")+"-A";
 const FZURL=p=>`https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/processo/${p}/detalhe`;
-P.forEach((p,i)=>{p.i=i;p.N=norm(p.n);p.k=p.A.map(a=>ST[a.s][1]).reduce((x,y)=>RANK[y]>RANK[x]?y:x,"mute");p.rein=p.A.some(a=>a.rein);p.tr=[...new Set(p.A.map(a=>a.tr))]});
+P.forEach((p,i)=>{p.i=i;p.N=norm(p.n);p.k=p.A.map(a=>ST[a.s][1]).reduce((x,y)=>RANK[y]>RANK[x]?y:x,"mute");p.rein=p.A.some(a=>a.rein);p.tr=[...new Set(p.A.map(a=>a.tr))];p.NF=[...new Set(p.A.map(a=>(a.nf||"").trim()).filter(Boolean))];p.F=norm(p.NF.join(" "))});
 const q=$("q"),clr=$("clr"),out=$("out"),cardEl=$("card");
 const TOUCH=matchMedia("(hover:none),(pointer:coarse)").matches;
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
@@ -214,7 +214,8 @@ function search(v){
   }
   if(t.replace(/[^A-Z]/g,"").length<2)return [];
   const ws=t.split(" ");
-  return P.filter(p=>ws.every(w=>p.N.split(" ").some(x=>x.startsWith(w)))||p.N.includes(t));
+  const wm=S=>!!S&&(ws.every(w=>S.split(" ").some(x=>x.startsWith(w)))||S.includes(t));
+  return P.filter(p=>wm(p.N)||wm(p.F));
 }
 function hl(name,v){
   const t=norm(v);if(!t||/^\d/.test(t))return esc(name);
@@ -226,7 +227,7 @@ function hlDoc(d,v){const dg=v.replace(/\D/g,"");const f=fmtCpf(d);if(dg.length<
 
 function rowHtml(p,v,sel){
   const tags=[...new Set(p.A.map(a=>a.s))].map(s=>`<span class="tag k-${ST[s][1]}">${esc(ST[s][0])}</span>`).join("");
-  return `<button type="button" class="prow k-${p.k}${sel?" on":""}" data-p="${p.i}"><span class="nm">${hl(p.n,v||"")}</span><span class="mt">${p.d?hlDoc(p.d,v||""):"sem CPF"} · ${p.A.map(a=>fmtAuto(a.a)).join(", ")}</span><span class="tg">${tags}</span></button>`;
+  return `<button type="button" class="prow k-${p.k}${sel?" on":""}" data-p="${p.i}"><span class="nm">${hl(p.n,v||"")}</span>${p.NF.length?`<span class="mt">🏪 ${hl(p.NF.join(" · "),v||"")}</span>`:""}<span class="mt">${p.d?hlDoc(p.d,v||""):"sem CPF"} · ${p.A.map(a=>fmtAuto(a.a)).join(", ")}</span><span class="tg">${tags}</span></button>`;
 }
 function legend(list){const ks=new Set(list.map(p=>p.k));if(ks.size<2)return "";
   const LG={warn:"Revelia",info:"Em regularização",pmf:"Com defesa",amb:"Aguardando AR",mute:"Arquivado",closed:"Não localizado"};
@@ -315,7 +316,7 @@ function render(){
     if(m&&m.length>1)c=`<button type="button" class="btn back" id="back">← Voltar aos ${m.length} autuados encontrados</button>`+c;
   }else if(m){
     const dg=v.replace(/\D/g,"");
-    if(!m.length)c=`<div class="panel lost rise"><h2>Nenhum autuado encontrado</h2><p>${/^\d/.test(norm(v))?(dg.length<3?"Digite pelo menos 3 números do CPF.":"Nenhum CPF da operação tem esses números. Confira o que foi digitado."):(norm(v).replace(/[^A-Z]/g,"").length<2?"Digite pelo menos 2 letras do nome.":"Nenhum nome da operação combina com o que foi digitado. Tente só o primeiro nome ou o sobrenome.")}</p></div>`;
+    if(!m.length)c=`<div class="panel lost rise"><h2>Nenhum autuado encontrado</h2><p>${/^\d/.test(norm(v))?(dg.length<3?"Digite pelo menos 3 números do CPF.":"Nenhum CPF da operação tem esses números. Confira o que foi digitado."):(norm(v).replace(/[^A-Z]/g,"").length<2?"Digite pelo menos 2 letras do nome.":"Nenhum nome nem nome fantasia da operação combina com o que foi digitado. Tente só uma palavra do nome.")}</p></div>`;
     else c=`<section class="panel list rise"><h2>${m.length} autuados encontrados</h2><p class="note" style="margin:-6px 0 12px">${TOUCH?"Toque":"Clique"} no nome para abrir.</p><div class="rows">${m.map(p=>rowHtml(p,v,false)).join("")}</div></section>`;
   }
   cardEl.innerHTML=c;
