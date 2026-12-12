@@ -175,7 +175,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .toast{font-size:14px;color:var(--ok);font-weight:600;min-height:1.4em}
 #out{display:flex;flex-direction:column;gap:18px}
 .list h2{margin:0 0 14px}
-.list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}.list .grid{grid-auto-flow:row dense}.list .grid .bx.cj{grid-column:span 2;letter-spacing:.02em}.plate.cj b{font-size:44px;white-space:nowrap}
+.list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
 .bx{min-height:48px;position:relative;overflow:hidden;border:1px solid var(--line);border-top:4px solid var(--c,var(--line));background:var(--surface);border-radius:10px;padding:8px 0 7px;font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s}
 .bx.cl::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 15px 15px 0;border-color:transparent var(--closed) transparent transparent}
 .bx:hover{border-color:var(--c)}
@@ -190,22 +190,16 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 </style>
 
 <script>
-function boot(DATA0,FZ,NV,CJ){NV=NV||[];CJ=CJ||[];
-const FUNDO=new Map(CJ.map(([a,b])=>[b,a])),FRENTE=new Map(CJ.map(([a,b])=>[a,b]));
-const RAW=new Map(DATA0.map(r=>[r[0],r]));
-const mergeCJ=(a,b)=>a.map((v,i)=>i===0||v===b[i]?v:(v&&b[i]?`${i===3||i===6||i===9?fmtDate(v):v} (frente) e ${i===3||i===6||i===9?fmtDate(b[i]):b[i]} (fundo)`:v||b[i]));
-const DATA=DATA0.filter(r=>!FUNDO.has(r[0])).map(r=>FRENTE.has(r[0])&&RAW.has(FRENTE.get(r[0]))?mergeCJ(r,RAW.get(FRENTE.get(r[0]))):r);
-const lbBox=n=>FRENTE.has(n)?`${String(n).padStart(2,"0")} | ${String(FRENTE.get(n)).padStart(2,"0")}`:String(n);
-const toFrente=n=>FUNDO.get(n)||n;
+function boot(DATA,FZ,NV){NV=NV||[];
 const FZDATE="05/12/2026";
 const FZS={A:["Arquivado","mute"],T:["Transitado em julgado","warn"],M:["Mantido, em prazo de recurso","warn"],R:["Aguardando retorno do AR","info"],G:["Em prazo de regularização","info"],P:["Aguardando despacho da Presidência","info"],N:["Não localizado","closed"],X:["Número não confere","closed"]};
 const fmtDoc=d=>d.length===11?d.replace(/(.{3})(.{3})(.{3})(.{2})/,"$1.$2.$3-$4"):d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5"):d;
 const FZURL=p=>`https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/processo/${p}/detalhe`;
 const PH=[{r:"Fase I",t:"1ª vistoria",p:"26/07 a 12/08"},{r:"Fase II",t:"2ª vistoria",p:"30/10 a 25/11"},{r:"Fase III",t:"3ª vistoria",p:"27/11 a 13/12"}];
-const MAX=DATA.length,MAXN=DATA0.length;
+const MAX=DATA.length;
 const CNT={pmf:DATA.filter(r=>r[1]==="").length,fech:DATA.filter(r=>r[1]==="FECHADO").length,anyc:DATA.filter(r=>r[1]!=="FECHADO"&&[4,7,10].some(i=>/fechado/i.test(r[i]))).length};
 const $=id=>document.getElementById(id);
-const byN=new Map(DATA.map(r=>[r[0],r]));FUNDO.forEach((a,b)=>{if(byN.has(a))byN.set(b,byN.get(a))});
+const byN=new Map(DATA.map(r=>[r[0],r]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RANK={warn:4,closed:3,pmf:3,info:2,ok:1,mute:0};
 const wasClosed=r=>[4,7,10].some(i=>/fechado/i.test(r[i]));
@@ -226,7 +220,7 @@ const isAuto=a=>a&&a!=="S/A";
 const has24=r=>[5,8,11].some(i=>isAuto(r[i]));
 const NB=new Map();NV.forEach(x=>x.bx.forEach(b=>{if(!NB.has(b))NB.set(b,[]);NB.get(b).push(x)}));
 function n26Html(n){const L=NB.get(n);if(!L)return"";
-  return `<section class="y26"><h3>Fiscalização 2026</h3>${L.map(x=>`<article class="ph"><header><span class="num">${esc(fmtDate(x.d))}${x.h?" · "+esc(x.h):""}</span><span class="per">${x.bx.length>1?"Boxes "+x.bx.join(" e "):"Box "+x.bx[0]}</span></header>
+  return `<section class="y26"><h3>Fiscalização 2026</h3>${L.map(x=>`<article class="ph"><header><span class="num">${esc(fmtDate(x.d))}${x.h?" · "+esc(x.h):""}</span><span class="per">${x.bx.length>1?"Box conjugado "+x.bx.map(v=>String(v).padStart(2,"0")).join(" | ")+" (frente e fundo)":"Box "+x.bx[0]}</span></header>
     <div><div class="lab">Auto</div><div class="auto">${esc(x.a)}</div> <span class="tag k-${x.k||"info"}">${esc(x.sit)}</span></div>
     <div><div class="lab">Autuado</div><div class="who"><b>${esc(x.nome)}</b><span>${x.doc?"CPF "+esc(fmtDoc(x.doc)):"Sem CPF"}</span></div></div>
     <div><div class="lab">Infração</div><p>${esc(x.inf)}</p><p class="sm">${esc(x.base)}${x.proc?" · Processo "+esc(x.proc):""}</p></div>
@@ -263,9 +257,9 @@ function cardHtml(r){
   const autosHtml=autos.length?`<div class="autos"><span class="lab">Autos do box</span>${autos.map(x=>`<span class="auto" title="${x.f}">${esc(x.a)}</span>`).join("")}<span class="fzdate">Situação, nome e CPF consultados no Fiscalize em ${FZDATE}</span></div>`:"";
   return `<div class="card rise">
     <div class="head">
-      <div class="plate${FRENTE.has(n)?" cj":""}"><small>${FRENTE.has(n)?"BOX CONJUGADO":"BOX"}</small><b>${lbBox(n)}</b></div>
+      <div class="plate"><small>BOX</small><b>${n}</b></div>
       <div class="facts">
-        ${FRENTE.has(n)?`<div class="fact wide"><span class="k">Box conjugado</span><span class="v">frente ${n} · fundo ${FRENTE.get(n)} (um box só)</span></div>`:""}<div class="fact"><span class="k">Situação (2024)</span><span class="pill k-${sitKind(r[1])}">${esc(s)}</span></div>
+        <div class="fact"><span class="k">Situação (2024)</span><span class="pill k-${sitKind(r[1])}">${esc(s)}</span></div>
         <div class="fact"><span class="k">Permissionário</span><span class="pill k-${permKind(r[2])}">${esc(p)}</span></div>
         <div class="fact"><span class="k">Autos de 2024</span><span class="big">${autos.length}</span></div>
         ${NB.has(n)?`<div class="fact"><span class="k">Autos de 2026</span><span class="big" style="color:#7b1fa2">${NB.get(n).length}</span></div>`:""}
@@ -276,14 +270,14 @@ function cardHtml(r){
     ${n26Html(n)}
     ${autosHtml}
     <div class="foot">
-      <button class="btn" type="button" ${pv===null?"disabled":`data-n="${pv}"`}>← ${pv===null?"Início":"Box "+lbBox(pv)}</button>
+      <button class="btn" type="button" ${pv===null?"disabled":`data-n="${pv}"`}>← ${pv===null?"Início":"Box "+pv}</button>
       <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="toast" id="toast"></span><button class="btn pri" id="copy" type="button">Copiar resumo</button></span>
-      <button class="btn" type="button" ${nx===null?"disabled":`data-n="${nx}"`}>${nx===null?"Fim":"Box "+lbBox(nx)} →</button>
+      <button class="btn" type="button" ${nx===null?"disabled":`data-n="${nx}"`}>${nx===null?"Fim":"Box "+nx} →</button>
     </div></div>`;
 }
 
 function summary(r){
-  const L=[`BOX ${FRENTE.has(r[0])?r[0]+" e "+FRENTE.get(r[0])+" (conjugados: frente e fundo)":r[0]} | Situação: ${situacao(r)} | Permissionário: ${r[2]||"Não se aplica"}`];
+  const L=[`BOX ${r[0]} | Situação: ${situacao(r)} | Permissionário: ${r[2]||"Não se aplica"}`];
   phases(r).forEach((x,i)=>{if(!(x.d||x.i||x.a))return;
     const f=FZ[x.a];L.push(`${PH[i].r} (${PH[i].t}): ${x.d?fmtDate(x.d):"data não informada"} | ${x.i||"sem registro"} | Auto: ${x.a||"sem auto"}${f?` | Fiscalize: ${(FZS[f[0]]||[f[0]])[0]}${f[3]?` | ${f[3]}${f[2]?" | "+fmtDoc(f[2]):""}`:""}`:""}`)});
   (NB.get(r[0])||[]).forEach(x=>L.push(`2026: ${fmtDate(x.d)}${x.h?" "+x.h:""} | Auto ${x.a} | ${x.nome} | ${x.inf} | ${x.sit}`));
@@ -302,7 +296,7 @@ async function copySummary(r){
 let flt="all",cur=null,listOn=true;
 const FL={a24:"Autos de 2024",a26:"Autos de 2026",all:"Todos",aut:"Autuados",nao:"Não autuados",pmf:"Projeto PMF-SDE",f3:"Fechado nas 3 vistorias",fany:"Fechado em alguma vistoria",conf:"Autos a conferir"};
 const LBL={a24:["com auto de 2024","com auto de 2024"],a26:["com auto de 2026","com auto de 2026"],aut:["autuado","autuados"],nao:["não autuado","não autuados"],pmf:["do projeto PMF-SDE","do projeto PMF-SDE"],f3:["fechado nas 3 vistorias","fechados nas 3 vistorias"],fany:["fechado em alguma vistoria","fechados em alguma vistoria"],conf:["com auto a conferir","com auto a conferir"]};
-const inFlt=r=>{switch(flt){case"a24":return has24(r);case"a26":return NB.has(r[0])||(FRENTE.has(r[0])&&NB.has(FRENTE.get(r[0])));case"all":return true;case"aut":return r[1]==="AUTUADO";case"nao":return r[1]!=="AUTUADO";case"pmf":return r[1]==="";case"f3":return r[1]==="FECHADO";case"fany":return partClosed(r);case"conf":return needsCheck(r)}return true};
+const inFlt=r=>{switch(flt){case"a24":return has24(r);case"a26":return NB.has(r[0]);case"all":return true;case"aut":return r[1]==="AUTUADO";case"nao":return r[1]!=="AUTUADO";case"pmf":return r[1]==="";case"f3":return r[1]==="FECHADO";case"fany":return partClosed(r);case"conf":return needsCheck(r)}return true};
 function neighbors(n){let pv=null,nx=null;for(const r of DATA){if(!inFlt(r))continue;const x=r[0];if(x<n)pv=x;else if(x>n){nx=x;break}}return{pv,nx}}
 function listHtml(m,v,n){
   const t=m.length,lbl=flt==="all"?"":" "+LBL[flt][t===1?0:1];
@@ -310,15 +304,15 @@ function listHtml(m,v,n){
   const title=`${t} ${t===1?"box":"boxes"}${lbl}${v?` começando com ${esc(v)}`:""}`;
   const ks=new Set(m.map(x=>sitKind(x[1])));const LG={ok:"OK",warn:"Autuado",pmf:"Projeto PMF-SDE",closed:"Fechado nas 3 vistorias"};
   const leg=ks.size>1?`<p class="legend">${Object.keys(LG).filter(k=>ks.has(k)).map(k=>`<span class="k-${k}">${LG[k]}</span>`).join("")}</p>`:"";
-  return `<section class="panel list rise"><h2>${title}</h2>${leg}<div class="grid">${m.map(x=>`<button type="button" class="bx k-${sitKind(x[1])}${FRENTE.has(x[0])?" cj":""}${x[0]===toFrente(n)?" on":""}" data-n="${x[0]}" aria-label="Box ${FRENTE.has(x[0])?x[0]+" e "+FRENTE.get(x[0])+" (conjugados)":x[0]}">${lbBox(x[0])}</button>`).join("")}</div></section>`;
+  return `<section class="panel list rise"><h2>${title}</h2>${leg}<div class="grid">${m.map(x=>`<button type="button" class="bx k-${sitKind(x[1])}${x[0]===n?" on":""}" data-n="${x[0]}" aria-label="Box ${x[0]}">${x[0]}</button>`).join("")}</div></section>`;
 }
 function update(v){
   clr.classList.toggle("on",!!v);
-  const n0=+v||0,n=toFrente(n0),r=v?byN.get(n0):null;cur=r||null;
+  const n=+v||0,r=v?byN.get(n):null;cur=r||null;
   let h="",c="";
   if(v){
     if(r)c+=(inFlt(r)?"":`<p class="note">Este box não faz parte do filtro "${FL[flt]}".</p>`)+cardHtml(r);
-    else c+=`<div class="panel lost rise"><h2>Box ${esc(v)} não encontrado</h2><p>A planilha vai do box 1 ao box ${MAXN}. Confira o número digitado.</p></div>`;
+    else c+=`<div class="panel lost rise"><h2>Box ${esc(v)} não encontrado</h2><p>A planilha vai do box 1 ao box ${MAX}. Confira o número digitado.</p></div>`;
   }
   const match=DATA.filter(inFlt);
   sugg.innerHTML="";if(listOn)h+=listHtml(match,"",n);
@@ -350,7 +344,7 @@ const nAut=DATA.filter(r=>r[1]==="AUTUADO").length;
 const nOk=DATA.filter(r=>r[1]==="OK").length;
 $("n-conf").textContent=DATA.filter(needsCheck).length;$("n-pmf").textContent=CNT.pmf;$("n-f3").textContent=CNT.fech;
 {const f3=DATA.filter(r=>r[1]==="FECHADO").map(r=>r[0]);$("n-f3-sub").textContent=(f3.length===1?"Box ":"Boxes ")+f3.join(", ")}
-$("n-all").textContent=MAX;$("n-a24").textContent=DATA.filter(has24).length;$("n-a26").textContent=DATA.filter(r=>NB.has(r[0])||(FRENTE.has(r[0])&&NB.has(FRENTE.get(r[0])))).length;$("n-a26-sub").textContent=NV.length?`${NV.length} ${NV.length===1?"auto":"autos"} · desde ${[...NV].map(x=>x.d).sort()[0].split("-").reverse().join("/")}`:"nenhum ainda";$("n-aut").textContent=nAut;$("n-nao").textContent=MAX-nAut;
+$("n-all").textContent=MAX;$("n-a24").textContent=DATA.filter(has24).length;$("n-a26").textContent=NB.size;$("n-a26-sub").textContent=NV.length?`${NV.length} ${NV.length===1?"auto":"autos"} · desde ${[...NV].map(x=>x.d).sort()[0].split("-").reverse().join("/")}`:"nenhum ainda";$("n-aut").textContent=nAut;$("n-nao").textContent=MAX-nAut;
 $("n-nao-sub").textContent=`${nOk} OK · ${CNT.pmf} PMF-SDE · ${CNT.fech} fechado`;
 update("");
 }
@@ -400,7 +394,7 @@ async function derive(pw){const k=await crypto.subtle.importKey("raw",new TextEn
   return crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(ENC.s),iterations:ENC.n,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["decrypt"])}
 async function open_(key){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(ENC.i)},key,u8(ENC.c));return JSON.parse(new TextDecoder().decode(pt))}
 document.getElementById("logout").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});
-async function start(p){p=await HUBFULL("polo",p);document.getElementById("lock").remove();boot(p.D,p.F,p.N||[],p.C||[])}
+async function start(p){p=await HUBFULL("polo",p);document.getElementById("lock").remove();boot(p.D,p.F,p.N||[])}
 (async()=>{
   try{const hp=HUBPW();if(hp){start(await open_(await derive(hp)));return}}catch(e){HUBOUT()}
   const eye=document.getElementById("eye");eye.addEventListener("click",()=>{const on=eye.getAttribute("aria-pressed")!=="true";eye.setAttribute("aria-pressed",String(on));eye.setAttribute("aria-label",on?"Esconder senha":"Mostrar senha");const p=document.getElementById("pw");p.type=on?"text":"password";p.focus({preventScroll:true})});
