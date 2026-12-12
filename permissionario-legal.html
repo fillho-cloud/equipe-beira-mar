@@ -130,6 +130,8 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
 <script src="assets/gw.js?v=a25ec34f"></script><script src="assets/hubauth.js?v=c46eeb22"></script>
 </head>
 <body>
+<style>.fzbar{margin:0;padding:10px 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.fzbar b{font-weight:800}.fzbar a{color:#1d3bb8;font-weight:800;text-decoration:underline;white-space:nowrap}.fzbar small{display:block;width:100%;font-size:12.5px;color:#5a4a00}</style><div class="fzbar" role="note"><span>⚠️ <b>Fonte oficial: Fiscalize.</b> Antes de qualquer decisão importante, confira no Fiscalize.</span><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a><small>Última consulta deste módulo ao Fiscalize: situação dos autos em 05/12/2026; autos de 09 a 11/12/2026 consultados nesses dias.</small></div>
+
 <main class="wrap">
   <header class="top">
     <span class="eyebrow">Operação Permissionário Legal · Beira-Mar</span>
@@ -268,7 +270,7 @@ function autoHtml(a,p){
     ${a.obs?`<p class="obsnote">${esc(a.obs)}</p>`:""}
     ${a.av?`<p class="warnnote">${esc(a.av)}</p>`:""}
     <div class="fzline"><span class="k">Fiscalize</span><span class="tag k-${k}">${esc(lb)}</span>${a.ut?`<span class="dt">última movimentação ${esc(a.ut)}</span>`:""}${a.pid?`<a class="fzlink" href="${FZURL(a.pid)}" target="_blank" rel="noopener">Abrir no Fiscalize ↗</a>`:""}</div>
-    ${a.fid?`<p class="pdfl"><a class="fzlink" target="_blank" rel="noopener" href="${PDF(a.fid,a.pdf)}">📄 Ver o auto (PDF) ›</a>${a.adv?`<a class="fzlink" target="_blank" rel="noopener" href="${PDF(a.fid,a.adv)}">📄 Ver o termo de advertência ›</a>`:""}</p>`:""}
+    ${a.fid||a.os?`<p class="pdfl">${a.fid?`<a class="fzlink" target="_blank" rel="noopener" href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/autos/${a.fid}/detalhe">Abrir o auto no Fiscalize ↗</a>`:""}${a.os?`<a class="fzlink" target="_blank" rel="noopener" href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/${String(a.os).slice(-7)}/detalhe">Abrir a demanda (OS) ↗</a>`:""}</p>`:""}${a.fid?`<p class="pdfl"><a class="fzlink" target="_blank" rel="noopener" href="${PDF(a.fid,a.pdf)}">📄 Ver o auto (PDF) ›</a>${a.adv?`<a class="fzlink" target="_blank" rel="noopener" href="${PDF(a.fid,a.adv)}">📄 Ver o termo de advertência ›</a>`:""}</p>`:""}
     ${histHtml(a)}
   </article>`;
 }
