@@ -255,10 +255,10 @@ function sitChip(s){
 const hasDefesa=l=>l.docs.some(d=>/com defesa/i.test(d.sit));
 function F(){return [
  {k:'todos',l:'Todos os locais',f:l=>true,t:'brand'},
- {k:'doc',l:'Com documento fiscal',f:l=>l.docs.length>0,t:'bad'},
+ {k:'doc',l:'Com documento fiscal',f:l=>l.docs.length>0,t:'bad',s:()=>{const n=L.filter(l=>l.docs.length&&l.grupo==='parte').length;return n?`${n} deles entre os tratados à parte`:''}},
  {k:'conf',l:'Conformes na vistoria inicial',f:l=>!l.docs.length&&l.conforme==='Sim',t:'ok'},
- {k:'feito',l:'Retorno feito',f:l=>l.rstat==='feito',t:'info'},
- {k:'pend',l:'Retorno pendente',f:l=>l.rstat==='pendente',t:'warn'},
+ {k:'feito',l:'Retorno feito',f:l=>l.rstat==='feito',t:'info',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
+ {k:'pend',l:'Retorno pendente',f:l=>l.rstat==='pendente',t:'warn',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
  {k:'def',l:'Com defesa',f:hasDefesa,t:'info'},
  {k:'parte',l:'A tratar à parte',f:l=>l.grupo==='parte',t:'purple'},
  {k:'aviso',l:'Avisos a conferir',f:l=>l.aviso.length>0,t:'purple'},
@@ -268,7 +268,7 @@ function F(){return [
  {k:'gc',l:'Equipe GC',f:l=>l.equipe==='GC',t:'brand'},
 ]}
 function renderFilters(){
-  $('filters').innerHTML=F().map(x=>`<button class="fbtn t-${x.t}${curFilter===x.k?' on':''}" data-k="${x.k}" type="button"><span class="n">${L.filter(x.f).length}</span><span class="l">${x.l}</span></button>`).join('');
+  $('filters').innerHTML=F().map(x=>`<button class="fbtn t-${x.t}${curFilter===x.k?' on':''}" data-k="${x.k}" type="button"><span class="n">${L.filter(x.f).length}</span><span class="l">${x.l}</span>${x.s&&x.s()?`<span class="l" style="font-size:11px">${x.s()}</span>`:""}</button>`).join('');
   $('filters').querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k; if(curFilter===k){curFilter=null;curList=null;$('gridwrap').innerHTML='';renderFilters();return}
     curFilter=k; const x=F().find(y=>y.k===k); curList=L.filter(x.f); renderFilters(); renderGrid(x.l);

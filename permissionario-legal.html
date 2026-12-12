@@ -149,7 +149,7 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
   <div class="stats" id="seg" role="radiogroup" aria-label="Filtrar autuados">
     <button type="button" class="stat full" role="radio" aria-checked="true" data-f="all" style="--c:var(--accent)"><b id="n-all"></b><span>Todos os autuados</span><small id="n-all-sub"></small></button>
   </div>
-  <p class="grp">Situação no Fiscalize</p>
+  <p class="grp" id="grp-sit">Situação dos autos no Fiscalize</p>
   <div class="stats" id="seg2" role="radiogroup" aria-label="Filtrar por situação no Fiscalize">
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="RV" style="--c:var(--warn)"><b id="n-RV"></b><span>Mantido à revelia</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="PD" style="--c:var(--info)"><b id="n-PD"></b><span>Em prazo de defesa</span></button>
@@ -157,6 +157,7 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="CD" style="--c:var(--pmf)"><b id="n-CD"></b><span>Com defesa</span><small id="n-CD-sub"></small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="AA" style="--c:var(--amb)"><b id="n-AA"></b><span>Aguardando AR</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="AQ" style="--c:var(--mute)"><b id="n-AQ"></b><span>Arquivado</span></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="NL" style="--c:var(--amb)"><b id="n-NL"></b><span>Auto de papel não lançado</span><small>ainda fora do Fiscalize</small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="XX" style="--c:var(--closed)"><b id="n-XX"></b><span>Não localizado</span><small>auto fora do Fiscalize</small></button>
   </div>
   <p class="grp">Local e histórico</p>
@@ -197,7 +198,7 @@ function toCard(){const bar=document.querySelector(".bar");const y=cardEl.getBou
 const ini=n=>{const w=n.split(/\s+/).filter(x=>x.length>2||/^[A-ZÀ-Ú]$/i.test(x));return ((w[0]||"")[0]||"")+((w.length>1?w[w.length-1]:"")[0]||"")};
 
 let flt="all",cur=null,listOn=true;
-const FL={all:"Todos os autuados",RV:"Mantido à revelia",PD:"Em prazo de defesa",ER:"Em regularização",CD:"Com defesa",AA:"Aguardando AR",AQ:"Arquivado",XX:"Não localizado",T1:"Trecho 01",T2:"Trecho 02",T3:"Trecho 03",T4:"Trecho 04",REIN:"Com autuação anterior"};
+const FL={all:"Todos os autuados",RV:"Mantido à revelia",PD:"Em prazo de defesa",ER:"Em regularização",CD:"Com defesa",AA:"Aguardando AR",AQ:"Arquivado",XX:"Não localizado",NL:"Auto de papel não lançado",T1:"Trecho 01",T2:"Trecho 02",T3:"Trecho 03",T4:"Trecho 04",REIN:"Com autuação anterior"};
 function inFlt(p){
   if(flt==="all")return true;
   if(flt==="REIN")return p.rein;
@@ -352,8 +353,9 @@ document.querySelectorAll(".stats").forEach(s=>s.addEventListener("click",e=>{co
 const cnt=f=>{const o=flt;flt=f;const n=P.filter(inFlt).length;flt=o;return n};
 const nA=P.reduce((s,p)=>s+p.A.length,0);
 $("n-all").textContent=P.length;$("n-all-sub").textContent=`${nA} autos · situação no Fiscalize em ${FZDATE}`;
-["RV","PD","ER","CD","AA","AQ","XX","T1","T2","T3","T4","REIN"].forEach(f=>$("n-"+f).textContent=cnt(f));
-{const cd=P.filter(p=>p.A.some(a=>a.s==="CD")).length,di=P.filter(p=>p.A.some(a=>a.s==="DI")).length;$("n-CD-sub").textContent=`${cd} no prazo · ${di} fora do prazo`}
+["T1","T2","T3","T4","REIN"].forEach(f=>$("n-"+f).textContent=cnt(f));
+{const AU=P.flatMap(p=>p.A),ca=k=>AU.filter(a=>a.s===k||(k==="CD"&&a.s==="DI")).length;["RV","PD","ER","CD","AA","AQ","NL","XX"].forEach(f=>$("n-"+f).textContent=ca(f));$("grp-sit").textContent=`Situação dos ${AU.length} autos no Fiscalize`;}
+{const AU=P.flatMap(p=>p.A),cd=AU.filter(a=>a.s==="CD").length,di=AU.filter(a=>a.s==="DI").length;$("n-CD-sub").textContent=`${cd} no prazo · ${di} fora do prazo`}
 if(!TOUCH)q.focus({preventScroll:true});
 render();
 }
