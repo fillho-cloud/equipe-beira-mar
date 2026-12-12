@@ -10,8 +10,8 @@ function render(d){
   gh+='</div></section>'});
  document.getElementById('files').innerHTML=gh;
  var ph='';d.pendencias.forEach(function(g){ph+='<h3>'+esc(g.titulo)+'</h3>';g.itens.forEach(function(it){var id=g.id+'-'+it.k;ph+='<label><input type="checkbox" data-k="'+id+'"'+(ck[id]?' checked':'')+'><span>'+it.t+'</span></label>'})});
- document.getElementById('pend').innerHTML=ph;
- document.getElementById('pend').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('bm-pend',JSON.stringify(ck))}catch(_){}});
+ var pe=document.getElementById('pend');if(pe)pe.innerHTML=ph;
+ if(pe)pe.addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('bm-pend',JSON.stringify(ck))}catch(_){}});
  document.getElementById('files').addEventListener('click',async function(e){var b=e.target.closest('.fbtn');if(!b)return;
   var old=b.textContent,w=null;b.disabled=true;b.textContent='Abrindo…';if(b.dataset.t==='pdf'){try{w=window.open('','_blank')}catch(_){}}
   try{var np=+(b.dataset.p||0),buf;if(np){var ps=[],tl=0;for(var k=0;k<np;k++){var x=new Uint8Array(await (await fetch('files/'+b.dataset.id+'.bin.'+k)).arrayBuffer());ps.push(x);tl+=x.length}buf=new Uint8Array(tl);var o=0;ps.forEach(function(x){buf.set(x,o);o+=x.length})}else{var r=await fetch('files/'+b.dataset.id+'.bin');buf=new Uint8Array(await r.arrayBuffer())}

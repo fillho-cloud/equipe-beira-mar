@@ -21,7 +21,7 @@ function match(r){
 function stats(){
   var h='',tot=D.R.length,ca=0,cl=0;D.R.forEach(function(r){if(r.pl)ca++;if(r.al&&r.al.length)cl++});
   var cards=[{k:'*',n:'Todos',c:'#3a3fb5',v:tot,s:'permissionários'}].concat(D.G.map(function(g){return{k:g.k,n:g.nome,c:g.cor,v:D.R.filter(function(r){return r.g===g.k}).length,s:g.curto}}))
-   .concat([{k:'@autos',n:'Com autos',c:'#d32f2f',v:ca,s:'na Op. Permissionário Legal'},{k:'@alerta',n:'Com alerta',c:'#e0a106',v:cl,s:'divergência no processo'}]);
+   .concat([{k:'@autos',n:'Com autos',c:'#d32f2f',v:ca,s:'na Op. Permissionário Legal'}]);
   cards.forEach(function(x){h+='<button class="st" role="radio" aria-checked="'+(x.k===flt)+'" data-k="'+esc(x.k)+'" style="--c:'+x.c+'"><span>'+esc(x.n)+'</span><b>'+x.v+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</button>'});
   $('stats').innerHTML=h;
 }
@@ -62,7 +62,7 @@ function render(){
 function maps(){
   $('maps').innerHTML=D.maps.map(function(m){return '<button class="mp" data-map="'+m.id+'" style="--c:'+m.c+'">'+esc(m.t)+'<small>'+esc(m.s||'')+'</small></button>'}).join('');
 }
-function inc(){
+function inc(){if(!D.inc||!D.inc.length){var e=$('inc');if(e)e.remove();return}
   var by={};D.inc.forEach(function(x){(by[x.g]=by[x.g]||[]).push(x.t)});
   var h='<summary>'+D.inc.length+' pontos para conferir com a Regional 2</summary>';
   Object.keys(by).forEach(function(g){h+='<h3>'+esc(g)+'</h3><ul>'+by[g].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'});

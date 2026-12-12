@@ -41,15 +41,17 @@
   </header>
   <div class="wrap" id="pgw"></div>
 </div>
-<script src="assets/gw.js?v=62f3462f"></script>
+<script src="assets/gw.js?v=e4c22c32"></script>
 <script src="assets/hubauth.js?v=c46eeb22"></script>
 <script>
 (async function(){
  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let ck={};try{ck=JSON.parse(localStorage.getItem("bm-pend")||"{}")}catch(_){}
+ document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem("bm-pend",JSON.stringify(ck))}catch(_){}});
  const o=await HUBOV();
  if(!o||!o.pg){document.getElementById("restr").hidden=false;return}
  document.getElementById("docs").hidden=false;
- document.getElementById("pgw").innerHTML=o.pg.map(g=>`<section class="sec" style="--c:${g.cor}"><h2><i></i>${esc(g.t)} <small style="font-weight:600;color:#6a6d85">(${g.itens.length})</small></h2>${g.d?`<p class="vazio" style="font-style:normal">${esc(g.d)}</p>`:""}${g.itens.length?g.itens.map(x=>`<div class="pgi" style="--c:${g.cor}"><b>${esc(x.t)}</b>${x.p?`<p>${esc(x.p)}</p>`:""}${x.m?`<div class="m">${esc(x.m)}</div>`:""}${x.u?`<div class="m"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||"Abrir")} ↗</a></div>`:""}</div>`).join(""):`<p class="vazio">Nada lançado ainda.</p>`}</section>`).join("");
+ document.getElementById("pgw").innerHTML=o.pg.map(g=>`<section class="sec" style="--c:${g.cor}"><h2><i></i>${esc(g.t)} <small style="font-weight:600;color:#6a6d85">(${g.itens.length})</small></h2>${g.d?`<p class="vazio" style="font-style:normal">${esc(g.d)}</p>`:""}${g.itens.length?g.itens.map(x=>`<label class="pgi" style="--c:${g.cor};display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-k="${esc(x.k||"")}" ${ck[x.k]?"checked":""} style="width:20px;height:20px;margin-top:2px;flex:none"><span>${x.op?`<span class="m" style="display:block;margin:0 0 3px;font-weight:700;text-transform:uppercase;letter-spacing:.04em">${esc(x.op)}</span>`:""}<span style="font-size:15px">${x.t}</span>${x.p?`<p>${esc(x.p)}</p>`:""}${x.m?`<div class="m">${esc(x.m)}</div>`:""}${x.u?`<div class="m"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||"Abrir")} ↗</a></div>`:""}</span></label>`).join(""):`<p class="vazio">Nada lançado ainda.</p>`}</section>`).join("");
 })();
 </script>
 </body>
