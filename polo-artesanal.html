@@ -82,10 +82,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
   <section id="card" aria-live="polite"></section>
   <div class="stats" id="seg" role="radiogroup" aria-label="Filtrar boxes por situação">
     <button type="button" class="stat" role="radio" aria-checked="true" data-f="all" style="--c:var(--accent)"><b id="n-all"></b><span>Todos os boxes</span></button>
-    <button type="button" class="stat" role="radio" aria-checked="false" data-f="aut" style="--c:var(--warn)"><b id="n-aut"></b><span>Autuados</span></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="aut" style="--c:var(--warn)"><b id="n-aut"></b><span>Autuados</span><small id="n-aut-sub"></small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="nao" style="--c:var(--ok)"><b id="n-nao"></b><span>Não autuados</span><small id="n-nao-sub"></small></button>
     <p class="grp">Autos por ano</p>
-    <button type="button" class="stat" role="radio" aria-checked="false" data-f="a24" style="--c:var(--warn)"><b id="n-a24"></b><span>Autos de 2024</span><small>planilha · 3 vistorias</small></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="a24" style="--c:var(--warn)"><b id="n-a24"></b><span>Autos de 2024</span><small id="n-a24-sub"></small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="a26" style="--c:#7b1fa2"><b id="n-a26"></b><span>Autos de 2026</span><small id="n-a26-sub"></small></button>
     <p class="grp">Fechados e projeto PMF-SDE</p>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="pmf" style="--c:var(--pmf)"><b id="n-pmf"></b><span>Projeto PMF-SDE</span></button>
@@ -219,6 +219,7 @@ function phases(r){return [0,1,2].map(i=>({d:r[3+i*3],i:r[4+i*3],a:r[5+i*3]}))}
 const isAuto=a=>a&&a!=="S/A";
 const has24=r=>[5,8,11].some(i=>isAuto(r[i]));
 const NB=new Map();NV.forEach(x=>x.bx.forEach(b=>{if(!NB.has(b))NB.set(b,[]);NB.get(b).push(x)}));
+const isAut=r=>r[1]==="AUTUADO"||NB.has(r[0]);
 function n26Html(n){const L=NB.get(n);if(!L)return"";
   return `<section class="y26"><h3>Fiscalização 2026</h3>${L.map(x=>`<article class="ph"><header><span class="num">${esc(fmtDate(x.d))}${x.h?" · "+esc(x.h):""}</span><span class="per">${x.bx.length>1?"Box conjugado "+x.bx.map(v=>String(v).padStart(2,"0")).join(" | ")+" (frente e fundo)":"Box "+x.bx[0]}</span></header>
     <div><div class="lab">Auto</div><div class="auto">${esc(x.a)}</div> <span class="tag k-${x.k||"info"}">${esc(x.sit)}</span></div>
@@ -296,7 +297,7 @@ async function copySummary(r){
 let flt="all",cur=null,listOn=true;
 const FL={a24:"Autos de 2024",a26:"Autos de 2026",all:"Todos",aut:"Autuados",nao:"Não autuados",pmf:"Projeto PMF-SDE",f3:"Fechado nas 3 vistorias",fany:"Fechado em alguma vistoria",conf:"Autos a conferir"};
 const LBL={a24:["com auto de 2024","com auto de 2024"],a26:["com auto de 2026","com auto de 2026"],aut:["autuado","autuados"],nao:["não autuado","não autuados"],pmf:["do projeto PMF-SDE","do projeto PMF-SDE"],f3:["fechado nas 3 vistorias","fechados nas 3 vistorias"],fany:["fechado em alguma vistoria","fechados em alguma vistoria"],conf:["com auto a conferir","com auto a conferir"]};
-const inFlt=r=>{switch(flt){case"a24":return has24(r);case"a26":return NB.has(r[0]);case"all":return true;case"aut":return r[1]==="AUTUADO";case"nao":return r[1]!=="AUTUADO";case"pmf":return r[1]==="";case"f3":return r[1]==="FECHADO";case"fany":return partClosed(r);case"conf":return needsCheck(r)}return true};
+const inFlt=r=>{switch(flt){case"a24":return has24(r);case"a26":return NB.has(r[0]);case"all":return true;case"aut":return isAut(r);case"nao":return !isAut(r);case"pmf":return r[1]==="";case"f3":return r[1]==="FECHADO";case"fany":return partClosed(r);case"conf":return needsCheck(r)}return true};
 function neighbors(n){let pv=null,nx=null;for(const r of DATA){if(!inFlt(r))continue;const x=r[0];if(x<n)pv=x;else if(x>n){nx=x;break}}return{pv,nx}}
 function listHtml(m,v,n){
   const t=m.length,lbl=flt==="all"?"":" "+LBL[flt][t===1?0:1];
@@ -340,12 +341,12 @@ clr.addEventListener("click",()=>{listOn=true;q.value="";update("");q.focus();wi
 if(!TOUCH)q.focus({preventScroll:true});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b){if(b.classList.contains("bx"))listOn=true;go(+b.dataset.n,false)}});
 $("seg").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)setFlt(b.dataset.f)});
-const nAut=DATA.filter(r=>r[1]==="AUTUADO").length;
-const nOk=DATA.filter(r=>r[1]==="OK").length;
+const nAut=DATA.filter(isAut).length,nAut24=DATA.filter(r=>r[1]==="AUTUADO").length,nB26=DATA.filter(r=>NB.has(r[0])).length,nAuto24=DATA.reduce((t,r)=>t+[5,8,11].filter(i=>isAuto(r[i])).length,0);
+const nOk=DATA.filter(r=>r[1]==="OK"&&!NB.has(r[0])).length;
 $("n-conf").textContent=DATA.filter(needsCheck).length;$("n-pmf").textContent=CNT.pmf;$("n-f3").textContent=CNT.fech;
 {const f3=DATA.filter(r=>r[1]==="FECHADO").map(r=>r[0]);$("n-f3-sub").textContent=(f3.length===1?"Box ":"Boxes ")+f3.join(", ")}
-$("n-all").textContent=MAX;$("n-a24").textContent=DATA.filter(has24).length;$("n-a26").textContent=NB.size;$("n-a26-sub").textContent=NV.length?`${NV.length} ${NV.length===1?"auto":"autos"} · desde ${[...NV].map(x=>x.d).sort()[0].split("-").reverse().join("/")}`:"nenhum ainda";$("n-aut").textContent=nAut;$("n-nao").textContent=MAX-nAut;
-$("n-nao-sub").textContent=`${nOk} OK · ${CNT.pmf} PMF-SDE · ${CNT.fech} fechado`;
+$("n-all").textContent=MAX;$("n-a24").textContent=nAuto24;$("n-a24-sub").textContent=`${DATA.filter(has24).length} boxes · planilha, 3 vistorias`;$("n-a26").textContent=NV.length;$("n-a26-sub").textContent=NV.length?`${nB26} boxes · desde ${[...NV].map(x=>x.d).sort()[0].split("-").reverse().join("/")}`:"nenhum ainda";$("n-aut-sub").textContent=`${nAut24} em 2024 · ${nB26} em 2026`;$("n-aut").textContent=nAut;$("n-nao").textContent=MAX-nAut;
+$("n-nao-sub").textContent=`${nOk} OK em 2024 · ${CNT.pmf} PMF-SDE · ${CNT.fech} fechado`;
 update("");
 }
 </script>
