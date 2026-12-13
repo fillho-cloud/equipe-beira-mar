@@ -95,6 +95,7 @@ function start(d){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMap()});
   window.addEventListener('resize',function(){if($('vw').classList.contains('on'))fit()});
   $('sair').addEventListener('click',function(){HUBOUT();location.replace('index.html')});
+  try{var u=new URLSearchParams(location.search).get('q');if(u){$('q').value=u;q=u;$('clr').hidden=false;render()}}catch(_){}
 }
 async function tryPw(p){key=await BM.key(p,ORLA.s,ORLA.n);var d=await BM.open(ORLA,key);d=await HUBFULL('orla',d);start(d);return true}
 var s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}

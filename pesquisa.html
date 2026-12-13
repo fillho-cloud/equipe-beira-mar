@@ -34,7 +34,9 @@
 .tg{font:700 12.5px/1 system-ui,sans-serif;padding:7px 9px;border-radius:999px;background:var(--b);color:var(--c)}
 .rf{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.45}.rf li{padding:6px 0;border-top:1px dashed #e1e3f3}
 .rf b{color:var(--c)}.cnt{font-size:13.5px;color:#5c6078;margin:4px 0}
-mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}</style>
+mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margin:6px 0 2px;font-size:14px;line-height:1.35}.rw{display:grid;grid-template-columns:118px 1fr;gap:2px 10px;padding:2px 0}.rw .k{color:#667;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}.au{margin:0;padding-left:16px}.au li{border:0;padding:1px 0;margin:0}.lk2{color:var(--c);font-weight:700}
+.lks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 2px}.lk{font-weight:700;color:var(--c);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+</style>
 <div id="docs" hidden>
   <header class="dhead">
     <div class="art"><svg class="heroart L" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -65,10 +67,10 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}</style>
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=e79cbca2"></script>
+<script src="assets/gw.js?v=5981fd65"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
-<script src="assets/pesq.js?v=1961da15"></script>
+<script src="assets/pesq.js?v=8b139ec3"></script>
 <script>
 (async function(){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -78,11 +80,26 @@ const M={polo:["Polo Artesanal","#b23b14","#ffe4da"],perm:["Permissionário Lega
 const fmtDoc=d=>!d?"":d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5"):d.replace(/(.{3})(.{3})(.{3})(.{2})/,"$1.$2.$3-$4");
 let F=[];
 function idx(){F.forEach(f=>{f._n=norm(f.n);f._nf=norm(f.nf.join(" "));f._a=f.r.map(r=>dig(r.a||"")).filter(Boolean);f._t=f.r.map(r=>norm(r.tpu||"")).filter(Boolean);f._b=f.r.flatMap(r=>r.bx||[]).map(String)})}
-function refHtml(r){const[t,c]=M[r.m];
- if(r.m==="polo")return `<li style="--c:${c}"><b>${t}</b> · auto ${esc(r.a)} (${r.ano})${r.bx&&r.bx.length?" · box "+r.bx.map(b=>String(b).padStart(2,"0")).join(" e "):""}</li>`;
- if(r.m==="perm")return `<li style="--c:${c}"><b>${t}</b> · auto ${esc(r.a)}${r.loc?" · "+esc(r.loc):""}${r.tpu?" · TPU "+esc(r.tpu):""}</li>`;
- if(r.m==="orla")return `<li style="--c:${c}"><b>${t}</b> · ${esc(r.g)}${r.pos?" · "+esc(r.pos):""}${r.tpu?" · TPU "+esc(r.tpu):""}${r.p?" · "+esc(r.p):""}</li>`;
- return `<li style="--c:${c}"><b>${t}</b> · ${esc(r.nome)}</li>`}
+const FZ="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/";
+const go=(h,t)=>`<a class="lk" href="${h}">${t} ›</a>`,fz=(h,t)=>`<a class="lk fz" href="${FZ}${h}" target="_blank" rel="noopener">${t} ↗</a>`;
+const row=(k,v)=>v?`<div class="rw"><span class="k">${k}</span><span>${v}</span></div>`:"";
+const osl=o=>o?`<a class="lk2" href="${FZ}demandas/${String(o).slice(-7)}/detalhe" target="_blank" rel="noopener">${esc(o)} ↗</a>`:"";
+const aul=a=>a.map(x=>`<li>Auto ${esc(x[0])} · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}</li>`).join("");
+function refHtml(r){const[t,c]=M[r.m];let a="",l="",d="";
+ if(r.m==="polo"){a=`auto ${esc(r.a)} (${r.ano})${r.bx&&r.bx.length?" · box "+r.bx.map(b=>String(b).padStart(2,"0")).join(" e "):""}`;
+  l=(r.bx&&r.bx.length?go("polo-artesanal.html?q="+r.bx[0],"Ver o box"):"")+(r.fid?fz("autos/"+r.fid+"/detalhe","Auto no Fiscalize"):r.pid?fz("processo/"+r.pid+"/detalhe","Processo no Fiscalize"):"");
+  d=row("Data",esc(r.dt)+(r.fase?" · "+esc(r.fase):""))+row("Infração",esc(r.inf))+row("Penalidade",esc(r.termo))+row("Situação",esc(r.sit))+row("OS",osl(r.os))+row("Obs.",esc(r.obs))}
+ else if(r.m==="perm"){a=`auto ${esc(r.a)}${r.loc?" · "+esc(r.loc):""}${r.tpu?" · TPU "+esc(r.tpu):""}`;
+  l=go("permissionario-legal.html?q="+encodeURIComponent(dig(r.a)),"Ver o auto")+(r.fid?fz("autos/"+r.fid+"/detalhe","Auto no Fiscalize"):r.pid?fz("processo/"+r.pid+"/detalhe","Processo no Fiscalize"):"");
+  d=row("Data",esc(r.dt))+row("Infração",esc(r.inf))+row("Penalidade",esc(r.termo))+row("Situação",esc(r.sit))+row("Processo do TPU",esc(r.spu))+row("OS",osl(r.os))+row("Reincidente",r.rein?"Sim":"")+row("Obs.",esc(r.obs))
+   +(r.ant&&r.ant.length?`<div class="rw"><span class="k">Autos anteriores</span><ul class="au">${aul(r.ant)}</ul></div>`:"")+(r.pos&&r.pos.length?`<div class="rw"><span class="k">Autos posteriores</span><ul class="au">${aul(r.pos)}</ul></div>`:"")}
+ else if(r.m==="orla"){a=`${esc(r.g)}${r.pos?" · "+esc(r.pos):""}${r.tpu?" · TPU "+esc(r.tpu):""}${r.p?" · "+esc(r.p):""}`;
+  l=go("ordenamento-orla.html?q="+encodeURIComponent(r.n||""),"Ver no Ordenamento");
+  d=row("Local",esc(r.loc))+row("Atividade",esc(r.tip))+(r.pl&&r.pl.length?`<div class="rw"><span class="k">Autos no ponto</span><ul class="au">${r.pl.map(x=>`<li><a class="lk2" href="permissionario-legal.html?q=${encodeURIComponent(dig(x[0]))}">Auto ${esc(x[0])}</a> · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}</li>`).join("")}</ul></div>`:"")}
+ else{a=esc(r.nome);l=go("check-in-seguro.html?id="+encodeURIComponent(r.id),"Ver o local");
+  d=row("Tipo",esc([r.cat,r.bai,r.eq?"Equipe "+r.eq:""].filter(Boolean).join(" · ")))+row("Situação",esc(r.sit))+row("Vistoria",esc(r.dt))+row("Demanda",osl(r.os))
+   +(r.docs&&r.docs.length?`<div class="rw"><span class="k">Documentos fiscais</span><ul class="au">${r.docs.map(x=>`<li>${x[4]?`<a class="lk2" href="${FZ}autos/${esc(x[4])}/detalhe" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`:esc(x[0])} · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}${x[3]?" · "+esc(x[3]):""}</li>`).join("")}</ul></div>`:"")}
+ return `<li style="--c:${c}"><b>${t}</b> · ${a}${d?`<div class="det">${d}</div>`:""}${l?`<div class="lks">${l}</div>`:""}</li>`}
 function hl(s,q){if(!q)return esc(s);const n=norm(s),i=n.indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
 function busca(v){
  const q=norm(v).trim(),d=dig(v),out=document.getElementById("res"),cnt=document.getElementById("cnt");

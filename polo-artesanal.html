@@ -23,7 +23,7 @@ button{font:inherit;color:inherit}
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="light only">
 <style id="selfix">.stat{position:relative;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}.stat[aria-checked="true"]{background:rgba(120,110,255,.22);background:color-mix(in srgb,var(--c,var(--accent)) 30%,var(--surface));border:3px solid var(--c,var(--accent));border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c,var(--accent)) 75%,transparent);transform:translateY(-3px)}.stat[aria-checked="true"] span,.stat[aria-checked="true"] small{color:var(--ink);font-weight:600}.stat[aria-checked="true"]::before{content:"✓";position:absolute;top:8px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--c,var(--accent));color:#fff;font:900 15px/26px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 6px rgba(0,0,0,.3)}.fbtn{position:relative;--c:var(--accent);transition:transform .18s,box-shadow .18s,background .18s}.fbtn.t-ok{--c:var(--ok)}.fbtn.t-bad{--c:var(--bad)}.fbtn.t-warn{--c:var(--warn)}.fbtn.t-info{--c:var(--info)}.fbtn.t-purple{--c:var(--purple)}.fbtn.t-brand{--c:var(--brand)}.fbtn.on{outline:0;background:color-mix(in srgb,var(--c) 30%,var(--card));border:3px solid var(--c);border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c) 75%,transparent);transform:translateY(-3px)}.fbtn.on .l{color:var(--ink);font-weight:700}.fbtn.on::before{content:"✓";position:absolute;top:5px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:900 13px/22px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}.stat.stat>span{order:-1;font-family:var(--body);font-weight:800;font-size:17px;line-height:1.2;color:var(--ink)}.stat.stat>b{order:0;margin-top:4px;font-family:var(--body);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink2)}.stat.stat>small{order:1}.stat.stat[aria-checked="true"]>b{color:var(--ink)}.stat.stat[aria-checked="true"]{overflow:visible}.stat.stat[aria-checked="true"]::before{top:-12px;right:-10px;left:auto;box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.3);z-index:1}.fbtn.fbtn .l{order:-1;font-weight:800;font-size:15px;line-height:1.2;color:var(--ink)}.fbtn.fbtn .n{margin-top:3px;font-size:18px;font-weight:700;color:var(--muted)}.fbtn.fbtn.on .n{color:var(--ink)}.fbtn.fbtn.on::before{top:-11px;right:-9px;left:auto;box-shadow:0 0 0 3px #fff;z-index:1}</style>
-<script src="assets/gw.js?v=e79cbca2"></script><script src="assets/hubauth.js?v=603f54ce"></script>
+<script src="assets/gw.js?v=5981fd65"></script><script src="assets/hubauth.js?v=603f54ce"></script>
 </head>
 <body>
 <style>.fzbar{margin:0;padding:10px 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.fzbar b{font-weight:800}.fzbar a{color:#1d3bb8;font-weight:800;text-decoration:underline;white-space:nowrap}.fzbar small{display:block;width:100%;font-size:12.5px;color:#5a4a00}</style><div class="fzbar" role="note"><span>⚠️ <b>Fonte oficial: Fiscalize.</b> Antes de qualquer decisão importante, confira no Fiscalize.</span><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a><small>Última consulta deste módulo ao Fiscalize: autos de 2026 em 11/12/2026; autos de 2024 em 05/12/2026.</small></div>
@@ -181,6 +181,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .bx{min-height:48px;position:relative;overflow:hidden;border:1px solid var(--line);border-top:4px solid var(--c,var(--line));background:var(--surface);border-radius:10px;padding:8px 0 7px;font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s}
 .bx.cl::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 15px 15px 0;border-color:transparent var(--closed) transparent transparent}
 .bx:hover{border-color:var(--c)}
+.bx.cj,.bx:has(.cjb){padding-bottom:3px}.cjb{display:block;font-size:11px;font-weight:700;line-height:1.1;opacity:.85;letter-spacing:.02em}
+.cjd{display:flex;margin:8px 0 10px;max-width:220px}.cjd button{flex:1;padding:12px 0;border:3px solid var(--c,#ff7a59);background:var(--surface);font:700 20px var(--display);cursor:pointer;color:inherit}.cjd button+button{border-left:3px dashed var(--c,#ff7a59)}.cjd button:first-child{border-radius:10px 0 0 10px}.cjd button:last-child{border-radius:0 10px 10px 0}.cjd button.me{background:var(--c,#ff7a59);color:var(--accent-ink,#fff)}
 .bx.on{background:var(--c);color:var(--accent-ink);border-color:var(--c)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-6px 0 14px;font-size:13px;color:var(--ink2)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
@@ -222,8 +224,11 @@ const isAuto=a=>a&&a!=="S/A";
 const has24=r=>[5,8,11].some(i=>isAuto(r[i]));
 const NB=new Map();NV.forEach(x=>x.bx.forEach(b=>{if(!NB.has(b))NB.set(b,[]);NB.get(b).push(x)}));
 const isAut=r=>r[1]==="AUTUADO"||NB.has(r[0]);
+const CJ=new Map();NV.forEach(x=>{if(x.bx.length>1)x.bx.forEach(b=>CJ.set(b,x.bx))});
+const p2=v=>String(v).padStart(2,"0");
+const cjDraw=(bx,n)=>`<div class="cjd" role="group" aria-label="Box conjugado">${bx.map(b=>`<button type="button" class="${b===n?"me":""}" data-n="${b}">${p2(b)}</button>`).join("")}</div>`;
 function n26Html(n){const L=NB.get(n);if(!L)return"";
-  return `<section class="y26"><h3>Fiscalização 2026</h3>${L.map(x=>`<article class="ph"><header><span class="num">${esc(fmtDate(x.d))}${x.h?" · "+esc(x.h):""}</span><span class="per">${x.bx.length>1?"Box conjugado "+x.bx.map(v=>String(v).padStart(2,"0")).join(" | ")+" (frente e fundo)":"Box "+x.bx[0]}</span></header>
+  return `<section class="y26"><h3>Fiscalização 2026</h3>${L.map(x=>`<article class="ph"><header><span class="num">${esc(fmtDate(x.d))}${x.h?" · "+esc(x.h):""}</span><span class="per">${x.bx.length>1?"Box conjugado "+x.bx.map(v=>String(v).padStart(2,"0")).join(" | ")+" (frente e fundo)":"Box "+x.bx[0]}</span></header>${x.bx.length>1?cjDraw(x.bx,n):""}
     <div><div class="lab">Auto</div><div class="auto">${esc(x.a)}</div> <span class="tag k-${x.k||"info"}">${esc(x.sit)}</span></div>
     <div><div class="lab">Autuado</div><div class="who"><b>${esc(x.nome)}</b><span>${x.doc?"CPF "+esc(fmtDoc(x.doc)):"Sem CPF"}</span></div></div>
     <div><div class="lab">Infração</div><p>${esc(x.inf)}</p><p class="sm">${esc(x.base)}${x.proc?" · Processo "+esc(x.proc):""}</p></div>
@@ -307,7 +312,7 @@ function listHtml(m,v,n){
   const title=`${t} ${t===1?"box":"boxes"}${lbl}${v?` começando com ${esc(v)}`:""}`;
   const ks=new Set(m.map(x=>sitKind(x[1])));const LG={ok:"OK",warn:"Autuado",pmf:"Projeto PMF-SDE",closed:"Fechado nas 3 vistorias"};
   const leg=ks.size>1?`<p class="legend">${Object.keys(LG).filter(k=>ks.has(k)).map(k=>`<span class="k-${k}">${LG[k]}</span>`).join("")}</p>`:"";
-  return `<section class="panel list rise"><h2>${title}</h2>${leg}<div class="grid">${m.map(x=>`<button type="button" class="bx k-${sitKind(x[1])}${x[0]===n?" on":""}" data-n="${x[0]}" aria-label="Box ${x[0]}">${x[0]}</button>`).join("")}</div></section>`;
+  return `<section class="panel list rise"><h2>${title}</h2>${leg}<div class="grid">${m.map(x=>`<button type="button" class="bx k-${sitKind(x[1])}${x[0]===n?" on":""}" data-n="${x[0]}" aria-label="Box ${x[0]}${CJ.has(x[0])?", conjugado com "+CJ.get(x[0]).filter(v=>v!==x[0]).join(" e "):""}">${x[0]}${CJ.has(x[0])?`<small class="cjb">⛓ ${CJ.get(x[0]).filter(v=>v!==x[0]).map(p2).join(" ")}</small>`:""}</button>`).join("")}</div></section>`;
 }
 function update(v){
   clr.classList.toggle("on",!!v);
@@ -397,7 +402,7 @@ async function derive(pw){const k=await crypto.subtle.importKey("raw",new TextEn
   return crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(ENC.s),iterations:ENC.n,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["decrypt"])}
 async function open_(key){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(ENC.i)},key,u8(ENC.c));return JSON.parse(new TextDecoder().decode(pt))}
 document.getElementById("logout").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});
-async function start(p){p=await HUBFULL("polo",p);document.getElementById("lock").remove();boot(p.D,p.F,p.N||[])}
+async function start(p){p=await HUBFULL("polo",p);document.getElementById("lock").remove();boot(p.D,p.F,p.N||[]);try{const u=new URLSearchParams(location.search).get("q");if(u){const e=document.getElementById("q");e.value=u;e.dispatchEvent(new Event("input"))}}catch(_){}}
 (async()=>{
   try{const hp=HUBPW();if(hp){start(await open_(await derive(hp)));return}}catch(e){HUBOUT()}
   const eye=document.getElementById("eye");eye.addEventListener("click",()=>{const on=eye.getAttribute("aria-pressed")!=="true";eye.setAttribute("aria-pressed",String(on));eye.setAttribute("aria-label",on?"Esconder senha":"Mostrar senha");const p=document.getElementById("pw");p.type=on?"text":"password";p.focus({preventScroll:true})});
