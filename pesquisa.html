@@ -67,7 +67,7 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=5981fd65"></script>
+<script src="assets/gw.js?v=ca994c4f"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
 <script src="assets/pesq.js?v=8b139ec3"></script>
@@ -107,7 +107,7 @@ function busca(v){
  const bx=q.match(/^BOX\s*(\d+)$/);let m;
  if(bx)m=F.filter(f=>f._b.includes(String(+bx[1])));
  else{const ws=q.split(/\s+/);m=F.filter(f=>ws.every(w=>f._n.includes(w)||f._nf.includes(w))||(d.length>=3&&(HUBCPF(f.d,d)||f.d.includes(d)||f._a.some(a=>a.startsWith(d))||f._t.includes(q))))}
- m.sort((a,b)=>b.r.length-a.r.length||a.n.localeCompare(b.n));
+ m.sort((a,b)=>a.n.localeCompare(b.n,"pt",{sensitivity:"base"}));
  cnt.textContent=m.length?`${m.length} ${m.length===1?"ficha encontrada":"fichas encontradas"}${m.length>60?" (mostrando 60)":""}`:"Nada encontrado. Tente só uma parte do nome ou os números do CPF ou do auto.";
  out.innerHTML=m.slice(0,60).map(f=>{const ms=[...new Set(f.r.map(r=>r.m))];return `<article class="fx"><h3>${hl(f.n,bx?"":q)}</h3>${f.d?`<div class="doc">${f.d.length===14?"CNPJ":"CPF"} ${esc(fmtDoc(f.d))}</div>`:""}${f.nf.length?`<div class="nf">🏪 ${esc(f.nf.join(" · "))}</div>`:""}<div class="tags">${ms.map(k=>`<span class="tg" style="--c:${M[k][1]};--b:${M[k][2]}">${M[k][0]}</span>`).join("")}</div><ul class="rf">${f.r.map(refHtml).join("")}</ul></article>`}).join("")}
 async function tryPw(p){const key=await BM.key(p,PESQ.s,PESQ.n);const d=await BM.open(PESQ,key);F=d.f;

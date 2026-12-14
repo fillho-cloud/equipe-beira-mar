@@ -14,8 +14,8 @@ function match(r){
   var dq=dig(Q);
   if(/^[ABLEMC]\d{1,2}$/.test(Q.replace(/\s/g,''))){var c=Q.replace(/\s/g,'');return (r.pos&&r.pos.split('· ')[1].replace('ponto ','')===c)||nrm(r.tpu).replace(/\s/g,'')===c||nrm(r.tpu).split(/,\s*/).indexOf(c)>=0}
   var mb=Q.match(/^BOX\s*(\d+)$/); if(mb)return r.g==='Mercado dos Peixes'&&dig(r.tpu)===String(+mb[1]);
-  if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return HUBCPF(r.d,dq)||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq);
-  var toks=Q.split(/\s+/),N=nrm(r.n);
+  if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return HUBCPF(r.d,dq)||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq)||(r.pl||[]).some(function(x){return dig(x.a).indexOf(dq)===0});
+  var toks=Q.split(/\s+/),N=nrm(r.n+' '+(r.mapn||'')+' '+(r.tip||'')+' '+(r.tipm||''));
   return toks.every(function(t){return N.indexOf(t)>=0});
 }
 function stats(){
@@ -51,6 +51,7 @@ function detail(r,i){
 }
 function render(){
   var rs=D.R.filter(match),h='';
+  if(flt==='*'||flt==='@autos')rs=rs.slice().sort(function(x,y){return x.n.localeCompare(y.n,'pt',{sensitivity:'base'})});
   var lbl=flt==='*'?'Todos os grupos':flt==='@autos'?'Com autos na operação':flt==='@alerta'?'Com alerta':G(flt).nome;
   $('rtitle').textContent=lbl;$('rcount').textContent=rs.length+(rs.length===1?' pessoa':' pessoas');
   rs.slice(0,shown).forEach(function(r){var i=D.R.indexOf(r),g=G(r.g),op=openId===i;

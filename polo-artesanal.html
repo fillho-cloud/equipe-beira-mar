@@ -23,7 +23,7 @@ button{font:inherit;color:inherit}
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="light only">
 <style id="selfix">.stat{position:relative;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}.stat[aria-checked="true"]{background:rgba(120,110,255,.22);background:color-mix(in srgb,var(--c,var(--accent)) 30%,var(--surface));border:3px solid var(--c,var(--accent));border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c,var(--accent)) 75%,transparent);transform:translateY(-3px)}.stat[aria-checked="true"] span,.stat[aria-checked="true"] small{color:var(--ink);font-weight:600}.stat[aria-checked="true"]::before{content:"✓";position:absolute;top:8px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--c,var(--accent));color:#fff;font:900 15px/26px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 6px rgba(0,0,0,.3)}.fbtn{position:relative;--c:var(--accent);transition:transform .18s,box-shadow .18s,background .18s}.fbtn.t-ok{--c:var(--ok)}.fbtn.t-bad{--c:var(--bad)}.fbtn.t-warn{--c:var(--warn)}.fbtn.t-info{--c:var(--info)}.fbtn.t-purple{--c:var(--purple)}.fbtn.t-brand{--c:var(--brand)}.fbtn.on{outline:0;background:color-mix(in srgb,var(--c) 30%,var(--card));border:3px solid var(--c);border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c) 75%,transparent);transform:translateY(-3px)}.fbtn.on .l{color:var(--ink);font-weight:700}.fbtn.on::before{content:"✓";position:absolute;top:5px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:900 13px/22px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}.stat.stat>span{order:-1;font-family:var(--body);font-weight:800;font-size:17px;line-height:1.2;color:var(--ink)}.stat.stat>b{order:0;margin-top:4px;font-family:var(--body);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink2)}.stat.stat>small{order:1}.stat.stat[aria-checked="true"]>b{color:var(--ink)}.stat.stat[aria-checked="true"]{overflow:visible}.stat.stat[aria-checked="true"]::before{top:-12px;right:-10px;left:auto;box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.3);z-index:1}.fbtn.fbtn .l{order:-1;font-weight:800;font-size:15px;line-height:1.2;color:var(--ink)}.fbtn.fbtn .n{margin-top:3px;font-size:18px;font-weight:700;color:var(--muted)}.fbtn.fbtn.on .n{color:var(--ink)}.fbtn.fbtn.on::before{top:-11px;right:-9px;left:auto;box-shadow:0 0 0 3px #fff;z-index:1}</style>
-<script src="assets/gw.js?v=5981fd65"></script><script src="assets/hubauth.js?v=603f54ce"></script>
+<script src="assets/gw.js?v=ca994c4f"></script><script src="assets/hubauth.js?v=603f54ce"></script>
 </head>
 <body>
 <style>.fzbar{margin:0;padding:10px 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.fzbar b{font-weight:800}.fzbar a{color:#1d3bb8;font-weight:800;text-decoration:underline;white-space:nowrap}.fzbar small{display:block;width:100%;font-size:12.5px;color:#5a4a00}</style><div class="fzbar" role="note"><span>⚠️ <b>Fonte oficial: Fiscalize.</b> Antes de qualquer decisão importante, confira no Fiscalize.</span><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a><small>Última consulta deste módulo ao Fiscalize: autos de 2026 em 11/12/2026; autos de 2024 em 05/12/2026.</small></div>
@@ -66,12 +66,14 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .sugg .lb{font-size:13px;color:var(--ink2);margin-right:2px}
 .chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s,color .15s}
 .chipbtn:hover{border-color:var(--accent);color:var(--accent)}
+.s2{margin:10px 0 4px}.s2 input{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--surface);color:inherit}
+.r2{margin:6px 0 12px;display:grid;gap:6px}.r2h{margin:2px 0;font-size:13px;color:var(--muted,#666)}.r2i{display:grid;gap:2px;text-align:left;border:2px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:10px;padding:8px 12px;cursor:pointer;color:inherit;font:inherit}.r2i span{font-weight:600}.r2i small{opacity:.75}
 </style>
 <main class="wrap">
   <header class="top">
     <span class="eyebrow">Polo Artesanal (Feirinha da Beira Mar)</span>
     <h1>Consulta de box</h1>
-    <p class="sub">Digite o número do box para ver a situação, o permissionário, as três vistorias e os autos.</p>
+    <p class="sub">Digite o número do box, ou busque pelo nome, CPF, número do auto ou TPU, para ver a situação, as vistorias e os autos.</p>
   </header>
 
   <div class="bar"><div class="search" role="search">
@@ -81,6 +83,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div></div>
+  <div class="s2"><input id="q2" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ou busque por nome, CPF, nº do auto ou TPU" aria-label="Buscar por nome, CPF, número do auto ou TPU"></div>
+  <div id="r2" aria-live="polite"></div>
   <section id="card" aria-live="polite"></section>
   <div class="stats" id="seg" role="radiogroup" aria-label="Filtrar boxes por situação">
     <button type="button" class="stat" role="radio" aria-checked="true" data-f="all" style="--c:var(--accent)"><b id="n-all"></b><span>Todos os boxes</span></button>
@@ -346,6 +350,19 @@ clr.addEventListener("click",()=>{listOn=true;q.value="";update("");q.focus();wi
    if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){const {pv,nx}=neighbors(cur[0]);const t=dx<0?nx:pv;if(t!==null){q.value=String(t);update(q.value)}}},{passive:true});}
 {const bar=document.querySelector(".bar");const io=new IntersectionObserver(([en])=>bar.classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-1px 0px 0px 0px"});io.observe(bar);}
 if(!TOUCH)q.focus({preventScroll:true});
+/* Lote 8.1: busca ampla (nome, CPF, auto, TPU) */
+{const nz=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();const dg=t=>String(t||"").replace(/\D/g,"");
+ const IX=new Map();const add=(b,nome,doc,a,extra)=>{if(!b)return;if(!IX.has(b))IX.set(b,{n:b,p:[],t:"",d:[],a:[]});const o=IX.get(b);
+  if(nome&&!o.p.includes(nome))o.p.push(nome);if(doc)o.d.push(String(doc));if(a){o.a.push(a);o.t+=" "+dg(a)}o.t+=" "+nz(nome)+" "+nz(extra)};
+ DATA.forEach(r=>[5,8,11].forEach(i=>{const a=r[i];if(!isAuto(a))return;const f=FZ[a]||[];add(r[0],f[3],f[2],a,"")}));
+ NV.forEach(x=>x.bx.forEach(b=>add(b,x.nome,x.doc,x.a,(x.inf||"").replace(/\D+/g," "))));
+ const q2=$("q2"),r2=$("r2");
+ q2.addEventListener("input",()=>{const v=q2.value.trim(),z=nz(v),d=dg(v);
+  if(z.length<3&&d.length<3){r2.innerHTML="";return}
+  const ws=z.split(/\s+/).filter(w=>!/^\d+$/.test(w));
+  const m=[...IX.values()].filter(o=>(ws.length&&ws.every(w=>o.t.includes(w)))||(d.length>=3&&(o.d.some(x=>HUBCPF(x,d))||o.a.some(x=>dg(x).startsWith(d))||o.t.includes(" "+d+" ")))).sort((x,y)=>x.n-y.n);
+  r2.innerHTML=`<div class="r2"><p class="r2h">${m.length?m.length+(m.length===1?" box encontrado":" boxes encontrados")+(m.length>40?" (mostrando 40)":""):"Nada encontrado. Tente parte do nome, 3 números do CPF ou o número do auto."}</p>${m.slice(0,40).map(o=>`<button type="button" class="r2i" data-n="${o.n}"><b>Box ${String(o.n).padStart(2,"0")}</b><span>${esc(o.p.join(" · "))}</span><small>${esc(o.a.join(" · "))}</small></button>`).join("")}</div>`});
+ document.addEventListener("click",e=>{if(e.target.closest(".r2i")){q2.value="";r2.innerHTML=""}});}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b){if(b.classList.contains("bx"))listOn=true;go(+b.dataset.n,false)}});
 $("seg").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)setFlt(b.dataset.f)});
 const nAut=DATA.filter(isAut).length,nAut24=DATA.filter(r=>r[1]==="AUTUADO").length,nB26=DATA.filter(r=>NB.has(r[0])).length,nAuto24=DATA.reduce((t,r)=>t+[5,8,11].filter(i=>isAuto(r[i])).length,0);
