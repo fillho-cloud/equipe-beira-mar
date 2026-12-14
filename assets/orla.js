@@ -59,6 +59,7 @@ function render(){
      +(r.pl?'<span class="bd r">'+r.pl.length+(r.pl.length>1?' autos':' auto')+'</span>':'')+(r.al&&r.al.length?'<span class="bd w">alerta</span>':'')+(r.tb?'<span class="bd b">em 2 grupos</span>':'')+'</button>'+(op?detail(r,i):'')+'</div>'});
   if(!rs.length)h='<div class="empty">Ninguém encontrado na relação oficial.<br><b>Atenção:</b> não estar na relação não prova irregularidade nos trechos ainda em reordenamento (do Trecho 5 em diante).</div>';
   $('list').innerHTML=h;$('more').hidden=rs.length<=shown;
+  var W=$('resw'),SG=$('secg');if(q){if(W.nextElementSibling!==SG)SG.parentNode.insertBefore(W,SG)}else if($('stats').nextElementSibling!==W)$('stats').after(W);
 }
 function maps(){
   $('maps').innerHTML=D.maps.map(function(m){return '<button class="mp" data-map="'+m.id+'" style="--c:'+m.c+'">'+esc(m.t)+'<small>'+esc(m.s||'')+'</small></button>'}).join('');

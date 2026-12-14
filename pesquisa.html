@@ -60,14 +60,14 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <div class="in"><a class="back" href="index.html">← Início</a><h1>Pesquisa de permissionário</h1><p>Uma busca em todos os módulos: Polo Artesanal, Permissionário Legal, Ordenamento da Orla e Check-in Seguro.</p></div>
   </header>
   <div class="wrap">
-    <div class="qbox"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Nome, CPF, nome fantasia, auto, TPU ou box" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-    <p class="hint">Digite pelo menos 3 letras ou números. Box: "box 249". CPF: os 11 números ou os 6 do meio.</p>
+    <div class="qbox"><span class="tag">NOME<br>CPF · AUTO</span><input id="q" type="search" placeholder="Nome, CPF ou auto" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    <p class="hint hintx">Exemplos: <b>maria</b>, <b>507361</b> (6 do meio do CPF), <b>5412-E</b>, <b>box 31</b>, <b>BD DRINKS</b>.</p>
     <p class="cnt" id="cnt"></p>
     <div class="res" id="res"></div>
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=ca994c4f"></script>
+<script src="assets/gw.js?v=f249170e"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
 <script src="assets/pesq.js?v=8b139ec3"></script>
@@ -120,5 +120,6 @@ const s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
 BM.wire(tryPw);
 })();
 </script>
+<style id="buscafix">.search,.sbox,.qbox,.s2b{display:flex!important;align-items:center;gap:8px;background:#fff!important;border:2px solid #8c92c4!important;border-radius:18px!important;padding:6px!important;box-shadow:0 8px 20px -14px rgba(20,20,80,.6)!important}.search:focus-within,.sbox:focus-within,.qbox:focus-within,.s2b:focus-within{border-color:#3a3fb5!important;box-shadow:0 0 0 4px rgba(58,63,181,.16)!important}.search label,.sbox .tag,.qbox .tag,.s2b .tag{flex:none;background:#f5b81c!important;color:#1d1647!important;font:800 12px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.06em!important;text-align:center;border-radius:12px!important;padding:9px 10px!important;text-transform:uppercase;margin:0!important}.search input,.sbox input,.qbox input,.s2b input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}.sbox input,.qbox input,.s2b input{font-size:18px!important;padding:10px 4px!important}.hintx{color:#5d6275;font-size:13.5px;margin:8px 4px 0;line-height:1.45}.hintx b{color:#2d3050}</style>
 </body>
 </html>
