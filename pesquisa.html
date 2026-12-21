@@ -67,7 +67,7 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=c853eded"></script>
+<script src="assets/gw.js?v=20de0672"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
 <script src="assets/pesq.js?v=d338738e"></script>
@@ -91,7 +91,7 @@ function refHtml(r){const[t,c]=M[r.m];let a="",l="",d="";
   d=row("Data",esc(r.dt)+(r.fase?" · "+esc(r.fase):""))+row("Infração",esc(r.inf))+row("Penalidade",esc(r.termo))+row("Situação",esc(r.sit))+row("OS",osl(r.os))+row("Obs.",esc(r.obs))}
  else if(r.m==="perm"){a=`auto ${esc(r.a)}${r.loc?" · "+esc(r.loc):""}${r.tpu?" · TPU "+esc(r.tpu):""}`;
   l=go("permissionario-legal.html?q="+encodeURIComponent(dig(r.a)),"Ver o auto")+(r.fid?fz("autos/"+r.fid+"/detalhe","Auto no Fiscalize"):r.pid?fz("processo/"+r.pid+"/detalhe","Processo no Fiscalize"):"");
-  d=row("Data",esc(r.dt))+row("Infração",esc(r.inf))+row("Penalidade",esc(r.termo))+row("Situação",esc(r.sit))+row("Processo do TPU",esc(r.spu))+row("OS",osl(r.os))+row("Reincidente",r.rein?"Sim":"")+row("Obs.",esc(r.obs))
+  d=row("Data",esc(r.dt))+row("Infração",esc(r.inf))+row("Penalidade",esc(r.termo))+row("Situação",esc(r.sit))+row("Processo do TPU",esc(r.spu))+row("OS",osl(r.os))+row("Autuação anterior",r.rein?"Sim":"")+row("Obs.",esc(r.obs))
    +(r.ant&&r.ant.length?`<div class="rw"><span class="k">Autos anteriores</span><ul class="au">${aul(r.ant)}</ul></div>`:"")+(r.pos&&r.pos.length?`<div class="rw"><span class="k">Autos posteriores</span><ul class="au">${aul(r.pos)}</ul></div>`:"")}
  else if(r.m==="orla"){a=`${esc(r.g)}${r.pos?" · "+esc(r.pos):""}${r.tpu?" · TPU "+esc(r.tpu):""}${r.p?" · "+esc(r.p):""}`;
   l=go("ordenamento-orla.html?q="+encodeURIComponent(r.n||""),"Ver no Ordenamento");
