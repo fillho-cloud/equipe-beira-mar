@@ -52,6 +52,12 @@ summary::-webkit-details-marker{display:none}summary::before{content:"＋ ";}det
 .rbk{color:#fff;font:800 14px/1 Figtree,system-ui,sans-serif;text-decoration:none;padding:9px 10px;border:2px solid #fff;border-radius:10px;white-space:nowrap}
 #q{flex:0 1 220px;min-width:90px;border:0;border-radius:10px;padding:9px 10px;font:600 15px/1.2 Figtree,system-ui,sans-serif}
 .rc{margin:0 0 18px}.rsw{display:flex;gap:6px;margin:0 0 6px}.rsw button{font:800 13px/1 Figtree,system-ui,sans-serif;border-radius:10px;padding:8px 12px;border:2px solid #1c3550;background:#fff;color:#1c3550;cursor:pointer}.rsw button.on{background:#1c3550;color:#fff}
+.sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sit{display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:3px solid #1c3550;background:#fff;color:#1c1e3a;cursor:pointer;font:800 15.5px/1.25 Figtree,system-ui,sans-serif}
+.sit .sa{flex:none;min-width:58px;padding:7px 6px;border-radius:10px;text-align:center;font:800 11px/1.1 Figtree,system-ui,sans-serif;text-transform:uppercase;color:var(--tc);background:var(--tb)}.sit .sa b{display:block;font-size:17px;text-transform:none}
+.sit small{display:block;font:600 12.5px/1.3 Figtree,system-ui,sans-serif;color:#5c6078;margin-top:2px}
+.shd{font:800 13px/1.3 Figtree,system-ui,sans-serif;color:#5c6078;text-transform:uppercase;letter-spacing:.05em;margin:2px 0 8px}
+.voltar{font:800 14px/1 Figtree,system-ui,sans-serif;border-radius:10px;padding:10px 14px;border:3px solid #1c3550;background:#1c3550;color:#fff;cursor:pointer;margin:0 0 10px}
 .vazio{padding:20px;font:600 15px/1.4 Figtree,system-ui,sans-serif;color:#5c6078}.fonte{font-size:12.5px;color:#5c6078;line-height:1.45;margin:4px 2px 14px}
 .rbar .rt{flex:1;min-width:0;font:800 15px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar button{font:800 13px/1 Figtree,system-ui,sans-serif;border-radius:10px;padding:9px 11px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
@@ -112,14 +118,21 @@ addEventListener("resize",fit);
 function rc(c){const ci=SEL[c._i]||0;const sw=c.rot.length>1?`<div class="rsw">${c.rot.map((x,i)=>`<button type="button" data-c="${c._i}" data-ci="${i}" class="${i===ci?"on":""}">${i?"Eventos (POP-AU-TA02)":"Beira Mar (Roteiro)"}</button>`).join("")}</div>`:"";
  return `<section class="rc" id="rc-${c._i}">${sw}${rotHtml(c,c.rot[ci])}</section>`}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ci]");if(t){const i=+t.dataset.c;SEL[i]=+t.dataset.ci;document.getElementById("rc-"+i).outerHTML=rc(ALL[i])}});
+let ABERTO=null;
+const TCOR={l:["#8bc34a","#fff"],m:["#f5d90a","#000"],g:["#e07b1a","#fff"],gg:["#e02b2b","#fff"]};
 function render(v){
+ const out=document.getElementById("out");
+ if(ABERTO!=null){const c=ALL[ABERTO];out.innerHTML=`<button class="voltar" type="button" id="volta">← Outras situações</button>`+rc(c);out.scrollTop=0;return}
  const q=norm(v).trim();
  const cs=ALL.filter(c=>c.rot&&c.rot.length).filter(c=>!q||norm(c.art).replace(/\s/g,"").includes(q.replace(/\s/g,""))||q.split(/\s+/).every(w=>norm(JSON.stringify(c)).includes(w)));
- document.getElementById("out").innerHTML=(cs.length?cs.map(rc).join(""):`<p class="vazio">Nada encontrado. Tente o número do artigo ou outra palavra.</p>`)+`<p class="fonte">${D.src}</p>`;
+ out.innerHTML=`<p class="shd">Qual a situação encontrada no local? Toque para abrir.</p>`+(cs.length?`<div class="sits">${cs.map(c=>{const k=sevc(c.rot[0].tipo),[tb,tc]=TCOR[k]||["#e4e9ec","#1c3550"];
+  return `<button class="sit" type="button" data-o="${c._i}"><span class="sa" style="--tb:${tb};--tc:${tc}">${/^\d/.test(c.art)?"Art.":""}<b>${c.art}</b></span><span>${c.t}${c.sub?`<small>${c.sub}</small>`:""}</span></button>`}).join("")}</div>`:`<p class="vazio">Nada encontrado. Tente o número do artigo ou outra palavra.</p>`)+`<p class="fonte">${D.src}</p>`;
 }
+document.addEventListener("click",e=>{const o=e.target.closest("[data-o]");if(o){ABERTO=+o.dataset.o;render("");return}
+ if(e.target.closest("#volta")){ABERTO=null;render(document.getElementById("q").value)}});
 async function tryPw(p){const key=await BM.key(p,ART.s,ART.n);D=await BM.open(ART,key);D.S.forEach(x=>x.c.forEach(c=>{c._i=ALL.length;ALL.push(c)}));
  document.getElementById("lockwrap").remove();document.getElementById("docs").hidden=false;fit();
- const q=document.getElementById("q");q.addEventListener("input",()=>render(q.value));
+ const q=document.getElementById("q");q.addEventListener("input",()=>{ABERTO=null;render(q.value)});
  const u=new URLSearchParams(location.search).get("q");if(u){q.value=u}render(q.value);
  document.getElementById("sair").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});return true}
 const s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
