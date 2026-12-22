@@ -154,6 +154,22 @@ summary::-webkit-details-marker{display:none}summary::before{content:"＋ ";}det
   .btn-form{display:block;width:100%;margin-top:10px;background:#1c3550;color:#fff;border:none;border-radius:10px;padding:13px 15px;font:800 15px/1.25 Figtree,system-ui,sans-serif;cursor:pointer;min-height:48px;text-align:left}
 .btn-form .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
 
+.fm-sheet.fz{font-family:Roboto,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;padding:0;color:#222}
+.fz .zh{display:flex;align-items:center;gap:14px;background:#e8541e;color:#fff;padding:12px 16px}
+.fz .zl{display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.05}.fz .zl .a{font-size:15px}.fz .zl .b{font-size:17px;border-left:1.5px solid rgba(255,255,255,.7);padding-left:10px}.fz .zl .b small{display:block;font-size:8px;letter-spacing:.25em;font-weight:600}
+.fz .zt{flex:1;text-align:center}.fz .zt b{display:block;font-size:20px}.fz .zt span{font-size:10px;opacity:.95}
+.fz .zn{background:#fff;color:#e8541e;font-weight:800;font-size:15px;border-radius:6px;padding:8px 14px;min-width:130px;text-align:center}
+.fz .zs{border:1px solid #ddd;border-radius:6px;margin:12px 14px;padding:10px 14px}
+.fz .zs h3{margin:0 0 8px;color:#e8541e;font-size:12.5px;text-transform:uppercase;border-bottom:1px solid #eee;padding-bottom:6px}
+.fz .zr{display:flex;flex-wrap:wrap;gap:4px 28px;margin:3px 0}.fz .zr b{font-weight:700}
+.fz .zbox{border:1px solid #ccc;border-radius:4px;min-height:70px;padding:8px;margin:4px 0 8px;white-space:pre-wrap}
+.fz .zpill{display:inline-block;background:#e8541e;color:#fff;font-weight:700;font-size:10px;border-radius:3px;padding:1px 7px}
+.fz .zsig{display:flex;gap:30px;justify-content:center}.fz .zsig div{border:1px solid #ddd;border-radius:6px;width:42%;padding:8px 10px 30px;min-height:120px;position:relative}
+.fz .zsig div b{color:#e8541e;font-size:10.5px}.fz .zsig div i{position:absolute;left:10px;right:10px;bottom:8px;border-top:1px solid #555;text-align:center;font-style:normal;font-size:10px;padding-top:2px}
+.fz .zinfo{font-size:11px;text-align:justify;margin:0 14px 12px}.fz .zinfo p{margin:0 0 7px}
+.fz .zfoot{text-align:center;font-size:9.5px;color:#666;border-top:1px solid #eee;padding:8px;margin:0 14px 10px}
+.fz .fv{color:#c81e1e}.fz .zq{float:right;width:64px;height:64px;border:1px dashed #aaa;font-size:8px;color:#888;display:flex;align-items:center;justify-content:center;text-align:center;margin-left:10px}
+@media print{.fz .zpb{page-break-before:always}.fm-sheet.fz{font-size:12px !important}}
 .vazio{padding:20px;font:600 15px/1.4 Figtree,system-ui,sans-serif;color:#5c6078}.fonte{font-size:12.5px;color:#5c6078;line-height:1.45;margin:4px 2px 14px}
 .rbar .rt{flex:1;min-width:0;font:800 15px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar button{font:800 13px/1 Figtree,system-ui,sans-serif;border-radius:10px;padding:9px 11px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
@@ -345,7 +361,7 @@ function formularioHTML(p){
 /* Impressão: se passar da folha, reduz a escala o bastante para caber em 1 página A4. */
 function escalaImpressao(){
   var sheet = document.getElementById('fm-sheet');
-  if(!sheet) return;
+  if(!sheet||sheet.dataset.multi) return;
   sheet.style.zoom = '';
   var regua = document.createElement('div');
   regua.style.cssText = 'position:absolute;visibility:hidden;height:281mm;top:0;left:0;';
@@ -425,12 +441,44 @@ function wizHtml(key){const b=W().SIT[key];let h=`<div class="wz"><p class="rotl
   if(WS.vistoria){p=wResolver(key);WP=p;if(p.ops.length){h+=`<p class="rotl">Medida administrativa</p><p class="dc">Avalie em campo a estrutura disponível: equipe, auxiliares e veículo.</p>${wcx("med",p.ops,p.med)}${p.med&&p.med!=="desc_interdicao"?`<label class="ck"><input type="checkbox" id="wsem"${WS.sem?" checked":""}><span>Sem estrutura para aplicar a medida agora (registrar o motivo em despacho no Fiscalize).</span></label>`:""}`}}
   h+=`</div>`}
  h+=`</div>`;
- h+=p?`<div class="wdoc"><div class="lb">⚠ Documento fiscal / medida administrativa<span class="vs">${p.vl}</span></div><div class="inf">Infração: ${b.nome} (Art. ${b.artigo})</div><div class="vl"><b>${p.doc}</b>${p.fundCc}</div>${p.multa?`<div class="mu">Faixa de multa do Anexo I — ${p.porte}, tipo ${b.tipo}: ${p.multa}</div>`:""}${p.n.length?`<div class="nt">${p.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}<button type="button" class="btn-form" id="ver-form">Ver o documento fiscal preenchido<span class="sub">Formulário da AGEFIS com o que já se sabe · imprime em 1 folha A4</span></button></div>`
+ h+=p?`<div class="wdoc"><div class="lb">⚠ Documento fiscal / medida administrativa<span class="vs">${p.vl}</span></div><div class="inf">Infração: ${b.nome} (Art. ${b.artigo})</div><div class="vl"><b>${p.doc}</b>${p.fundCc}</div>${p.multa?`<div class="mu">Faixa de multa do Anexo I — ${p.porte}, tipo ${b.tipo}: ${p.multa}</div>`:""}${p.n.length?`<div class="nt">${p.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}<button type="button" class="btn-form" id="ver-form">Ver o documento fiscal preenchido<span class="sub">No modelo do Fiscalize, com o que já se sabe · imprime em A4</span></button></div>`
    :`<div class="wag">Responda os passos acima e o documento a lavrar aparece aqui.</div>`;
  return h+wQuadro(key,p)}
+
+function formularioFZ(p){
+ const b=p.b,isN=p.principal==="Notificação",adv=p.termos.includes("advertencia");
+ const pz=prazosDe(b.prazos);const tipo=isN?"Notificação":"Auto de Infração";
+ const prazo=isN?`${pz.n||30} DIAS ÚTEIS (para regularizar)`:adv?`30 DIAS ÚTEIS para regularizar (Termo de Advertência) + 10 DIAS ÚTEIS para defesa`:`${pz.ai||10} DIAS ÚTEIS`;
+ let pen="";if(!isN){pen=b.penalidades.replace(/\.$/,"").toUpperCase();if(p.multa)pen+=", MULTA NO VALOR DE "+p.multa.toUpperCase().replace(" A "," ATÉ ")}else pen="NÃO SE APLICA (A NOTIFICAÇÃO CONCEDE PRAZO PARA REGULARIZAÇÃO)";
+ const fund=p.fundCc.replace(/\.$/,"").toUpperCase();
+ const ter=p.termos.filter(t=>t!=="advertencia").map(t=>"Termo de "+W().TERMO[t]);if(adv)ter.unshift("Termo de Advertência");if(p.extra944)ter.push("2º Auto de Infração pelo art. 944");
+ const r=(k,v)=>`<span><b>${k}</b> ${v||""}</span>`;
+ const info=[`A Agência de Fiscalização de Fortaleza (Agefis) é responsável pela fiscalização urbana municipal que visa a garantir o cumprimento das leis que regulam as obras e posturas urbanas, o uso e conservação das vias públicas, passeios e logradouros, o funcionamento de atividades, meio ambiente, vigilância sanitária, defesa do consumidor, transporte e o patrimônio histórico-cultural, entre outros.`,
+ `Essas regras existem para tornar nossa cidade um lugar mais organizado, sustentável, produtivo e agradável para viver, visitar, trabalhar, investir e empreender.`,
+ `Este documento é um(a) ${tipo}. O(a) Auto de Infração com ADVERTÊNCIA concede um prazo para comprovação da situação identificada. Esse prazo não pode ser prorrogado. Se a regularização da situação for comprovada dentro do prazo indicado, não será cobrada multa nem outra penalidade. Mas se a situação não for regularizada, começará a contar o prazo para apresentação de uma defesa contra o(a) Auto de Infração.`,
+ `Algumas infrações não dão prazo para regularizar a situação. Nesses casos será feito logo o(a) Auto de Infração sem notificação e sem advertência. Poderão ainda ser aplicadas imediatamente medidas administrativas, como embargo, interdição ou apreensão, pelos motivos justificados no próprio documento.`,
+ `Após a emissão do(a) Auto de Infração, um Processo Administrativo pode ser iniciado para analisar a autuação, apreciar a defesa e aplicar as penalidades. O direito à defesa é garantido pela Constituição Federal. A defesa deve ser apresentada por escrito, no prazo determinado, e não é necessário ter um advogado. Se a defesa for protocolada após o prazo, ela não será considerada pelo julgador. Se a defesa não for aceita, o autuado poderá recorrer.`,
+ `Em muitos casos, a legislação concede descontos de 20% a 50% no valor da multa se o autuado reconhecer a infração e não apresentar defesa ou recurso. Atenuantes, como a regularização da infração, a reparação do dano ambiental e a cooperação com os agentes fiscais, também podem reduzir em até 50% o valor da multa.`,
+ `Para algumas infrações o valor da multa é fixo, enquanto para outras o valor será calculado levando-se em conta a capacidade econômica do autuado. Por isso é importante fornecer documentos que comprovem a renda, a receita ou o faturamento do autuado, para que a Junta de Análise e Julgamento de Processos (JAP) possa calcular uma redução no valor da multa.`,
+ `Após a análise da defesa e do recurso, o(a) Auto de Infração pode ser anulado(a). No entanto, se for confirmado(a), a multa e as outras penalidades previstas na lei serão aplicadas. As multas devem ser pagas apenas por meio de boletos emitidos pela Agefis.`,
+ `Se a multa não for paga até a data de vencimento, ela será registrada na Dívida Ativa e cobrada na Justiça. O nome do devedor também será protestado e incluído nos cadastros de inadimplentes (Serasa, SPC e Cadin).`,
+ `Após o trânsito em julgado do processo, incidirão sobre o valor da multa outros encargos (multa e juros).`,
+ `Para esclarecimentos sobre apresentação de regularização, defesa, recurso, desinterdição, desembargo, devolução de material apreendido ou outras dúvidas e solicitações, entre em contato com a Agefis através do QR CODE do documento emitido no Fiscalize.`];
+ return `<div class="zh"><div class="zl"><span class="a">AGEFIS</span><span class="b">FORTALEZA<small>PREFEITURA</small></span></div><div class="zt"><b>${tipo}</b><span>GERÊNCIA REGIONAL DE FISCALIZAÇÃO INTEGRADA II • Emitido em ____/____/______, ____:____</span></div><div class="zn">Nº ________</div></div>
+ <div class="zs"><h3>Identificação e localização</h3><div class="zr">${r("Nome Fantasia:")}${r("Razão Social:")}</div><div class="zr">${r("CPF/CNPJ:")}</div><div class="zr">${r("Endereço:")}</div><div class="zr">${r("Bairro:")}</div><div class="zr">${r("TELEFONE/WHATSAPP:")}</div></div>
+ <div class="zs"><h3>Detalhes do documento</h3><div class="zq">QR CODE<br>(gerado no Fiscalize)</div><div class="zr">${r("Data / Hora da Fiscalização:","____/____/______, ____:____")}</div><div class="zr"><b>Situação Constatada:</b></div><div class="zbox"> </div>
+  <div class="zr">${r("Endereço:")}</div><div class="zr">${r("Bairro:")}${r("Gerência:","GERÊNCIA REGIONAL DE FISCALIZAÇÃO INTEGRADA II")}</div>
+  <div class="zr">${r("Grupo de Ocorrência:")}${r(tipo+" com ciência presencial?:",'<span class="zpill">SIM</span> / NÃO')}</div>
+  <div class="zr">${r(isN?"Prazo para Regularização:":"Prazo de Defesa:",`<span class="fv">${prazo}</span>`)}</div>
+  <div class="zr">${r("Penalidade(s) Prevista(s) para esta(s) Infração(ões):",`<span class="fv">${pen}</span>`)}</div>
+  ${ter.length?`<div class="zr">${r("Termo(s) acessório(s):",`<span class="fv">${ter.join(" + ")}</span>`)}</div>`:""}</div>
+ <div class="zs"><h3>Fundamentação legal</h3><div class="fv">${fund}</div></div>
+ <div class="zs"><h3>Assinaturas</h3><div class="zsig"><div><b>FISCAL</b><br>Nome:<br>Matrícula:<br>Data: ____/____/______<i>Assinatura</i></div><div><b>FISCAL</b><br>Nome:<br>Matrícula:<br>Data: ____/____/______<i>Assinatura</i></div></div></div>
+ <div class="zs zpb"><h3>Informações importantes</h3><div class="zinfo" style="margin:0">${info.map(x=>`<p>${x}</p>`).join("")}</div></div>
+ <div class="zfoot">AGEFIS Fiscalize • Sistema de Gestão de Fiscalização · modelo preenchido pela ferramenta (em vermelho, o que ela já sabe); confira e complete antes de lançar.</div>`}
 let WP=null;
 function wRedraw(){const c=ALL[ABERTO];const el=document.getElementById("rc-"+c._i);if(el){const y=document.getElementById("out").scrollTop;el.outerHTML=rc(c);document.getElementById("out").scrollTop=y}}
-document.addEventListener("click",e=>{if(e.target.closest("#ver-form")&&WP){abrirFormulario(formularioHTML(WP));}});
+document.addEventListener("click",e=>{if(e.target.closest("#ver-form")&&WP){abrirFormulario(formularioFZ(WP));const sh=document.getElementById("fm-sheet");sh.classList.add("fz");sh.dataset.multi="1";}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const v=b.dataset.v;
  if(b.dataset.w==="vist"){WS.vistoria=v;WS.medida="";WS.sem=false}else WS.medida=v;wRedraw()});
 document.addEventListener("change",e=>{if(e.target.id==="wcl"){WS.classif=e.target.value;WS.vistoria="";WS.medida="";WS.sem=false;wRedraw()}
