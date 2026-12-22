@@ -74,6 +74,86 @@ summary::-webkit-details-marker{display:none}summary::before{content:"＋ ";}det
 .wdoc .mu{margin-top:6px;font:700 13px/1.4 Figtree,system-ui,sans-serif;color:#0a3f38}.wdoc .nt{font-size:13px;color:#4a5550;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(28,53,80,.3);line-height:1.45}.wdoc .nt p{margin:0 0 4px}
 .wag{border:3px dashed #a9aca2;border-radius:14px;background:#fff;padding:12px;margin:0 0 12px;color:#5b665f;font-size:14px}
 .rtb .ln.aplica{background:#f4dcc0;border-left:4px solid #d97a2c;padding:3px 6px;font-weight:700;border-radius:3px}
+/* ---------- Formulário fiscal (modal) ---------- */
+  .fm-ov{display:none;position:fixed;inset:0;background:rgba(20,25,22,.55);z-index:9999;overflow:auto;padding:24px 12px;}
+  .fm-ov.show{display:block;}
+  .fm-bar{max-width:820px;margin:0 auto 10px;display:flex;gap:10px;justify-content:flex-end;position:sticky;top:-24px;z-index:2;padding:8px 0;}
+  .fm-bar button{border:none;padding:12px 18px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;}
+  .fm-bar .b-pr{background:#0f5c52;color:#fff;}
+  .fm-bar .b-fe{background:#fff;color:#444;border:1.5px solid #a9aca2;}
+  .fm-sheet{max-width:820px;margin:0 auto;background:#fff;padding:6mm 7mm;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.5);
+    font-family:Arial,Helvetica,sans-serif;color:#000;font-size:10.1px;line-height:1.28;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .fm-hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.6px solid #000;padding-bottom:5px;}
+  .fm-hdr .h-esq{display:flex;align-items:center;gap:9px;}
+  .fm-hdr .logo{font-weight:800;font-size:16px;letter-spacing:.01em;}
+  .fm-hdr .pref{font-size:9.5px;line-height:1.2;}
+  .fm-hdr .pref b{font-size:12.5px;display:block;}
+  .fm-hdr .h-dir{text-align:right;font-size:10.5px;font-weight:700;}
+  .fm-hdr .h-dir b{font-size:14px;}
+  .fm-box{border:1.6px solid #000;border-top:none;}
+  .fm-sheet table.t{border-collapse:collapse;width:100%;table-layout:fixed;}
+  .fm-sheet table.t td{border:1px solid #000;padding:2.5px 6px;vertical-align:top;font-size:9.8px;overflow-wrap:anywhere;}
+  .fm-sheet .lbl{font-weight:700;}
+  .fm-sheet .rchk{float:right;white-space:nowrap;margin-left:10px;}
+  .fm-sheet .fill{border-bottom:1px solid #000;padding:0 3px;display:inline-block;min-width:26px;}
+  .fm-sheet .sec{font-weight:700;text-align:center;padding:3px 7px;font-size:10.1px;text-transform:uppercase;
+    letter-spacing:.02em;border-bottom:1.2px solid #000;background:#e9e9e9;}
+  .fm-sheet .sec.esq{text-align:left;}
+  .fm-sheet .sec2{display:flex;border-bottom:1.2px solid #000;background:#e9e9e9;font-weight:700;text-align:center;
+    font-size:10.1px;text-transform:uppercase;letter-spacing:.02em;}
+  .fm-sheet .sec2 > div{flex:1;padding:3px 7px;}
+  .fm-sheet .sec2 > div:first-child{border-right:1.2px solid #000;}
+  .fm-sheet .tiporow{display:flex;gap:28px;border-bottom:1.2px solid #000;padding:5px 8px;font-size:11px;font-weight:700;}
+  .fm-sheet .tiporow label{display:flex;align-items:center;gap:6px;}
+  .fm-sheet .corpo{padding:5px 8px;border-bottom:1px solid #000;}
+  .fm-sheet .const{font-weight:700;font-size:9.8px;margin-bottom:3px;}
+  .fm-sheet .rb{white-space:pre-wrap;padding:3px 2px 5px;min-height:20px;}
+  .fm-sheet .med{font-weight:700;font-size:9.8px;margin-top:4px;}
+  .fm-sheet .pen{border:1px solid #000;border-top:none;}
+  .fm-sheet table.t.pen td{font-size:9.5px;border:none;padding:3px 8px;}
+  .fm-sheet .pen td.outra{width:100%;border-top:1px solid #000;}
+  .fm-sheet .pit{display:flex;align-items:flex-start;gap:5px;}
+  .fm-sheet .pit .ck{margin:1px 0 0;}
+  .fm-sheet .ck{display:inline-block;width:10px;height:10px;border:1.3px solid #000;margin-right:5px;
+    vertical-align:-1px;background:#fff;flex-shrink:0;}
+  .fm-sheet .ck.on{background:#c81e1e;border-color:#c81e1e;}
+  .fm-sheet .fv{color:#c81e1e;}
+  .fm-sheet .ci{padding:5px 8px 0;font-size:9.5px;text-align:justify;border-bottom:1px solid #000;}
+  .fm-sheet .ci-hl{background:#dcdcdc;padding:4px 7px;margin:0 -8px;font-weight:700;}
+  .fm-sheet .pz{font-size:9.6px;font-weight:700;margin-top:4px;display:flex;gap:5px;padding-bottom:4px;}
+  .fm-sheet .pz .ck{margin-top:2px;}
+  .fm-sheet .sign td{height:28px;}
+  .fm-sheet .corresp{display:block;margin-top:3px;font-weight:400;font-size:9.1px;}
+
+  @media print{
+    @page{ size:A4; margin:8mm; }
+    body > *:not(.fm-ov){display:none !important;}
+    #stage{display:none !important;}
+    .fm-ov{position:static !important;background:none !important;padding:0 !important;display:block !important;}
+    .fm-bar{display:none !important;}
+    .fm-sheet{box-shadow:none !important;margin:0 !important;max-width:none !important;padding:0 !important;
+      font-size:11.4px;line-height:1.32;}
+    .fm-sheet tr{page-break-inside:avoid;}
+    .fm-sheet table.t td{font-size:11px;padding:4px 7px;}
+    .fm-sheet .sec, .fm-sheet .sec2 > div{font-size:11.4px;padding:5px 8px;}
+    .fm-sheet .tiporow{font-size:12.6px;padding:7px 9px;}
+    .fm-sheet .const, .fm-sheet .med{font-size:11px;}
+    .fm-sheet .corpo{padding:6px 9px;}
+    .fm-sheet .rb{min-height:30px;padding:4px 2px 7px;}
+    .fm-sheet table.t.pen td{font-size:10.8px;padding:5px 9px;}
+    .fm-sheet .ci{font-size:10.8px;padding:6px 9px 0;}
+    .fm-sheet .pz{font-size:10.9px;padding-bottom:6px;}
+    .fm-sheet .sign td{height:40px;}
+    .fm-hdr{padding-bottom:7px;}
+    .fm-hdr .logo{font-size:18px;}
+    .fm-hdr .h-dir{font-size:11.5px;}
+  }
+
+  .btn-form{display:block;width:100%;margin-top:10px;background:#1c3550;color:#fff;border:none;border-radius:10px;padding:13px 15px;font:800 15px/1.25 Figtree,system-ui,sans-serif;cursor:pointer;min-height:48px;text-align:left}
+.btn-form .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
+
 .vazio{padding:20px;font:600 15px/1.4 Figtree,system-ui,sans-serif;color:#5c6078}.fonte{font-size:12.5px;color:#5c6078;line-height:1.45;margin:4px 2px 14px}
 .rbar .rt{flex:1;min-width:0;font:800 15px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar button{font:800 13px/1 Figtree,system-ui,sans-serif;border-radius:10px;padding:9px 11px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
@@ -136,6 +216,174 @@ function rc(c){const ci=SEL[c._i]||0;const sw=c.rot.length>1?`<div class="rsw">$
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ci]");if(t){const i=+t.dataset.c;SEL[i]=+t.dataset.ci;document.getElementById("rc-"+i).outerHTML=rc(ALL[i])}});
 let ABERTO=null;
 /* ---- Qual documento lavrar (incorporado) ---- */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var PENALTY_GRID = [
+  [ { id:'apreensao_bens', l:'Apreensão de bens ou mercadorias', kw:['apreensão de bens','apreensão de mercadorias'] },
+    { id:'embargo', l:'Embargo de obra ou atividade', kw:['embargo'] },
+    { id:'perda_bem', l:'Perda do bem, veículo ou equipamento', kw:['perda do bem'] } ],
+  [ { id:'cassacao', l:'Cassação de licença / registro / credenciamento / alvará / permissão', kw:['cassação'] },
+    { id:'contrapropaganda', l:'Imposição de mensagem retificadora ou de contrapropaganda', kw:['contrapropaganda'] },
+    { id:'suspensao_atividade', l:'Suspensão de atividade', kw:['suspensão parcial ou total das atividades','suspensão total das atividades','suspensão de atividade'] } ],
+  [ { id:'cancelamento', l:'Cancelamento de concessão/autorização', kw:['cancelamento de concessão'] },
+    { id:'inutilizacao', l:'Inutilização de produto', kw:['inutilização de produto'] },
+    { id:'suspensao_propaganda', l:'Suspensão de propaganda e publicidade', kw:['suspensão de propaganda'] } ],
+  [ { id:'desfazimento', l:'Desfazimento de obra ou estrutura ou demolição', kw:['demolição'] },
+    { id:'suspensao_vendas', l:'Suspensão de vendas e/ou fabricação e/ou fornecimento de produtos e/ou serviços', kw:['suspensão de vendas'] },
+    { id:'interdicao', l:'Interdição', kw:['interdição'] } ],
+  [ { id:'multa', l:'Multa no valor de:', kw:['multa simples'], fill:true },
+    { id:'advertencia', l:'Advertência', kw:['advertência'] },
+    { id:'multa_diaria', l:'Multa diária', kw:['multa diária'] } ]
+];
+
+function fv(v){ var t = String(v == null ? '' : v).trim(); return t ? '<span class="fv">' + esc(t) + '</span>' : ''; }
+function ck(on){ return '<span class="ck' + (on ? ' on' : '') + '"></span>'; }
+
+function linhasPenalidade(penalidades, multaTxt){
+  var hay = (penalidades || '').toLowerCase();
+  var linhas = PENALTY_GRID.map(function(linha){
+    return '<tr>' + linha.map(function(it){
+      var on = it.kw.some(function(k){ return hay.indexOf(k) >= 0; });
+      var f = '';
+      if(it.fill) f = (on && multaTxt)
+        ? ' <b class="fv">' + esc(multaTxt).replace(/R\$ /g, function(){ return 'R$&nbsp;'; }) + '</b>'
+        : ' <span class="fill">&nbsp;</span>';
+      return '<td><span class="pit">' + ck(on) + '<span>' + esc(it.l) + f + '</span></span></td>';
+    }).join('') + '</tr>';
+  });
+  linhas.push('<tr><td colspan="3" class="outra"><span class="pit">' + ck(false) +
+    '<span>Outra(s): <span class="fill" style="min-width:min(260px,55vw);">&nbsp;</span></span></span></td></tr>');
+  return linhas.join('');
+}
+
+function prazosDe(txt){
+  var o = {}, n = /N\s*(\d+)/.exec(txt || ''), a = /AI\s*(\d+)/.exec(txt || '');
+  if(n) o.n = n[1];
+  if(a) o.ai = a[1];
+  return o;
+}
+
+function formularioHTML(p){
+  var isNotif = p.principal === 'Notificação';
+  var isAuto  = p.principal === 'Auto de Infração';
+  var temAdv  = p.termos.indexOf('advertencia') >= 0;
+  var situacao = temAdv ? 2 : (isAuto ? 3 : 1);
+  var pz = prazosDe(p.b.prazos);
+  var termoNome = p.termos.length ? W().TERMO[p.termos[0]] : '';
+  var houve = p.regra !== '1';   // 2ª vistoria pressupõe documento fiscal anterior
+  var regul = p.b.regularizacao ||
+    'Regularizar a situação constatada acima ou apresentar defesa, nos prazos e condições indicados neste documento.';
+
+  return '' +
+  '<div class="fm-hdr">' +
+    '<div class="h-esq"><div class="logo">AGEFIS</div><div class="pref"><b>Fortaleza</b>PREFEITURA</div></div>' +
+    '<div class="h-dir">DOCUMENTO FISCAL Nº <b>__________</b><br>SÉRIE A</div>' +
+  '</div>' +
+  '<div class="fm-box">' +
+    '<div class="tiporow">' +
+      '<label>' + ck(isNotif) + 'NOTIFICAÇÃO</label>' +
+      '<label>' + ck(isAuto) + 'AUTO DE INFRAÇÃO</label>' +
+    '</div>' +
+    '<div class="sec">Identificação</div>' +
+    '<table class="t">' +
+      '<tr><td colspan="3"><span class="lbl">NOME / RAZÃO SOCIAL:</span></td></tr>' +
+      '<tr><td colspan="3"><span class="lbl">NOME FANTASIA:</span></td></tr>' +
+      '<tr><td style="width:38%"><span class="lbl">CPF/CNPJ:</span></td>' +
+        '<td style="width:32%"><span class="lbl">DATA DE NASCIMENTO:</span></td>' +
+        '<td><span class="lbl">FISCALIZE/SPU Nº:</span></td></tr>' +
+      '<tr><td colspan="2"><span class="lbl">ENDEREÇO:</span></td><td><span class="lbl">BAIRRO:</span></td></tr>' +
+      '<tr><td colspan="2"><span class="rchk">' + ck(false) + 'O MESMO</span><span class="lbl">LOCAL DA INFRAÇÃO:</span></td>' +
+        '<td><span class="lbl">BAIRRO:</span></td></tr>' +
+      '<tr><td colspan="2"><span class="lbl">ATIVIDADE ECONÔMICA:</span></td><td><span class="lbl">E-MAIL:</span></td></tr>' +
+    '</table>' +
+    '<div class="sec">Descrição</div>' +
+    '<div class="corpo">' +
+      '<div class="const">ÀS <b>____</b> HORAS DO DIA <b>____</b> DO MÊS DE <b>________</b> DO ANO DE <b>____</b>&nbsp; CONSTATOU-SE O SEGUINTE:</div>' +
+      '<div class="rb"> </div>' +
+      '<div class="med">MEDIDAS NECESSÁRIAS PARA REGULARIZAÇÃO:</div>' +
+      '<div class="rb fv">' + esc(regul) + '</div>' +
+    '</div>' +
+    '<table class="t">' +
+      '<tr><td style="width:60%"><span class="lbl">HOUVE LAVRATURA ANTERIOR DE TERMO FISCAL?</span> ' +
+        ck(!houve) + 'NÃO &nbsp; ' + ck(houve) + 'SIM</td>' +
+        '<td><span class="lbl">NÚMERO DO TERMO ANTERIOR LAVRADO:</span></td></tr>' +
+      '<tr><td><span class="lbl">PREENCHIMENTO DA FOLHA DE COMPLEMENTAÇÃO?</span> ' + ck(true) + 'NÃO &nbsp; ' + ck(false) + 'SIM</td>' +
+        '<td><span class="lbl">PREENCHIMENTO DE TERMO DE:</span> ' + ck(!termoNome) + 'NÃO &nbsp; ' + ck(!!termoNome) +
+        'SIM &nbsp; <span style="display:inline-block">QUAL? ' +
+        (termoNome ? '<b class="fv">' + esc(termoNome) + '</b>' : '') + '</span></td></tr>' +
+    '</table>' +
+    '<div class="sec esq">FUNDAMENTAÇÃO LEGAL. O CONSTANTE NA DESCRIÇÃO ACIMA CONSTITUI INFRAÇÃO AOS SEGUINTES DISPOSITIVOS:</div>' +
+    '<div class="corpo"><div class="rb fv"><b>' + esc(p.fundCc) + '</b></div></div>' +
+    '<div class="sec">Penalidades para esta Infração</div>' +
+    '<table class="t pen">' + linhasPenalidade(isNotif ? '' : p.b.penalidades, p.multa) + '</table>' +
+    '<div class="ci">' +
+      '<div class="ci-hl">DEI CIÊNCIA E LAVREI O PRESENTE DOCUMENTO. INTIMEI O RESPONSÁVEL PELA IRREGULARIDADE A SUSPENDER O FATO GERADOR DA INFRAÇÃO, A PAGAR A MULTA DEVIDA OU A APRESENTAR DEFESA NO PRAZO ABAIXO INDICADO. DEI CIÊNCIA, AINDA, QUE RESPONDERÁ A UM PROCESSO ADMINISTRATIVO FISCAL, CASO SEJA CONSTATADO QUE NÃO HOUVE A REGULARIZAÇÃO.</div>' +
+      '<div class="pz">' + ck(situacao === 1) + '<span>Deverá regularizar a situação acima descrita no prazo de ' +
+        (situacao === 1 && pz.n ? fv(pz.n) : '____') +
+        ' dias, a contar do próximo dia útil, sob pena de ser lavrado Auto de Infração caso seja constatado que não houve a regularização.</span></div>' +
+      '<div class="pz">' + ck(situacao === 2) + '<span>Deverá comprovar a regularização da situação acima descrita no prazo concedido no Termo de Advertência em anexo, ou apresentar defesa no prazo de 10 (dez) dias úteis, contado a partir do fim do prazo para regularização, sob pena de revelia.</span></div>' +
+      '<div class="pz">' + ck(situacao === 3) + '<span>A defesa deverá ser protocolada por escrito em uma das unidades da Agência de Fiscalização de Fortaleza (AGEFIS), no prazo de ' +
+        (situacao === 3 ? fv(pz.ai || '10') : '____') +
+        ' (dez) dias úteis, a contar do próximo dia útil, sob pena de revelia, inscrição do débito na dívida ativa, no cadastro de inadimplentes e outras penalidades legais.</span></div>' +
+    '</div>' +
+    '<div class="sec2"><div>CIENTE, RECEBI A 1ª VIA</div><div>AUTORIDADE FISCALIZADORA</div></div>' +
+    '<table class="t sign">' +
+      '<tr><td style="width:50%"><span class="lbl">NOME DO CIENTIFICADO:</span>' +
+        '<label class="corresp">' + ck(false) + 'ENVIADO VIA CORRESPONDÊNCIA COM AVISO DE RECEBIMENTO.</label></td>' +
+        '<td><span class="lbl">NOME DO FISCAL:</span></td></tr>' +
+      '<tr><td><span class="lbl">ASSINATURA DO CIENTIFICADO:</span></td><td><span class="lbl">ASSINATURA DO FISCAL:</span></td></tr>' +
+      '<tr><td><span class="lbl">FORTALEZA,</span> ____/____/______</td><td><span class="lbl">MATRÍCULA:</span></td></tr>' +
+    '</table>' +
+  '</div>' +
+  (p.termos.length || p.extra944
+    ? '<p style="font-size:10px;margin:7px 2px 0;color:#000;">Este é o documento fiscal principal. ' +
+      (p.termos.length ? 'Lavre também o <b>Termo de ' + esc(W().TERMO[p.termos[0]]) + '</b> em formulário próprio. ' : '') +
+      (p.extra944 ? 'Lavre ainda o segundo Auto de Infração, pelo art. 944 (descumprimento da interdição). ' : '') +
+      '</p>'
+    : '');
+}
+
+/* Impressão: se passar da folha, reduz a escala o bastante para caber em 1 página A4. */
+function escalaImpressao(){
+  var sheet = document.getElementById('fm-sheet');
+  if(!sheet) return;
+  sheet.style.zoom = '';
+  var regua = document.createElement('div');
+  regua.style.cssText = 'position:absolute;visibility:hidden;height:281mm;top:0;left:0;';
+  (sheet.parentElement || document.body).appendChild(regua);
+  var alturaPagina = regua.getBoundingClientRect().height;
+  regua.remove();
+  var h = sheet.getBoundingClientRect().height;
+  if(alturaPagina > 0 && h > alturaPagina) sheet.style.zoom = String(Math.max(0.6, (alturaPagina / h) - 0.005));
+}
+window.addEventListener('beforeprint', escalaImpressao);
+window.addEventListener('afterprint', function(){
+  var s = document.getElementById('fm-sheet'); if(s) s.style.zoom = '';
+});
+
+function abrirFormulario(html){
+  var ov = document.getElementById('fm-ov');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.id = 'fm-ov'; ov.className = 'fm-ov';
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML =
+      '<div class="fm-bar">' +
+        '<button type="button" class="b-pr">Imprimir / Salvar PDF</button>' +
+        '<button type="button" class="b-fe">Fechar</button>' +
+      '</div><div class="fm-sheet" id="fm-sheet"></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.b-pr').addEventListener('click', function(){ window.print(); });
+    ov.querySelector('.b-fe').addEventListener('click', function(){ ov.classList.remove('show'); });
+    ov.addEventListener('click', function(e){ if(e.target === ov) ov.classList.remove('show'); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') ov.classList.remove('show'); });
+  }
+  document.getElementById('fm-sheet').innerHTML = html;
+  ov.classList.add('show');
+  ov.scrollTop = 0;
+  ov.querySelector('.b-fe').focus();
+}
+
+
 let WS={classif:"",vistoria:"",medida:"",exc747:false,sem:false};
 const W=()=>D.wiz;
 function wGrupo(v){const o=W().CLASSIF.find(x=>x.v===v);return o?o.g:"outro"}
@@ -161,7 +409,7 @@ function wResolver(key){const b=W().SIT[key];const vO=b.vistorias.find(v=>v[0]==
  if(x944)n.push("Lavre dois Autos de Infração: um pela infração principal (Art. 877) e outro pelo art. 944, pelo descumprimento da interdição aplicada em vistoria anterior.");
  if(tm.includes("desfazimento"))n.push("Aplicado o desfazimento, fica a critério da fiscalização a apreensão das partes desmontadas (Art. 961, §1º).");
  if(b.regularizacao)n.push("Regularização: "+b.regularizacao);
- return {b,grupo:ma?"mei":"outro",regra,doc:partes.join(" + ")+".",fundCc,pr,n,multa:pr==="Notificação"?"":wFaixa(b.tipo,WS.classif),porte:wCurto(WS.classif),vl:vO[1],rl:regra==="demais"?"Demais vistorias":vO[1],ops,med}}
+ return {b,grupo:ma?"mei":"outro",regra,doc:partes.join(" + ")+".",fundCc,pr,principal:pr,termos:tm,extra944:x944,n,multa:pr==="Notificação"?"":wFaixa(b.tipo,WS.classif),porte:wCurto(WS.classif),vl:vO[1],rl:regra==="demais"?"Demais vistorias":vO[1],ops,med}}
 const wcx=(nome,itens,sel)=>`<div class="op">${itens.map(it=>`<button type="button" class="cx" data-w="${nome}" data-v="${it[0]}" aria-pressed="${it[0]===sel}">${it[1]}</button>`).join("")}</div>`;
 function wQuadro(key,p){const b=W().SIT[key];
  const gs=b.docs.map(g=>`<div class="gt">${g.titulo}</div>${g.linhas.map(l=>`<p class="ln${p&&l.regra&&g.grupo===p.grupo&&l.regra===p.regra?" aplica":""}">${l.txt}</p>`).join("")}`).join("");
@@ -174,13 +422,15 @@ function wizHtml(key){const b=W().SIT[key];let h=`<div class="wz"><p class="rotl
  ${WS.classif&&wGrupo(WS.classif)==="mei"?`<label class="ck"><input type="checkbox" id="w747"${WS.exc747?" checked":""}><span>Há reincidência, fraude, resistência ou embaraço à fiscalização? Se sim, o benefício da Notificação não se aplica.</span></label>`:""}`;
  let p=null;
  if(WS.classif){h+=`<div class="stp"><p class="rotl"><span class="n">2</span>Qual vistoria</p><p class="dc">Nº de vezes em que a infração já foi constatada neste TPU. Pela orientação da DIPLAN, a contagem é por TPU, pelo art. ${b.artigo}, qualquer que seja a cláusula descumprida.</p>${wcx("vist",b.vistorias.map(v=>[v[0],v[1]]),WS.vistoria)}`;
-  if(WS.vistoria){p=wResolver(key);if(p.ops.length){h+=`<p class="rotl">Medida administrativa</p><p class="dc">Avalie em campo a estrutura disponível: equipe, auxiliares e veículo.</p>${wcx("med",p.ops,p.med)}${p.med&&p.med!=="desc_interdicao"?`<label class="ck"><input type="checkbox" id="wsem"${WS.sem?" checked":""}><span>Sem estrutura para aplicar a medida agora (registrar o motivo em despacho no Fiscalize).</span></label>`:""}`}}
+  if(WS.vistoria){p=wResolver(key);WP=p;if(p.ops.length){h+=`<p class="rotl">Medida administrativa</p><p class="dc">Avalie em campo a estrutura disponível: equipe, auxiliares e veículo.</p>${wcx("med",p.ops,p.med)}${p.med&&p.med!=="desc_interdicao"?`<label class="ck"><input type="checkbox" id="wsem"${WS.sem?" checked":""}><span>Sem estrutura para aplicar a medida agora (registrar o motivo em despacho no Fiscalize).</span></label>`:""}`}}
   h+=`</div>`}
  h+=`</div>`;
- h+=p?`<div class="wdoc"><div class="lb">⚠ Documento fiscal / medida administrativa<span class="vs">${p.vl}</span></div><div class="inf">Infração: ${b.nome} (Art. ${b.artigo})</div><div class="vl"><b>${p.doc}</b>${p.fundCc}</div>${p.multa?`<div class="mu">Faixa de multa do Anexo I — ${p.porte}, tipo ${b.tipo}: ${p.multa}</div>`:""}${p.n.length?`<div class="nt">${p.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}</div>`
+ h+=p?`<div class="wdoc"><div class="lb">⚠ Documento fiscal / medida administrativa<span class="vs">${p.vl}</span></div><div class="inf">Infração: ${b.nome} (Art. ${b.artigo})</div><div class="vl"><b>${p.doc}</b>${p.fundCc}</div>${p.multa?`<div class="mu">Faixa de multa do Anexo I — ${p.porte}, tipo ${b.tipo}: ${p.multa}</div>`:""}${p.n.length?`<div class="nt">${p.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}<button type="button" class="btn-form" id="ver-form">Ver o documento fiscal preenchido<span class="sub">Formulário da AGEFIS com o que já se sabe · imprime em 1 folha A4</span></button></div>`
    :`<div class="wag">Responda os passos acima e o documento a lavrar aparece aqui.</div>`;
  return h+wQuadro(key,p)}
+let WP=null;
 function wRedraw(){const c=ALL[ABERTO];const el=document.getElementById("rc-"+c._i);if(el){const y=document.getElementById("out").scrollTop;el.outerHTML=rc(c);document.getElementById("out").scrollTop=y}}
+document.addEventListener("click",e=>{if(e.target.closest("#ver-form")&&WP){abrirFormulario(formularioHTML(WP));}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const v=b.dataset.v;
  if(b.dataset.w==="vist"){WS.vistoria=v;WS.medida="";WS.sem=false}else WS.medida=v;wRedraw()});
 document.addEventListener("change",e=>{if(e.target.id==="wcl"){WS.classif=e.target.value;WS.vistoria="";WS.medida="";WS.sem=false;wRedraw()}
