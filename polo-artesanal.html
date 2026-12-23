@@ -11,7 +11,7 @@
 <style>
 /* Plano: página única centrada; placa de box em amarelo-ouro como único ponto de ousadia; resto em tons frios de índigo. */
 :root{--bg:#eceef5;--surface:#fff;--ink:#181b34;--ink2:#4f5372;--line:#d8dbe9;--accent:#3a3fb5;--accent-ink:#fff;--plate:#f5b81c;--plate-ink:#241a00;
---ok:#17803d;--ok-bg:#dff3e6;--warn:#c62222;--warn-bg:#fde3e1;--info:#0b7a6f;--info-bg:#d3f0ec;--mute:#5c6078;--mute-bg:#e8e9f1;--pmf:#1a5fd0;--pmf-bg:#dbe7fb;--closed:#7a3fc0;--closed-bg:#ebdff9;
+--ok:#17803d;--ok-bg:#dff3e6;--warn:#c62222;--warn-bg:#fde3e1;--info:#0b7a6f;--info-bg:#d3f0ec;--mute:#5c6078;--mute-bg:#e8e9f1;--pmf:#6b7080;--pmf-bg:#e8e9f1;--closed:#c99700;--closed-bg:#fff3c4;
 --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#10121e;--surface:#1a1d2f;--ink:#eceefa;--ink2:#a4a8c6;--line:#2c3050;--accent:#9296ff;--accent-ink:#10121e;--ok:#5fd18a;--ok-bg:#16301f;--warn:#ff7b72;--warn-bg:#3d1a1a;--info:#4fd6c4;--info-bg:#12332f;--mute:#a4a8c6;--mute-bg:#262a44;--pmf:#7fb2ff;--pmf-bg:#15283d;--closed:#c4a1ff;--closed-bg:#2a1d44;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10121e;--surface:#1a1d2f;--ink:#eceefa;--ink2:#a4a8c6;--line:#2c3050;--accent:#9296ff;--accent-ink:#10121e;--ok:#5fd18a;--ok-bg:#16301f;--warn:#ff7b72;--warn-bg:#3d1a1a;--info:#4fd6c4;--info-bg:#12332f;--mute:#a4a8c6;--mute-bg:#262a44;--pmf:#7fb2ff;--pmf-bg:#15283d;--closed:#c4a1ff;--closed-bg:#2a1d44;color-scheme:dark}
@@ -93,7 +93,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="nao" style="--c:var(--ok)"><b id="n-nao"></b><span>Não autuados</span><small id="n-nao-sub"></small></button>
     <p class="grp">Autos por ano</p>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="a24" style="--c:var(--warn)"><b id="n-a24"></b><span>Autos de 2024</span><small id="n-a24-sub"></small></button>
-    <button type="button" class="stat" role="radio" aria-checked="false" data-f="a26" style="--c:#b3127a"><b id="n-a26"></b><span>Autos de 2026</span><small id="n-a26-sub"></small></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="a26" style="--c:#1a5fd0"><b id="n-a26"></b><span>Autos de 2026</span><small id="n-a26-sub"></small></button>
     <p class="grp">Fechados e projeto PMF-SDE</p>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="pmf" style="--c:var(--pmf)"><b id="n-pmf"></b><span>Projeto PMF-SDE</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="f3" style="--c:var(--closed)"><b id="n-f3"></b><span>Fechado nas 3 vistorias de 2024</span><small id="n-f3-sub"></small></button>
@@ -139,7 +139,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .fact .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;background:var(--mute-bg);color:var(--mute)}
 .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.k-ok{--c:var(--ok);--cb:var(--ok-bg)}.k-warn{--c:var(--warn);--cb:var(--warn-bg)}.k-info{--c:var(--info);--cb:var(--info-bg)}.k-mute{--c:var(--mute);--cb:var(--mute-bg)}.k-pmf{--c:var(--pmf);--cb:var(--pmf-bg)}.k-closed{--c:var(--closed);--cb:var(--closed-bg)}.k-a26{--c:#b3127a;--cb:#fbe0f0}.k-a2426{--c:#b3127a;--cb:#fde3e1}
+.k-ok{--c:var(--ok);--cb:var(--ok-bg)}.k-warn{--c:var(--warn);--cb:var(--warn-bg)}.k-info{--c:var(--info);--cb:var(--info-bg)}.k-mute{--c:var(--mute);--cb:var(--mute-bg)}.k-pmf{--c:var(--pmf);--cb:var(--pmf-bg)}.k-closed{--c:var(--closed);--cb:var(--closed-bg)}.k-a26{--c:#1a5fd0;--cb:#dbe7fb}.k-a2426{--c:#6d4c41;--cb:#efe5df}
 .pill,.tag{background:var(--cb);color:var(--c)}
 .fact.wide{grid-column:1/-1}
 .pname{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2}
@@ -168,7 +168,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .auto{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:.02em}
 .none{color:var(--ink2);font-size:15px}
 .ph.empty{background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--line) 45%,transparent) 10px 11px)}
-.y26{padding:8px 24px 16px;display:grid;gap:12px}.y26 h3{margin:4px 0 0;font:800 17px/1.2 var(--body);color:#b3127a}.y26 .ph{--c:#b3127a}.y26 p{margin:0}.y26a{font-weight:700;color:#b3127a;text-decoration:underline}.y26 .sm{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.y26{padding:8px 24px 16px;display:grid;gap:12px}.y26 h3{margin:4px 0 0;font:800 17px/1.2 var(--body);color:#1a5fd0}.y26 .ph{--c:#1a5fd0}.y26 p{margin:0}.y26a{font-weight:700;color:#1a5fd0;text-decoration:underline}.y26 .sm{font-size:12.5px;color:var(--ink2);margin-top:3px}
 .autos{padding:8px 24px 20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .autos .lab{margin:0 4px 0 0}
 .autos .auto{font-size:15px;background:var(--mute-bg);padding:3px 10px;border-radius:8px}
@@ -281,7 +281,7 @@ function cardHtml(r){
         <div class="fact"><span class="k">Situação (2024)</span><span class="pill k-${sitKind(r[1])}">${esc(s)}</span></div>
         <div class="fact"><span class="k">Permissionário (2024)</span><span class="pill k-${permKind(r[2])}">${esc(p)}</span></div>
         <div class="fact"><span class="k">Autos de 2024</span><span class="big">${autos.length}</span></div>
-        ${NB.has(n)?`<div class="fact"><span class="k">Autos de 2026</span><span class="big" style="color:#b3127a">${NB.get(n).length}</span></div>`:""}
+        ${NB.has(n)?`<div class="fact"><span class="k">Autos de 2026</span><span class="big" style="color:#1a5fd0">${NB.get(n).length}</span></div>`:""}
         ${people(r).map(f=>`<div class="fact wide"><span class="k">Autuado no Fiscalize</span><span class="pname">${esc(f[3])}</span><span class="pdoc">${f[2]?(f[2].length===14?"CNPJ ":"CPF ")+esc(fmtDoc(f[2])):"Sem CPF no cadastro"}</span></div>`).join("")}
       </div>
     </div>
