@@ -70,10 +70,10 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=803c92dd"></script>
+<script src="assets/gw.js?v=83bf609d"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
-<script src="assets/pesq.js?v=c7fa68f0"></script>
+<script src="assets/pesq.js?v=f57c5f0d"></script>
 <script>
 (async function(){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -132,7 +132,7 @@ function autosHtml(f){const L=[],by={};
   if(r.m==="perm")add({n:r.a,dt:r.dt,op:"perm",sit:r.sit+(r.ut?" · última movimentação "+r.ut:""),art:r.fund,inf:r.inf,loc:[r.loc,r.bai].filter(Boolean).join(" — "),tpu:r.tpu,pen:r.termo,cie:r.cie,spu:r.spu,os:r.os,obs:r.obs,av:r.av,tpuant:r.tpuant,fid:r.fid,pid:r.pid,pdf:r.pdf,adv:r.adv,ver:"permissionario-legal.html?q="+encodeURIComponent(dig(r.a))});
   else if(r.m==="polo")add({n:r.a,dt:r.dt||String(r.ano||""),op:"polo",sit:r.sit,art:r.base,inf:r.inf,loc:r.bx&&r.bx.length?"Polo Artesanal, box "+r.bx.map(b=>String(b).padStart(2,"0")).join(" e "):"",pen:r.termo,fase:r.fase,spu:r.spu,os:r.os,oss:r.oss,obs:r.obs,fid:r.fid,pid:r.pid,pdf:r.pdf,adv:r.adv,ver:r.bx&&r.bx.length?"polo-artesanal.html?q="+r.bx[0]:""});
   else if(r.m==="chk")(r.docs||[]).forEach(x=>add({n:x[0],tipo:x[1],dt:x[5]||"",op:"chk",sit:x[3],inf:x[2],loc:r.nome,fid:x[4],pdf:x[6],ver:"check-in-seguro.html?id="+encodeURIComponent(r.id)}))});
- (f.h||[]).forEach(x=>add({n:x.n,dt:x.dt,sit:x.sit,art:x.art,inf:x.desc,loc:x.loc,nf:x.nf,multa:x.multa,julg:x.julg,tj:x.tj,fis:x.fis,gr:x.gr,fid:x.fid}));
+ (f.h||[]).forEach(x=>add({n:x.n,tipo:x.tipo,dt:x.dt,sit:x.sit,art:x.art,inf:x.desc,loc:x.loc,nf:x.nf,multa:x.multa,julg:x.julg,tj:x.tj,fis:x.fis,gr:x.gr,fid:x.fid}));
  if(!L.length)return "";
  L.sort((a,b)=>dkey(b.dt).localeCompare(dkey(a.dt)));
  const c={};L.forEach(x=>{const s=String(x.art||"");const m=s.match(/arts?\.\s*([\d, ]+)/i)||s.match(/^(\d{3})/);if(m)m[1].split(",").map(s=>s.trim()).filter(a=>a&&!/^95\d|^960$/.test(a)).forEach(a=>c[a]=(c[a]||0)+1)});
