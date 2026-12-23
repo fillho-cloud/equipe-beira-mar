@@ -243,7 +243,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');set
 const flink=p=>`<a href="${FISCALIZE}${p.slice(-7)}/detalhe" target="_blank" rel="noopener">Abrir no Fiscalize</a>`;
 
 function status(l){
-  if(l.id==='9')return {t:'A conferir',c:'purple',b:'purple'};
+  if(l.id==='9')return {t:'Em construção (a conferir)',c:'purple',b:'purple'};
   if(l.id==='21')return {t:'Hotel demolido',c:'purple',b:'purple'};
   if(!l.docs.length)return {t:'Conforme',c:'ok',b:'ok'};
   if(l.rstat==='feito')return {t:'Retorno feito',c:'info',b:'info'};
@@ -261,7 +261,7 @@ function F(){return [
  {k:'doc',l:'Com documento fiscal',f:l=>l.docs.length>0,t:'bad',s:()=>{const n=L.filter(l=>l.docs.length&&l.grupo==='parte').length;return n?`${n} deles entre os tratados à parte`:''}},
  {k:'conf',l:'Conformes na vistoria inicial',f:l=>!l.docs.length&&l.conforme==='Sim',t:'ok'},
  {k:'feito',l:'Retorno feito',f:l=>l.rstat==='feito',t:'info',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
- {k:'pend',l:'Retorno pendente',f:l=>l.rstat==='pendente',t:'warn',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
+ {k:'pend',l:'Retorno pendente',f:l=>l.rstat==='pendente',t:'bad',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
  {k:'def',l:'Com defesa',f:hasDefesa,t:'info'},
  {k:'parte',l:'A tratar à parte',f:l=>l.grupo==='parte',t:'purple'},
  
@@ -278,8 +278,8 @@ function renderFilters(){
   });
 }
 function renderGrid(title){
-  const cols=new Set(curList.map(l=>status(l).b));
-  const leg=cols.size>1?`<div class="legend">${[['ok','Conforme'],['info','Retorno feito'],['bad','Retorno pendente'],['purple','A conferir']].filter(x=>cols.has(x[0])).map(x=>`<span class="chip c-${x[0]}">${x[1]}</span>`).join('')}</div>`:'';
+  const sts=[...new Map(curList.map(l=>{const s=status(l);return [s.t,s.b]})).entries()];   // legenda = situações que aparecem na grade
+  const leg=sts.length>1?`<div class="legend">${sts.map(([t,b])=>`<span class="chip c-${b}">${esc(t)}</span>`).join('')}</div>`:'';
   $('gridwrap').innerHTML=`<div class="small" style="margin-top:10px">${esc(title)}: ${curList.length} ${curList.length===1?'local':'locais'}. Toque para abrir.</div>${leg}<div class="grid">${curList.map(l=>{const s=status(l);return `<button class="gitem b-${s.b}" data-id="${l.id}" type="button"><div class="gt">${esc(l.nome)}</div><div class="gs">${l.docs.length?l.docs.length+' documento'+(l.docs.length>1?'s':'')+' · ':''}${s.t} · ${l.equipe}</div></button>`}).join('')}</div>`;
   $('gridwrap').querySelectorAll('.gitem').forEach(b=>b.onclick=()=>{openLocal(b.dataset.id,curList);window.scrollTo({top:0,behavior:'smooth'})});
 }
@@ -325,7 +325,7 @@ function renderCard(l){
   const plate=l.anexo?`${l.anexo}<small>ANEXO III</small>`:(l.cat==='Restaurante'?'🍽<small>REST.</small>':'OS<small>DIRETA</small>');
   const chips=[`<span class="chip c-${s.c}">${s.t}</span>`,`<span class="chip c-gray">${esc(l.cat)}</span>`,`<span class="chip c-gray">Equipe ${esc(l.equipe)}</span>`];
   if(l.docs.length)chips.push(`<span class="chip c-bad">${l.docs.length} documento${l.docs.length>1?'s':''}</span>`);
-  if(l.aviso.length&&s.t!=='A conferir')chips.push(`<span class="chip c-purple">A conferir</span>`);
+  if(l.aviso.length&&!/conferir/i.test(s.t))chips.push(`<span class="chip c-purple">A conferir</span>`);
   let h=`<div class="card" id="card"><div class="chead"><div class="plate">${plate}</div><div style="flex:1;min-width:0"><div class="ttl">${esc(l.nome)}</div><div class="sub">${esc(l.razao[0])}</div><div class="chips">${chips.join('')}</div></div></div><div class="cbody">`;
   h+=`<div class="blk"><h3>Dados do local</h3><dl class="kv">`;
   h+=`<dt>CNPJ</dt><dd>${l.cnpj.map((c,i)=>esc(c)+(l.cnpj.length>1?(i?' (condomínio)':' (hotel)'):'')).join('<br>')}</dd>`;

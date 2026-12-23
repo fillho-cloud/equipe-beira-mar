@@ -53,7 +53,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .lost p{margin:0;color:var(--ink2)}
 .rise{animation:rise .22s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.k-ok{--c:var(--ok);--cb:var(--ok-bg)}.k-warn{--c:var(--warn);--cb:var(--warn-bg)}.k-info{--c:var(--info);--cb:var(--info-bg)}.k-mute{--c:var(--mute);--cb:var(--mute-bg)}.k-pmf{--c:var(--pmf);--cb:var(--pmf-bg)}.k-closed{--c:var(--closed);--cb:var(--closed-bg)}.k-amb{--c:var(--amb);--cb:var(--amb-bg)}.k-acc{--c:var(--accent);--cb:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.k-pd{--c:#1565c0;--cb:#e1ecfb}.k-nl{--c:#6d4c41;--cb:#efe5df}.k-ok{--c:var(--ok);--cb:var(--ok-bg)}.k-warn{--c:var(--warn);--cb:var(--warn-bg)}.k-info{--c:var(--info);--cb:var(--info-bg)}.k-mute{--c:var(--mute);--cb:var(--mute-bg)}.k-pmf{--c:var(--pmf);--cb:var(--pmf-bg)}.k-closed{--c:var(--closed);--cb:var(--closed-bg)}.k-amb{--c:var(--amb);--cb:var(--amb-bg)}.k-acc{--c:var(--accent);--cb:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--cb);color:var(--c);white-space:nowrap}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .tag.sq{border-radius:8px;font-weight:600}.tag.sq::before{display:none}
@@ -66,6 +66,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);lin
 .prow .mt{grid-column:1;font-size:13.5px;color:var(--ink2);font-family:var(--mono)}
 .prow .tg{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .prow .tg .tag{font-size:12.5px;padding:2px 9px}
+.legend .lgt::before{display:none}.legend .lgt{font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-4px 0 14px;font-size:13px;color:var(--ink2)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
 .note{margin:0;font-size:14px;color:var(--ink2)}
@@ -156,12 +157,12 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
   <p class="grp" id="grp-sit">Situação dos autos no Fiscalize</p>
   <div class="stats" id="seg2" role="radiogroup" aria-label="Filtrar por situação no Fiscalize">
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="RV" style="--c:var(--warn)"><b id="n-RV"></b><span>Mantido à revelia</span></button>
-    <button type="button" class="stat" role="radio" aria-checked="false" data-f="PD" style="--c:var(--info)"><b id="n-PD"></b><span>Em prazo de defesa</span></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="PD" style="--c:#1565c0"><b id="n-PD"></b><span>Em prazo de defesa</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="ER" style="--c:var(--info)"><b id="n-ER"></b><span>Em regularização</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="CD" style="--c:var(--pmf)"><b id="n-CD"></b><span>Com defesa</span><small id="n-CD-sub"></small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="AA" style="--c:var(--amb)"><b id="n-AA"></b><span>Aguardando AR</span></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="AQ" style="--c:var(--mute)"><b id="n-AQ"></b><span>Arquivado</span></button>
-    <button type="button" class="stat" role="radio" aria-checked="false" data-f="NL" style="--c:var(--amb)"><b id="n-NL"></b><span>Auto de papel não lançado</span><small>ainda fora do Fiscalize</small></button>
+    <button type="button" class="stat" role="radio" aria-checked="false" data-f="NL" style="--c:#6d4c41"><b id="n-NL"></b><span>Auto de papel não lançado</span><small>ainda fora do Fiscalize</small></button>
     <button type="button" class="stat" role="radio" aria-checked="false" data-f="XX" style="--c:var(--closed)"><b id="n-XX"></b><span>Não localizado</span><small>auto fora do Fiscalize</small></button>
   </div>
   <p class="grp">Local e histórico</p>
@@ -182,11 +183,11 @@ mark{background:color-mix(in srgb,var(--plate) 45%,transparent);color:inherit;bo
 
 <script>
 function boot(P){
-const FZDATE="05/12/2026";
-const ST={RV:["Mantido à revelia","warn"],PD:["Em prazo de defesa","info"],NL:["Auto de papel · ainda não lançado no Fiscalize","amb"],ER:["Em regularização","info"],CD:["Defesa apresentada","pmf"],DI:["Defesa fora do prazo","pmf"],AA:["Aguardando AR","amb"],AQ:["Arquivado","mute"],XX:["Não localizado","closed"]};
+const FZDATE="23/12/2026";
+const ST={RV:["Mantido à revelia","warn"],PD:["Em prazo de defesa","pd"],NL:["Auto de papel · ainda não lançado no Fiscalize","nl"],ER:["Em regularização","info"],CD:["Defesa apresentada","pmf"],DI:["Defesa fora do prazo","pmf"],AA:["Aguardando AR","amb"],AQ:["Arquivado","mute"],XX:["Não localizado","closed"]};
 const HS={TJ:"transitado em julgado",AQ:"arquivado",RV:"revelia",ER:"em regularização",AA:"aguardando AR",AC:"aguardando ciência por AR",MT:"mantido",MR:"mantido, em prazo de recurso",PR:"aguardando despacho da Presidência",CD:"com defesa",NULL:"sem situação registrada",NT:"notificação"};
 const HK={TJ:"warn",AQ:"mute",RV:"warn",ER:"info",AA:"amb",AC:"amb",MT:"warn",MR:"warn",PR:"amb",CD:"pmf",NULL:"mute",NT:"mute"};
-const RANK={closed:6,warn:5,amb:4,pmf:3,info:2,mute:1};
+const RANK={closed:8,warn:7,nl:6,amb:5,pd:4,pmf:3,info:2,mute:1};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/\s+/g," ").trim();
@@ -194,7 +195,7 @@ const fmtCpf=d=>d.length===11?d.replace(/(.{3})(.{3})(.{3})(.{2})/,"$1.$2.$3-$4"
 const fmtAuto=a=>/-E$/.test(a)?a:a.replace(/(\d{3})$/,".$1")+"-A";
 const PDF=(id,n)=>`https://api-v2.agefis.fortaleza.ce.gov.br/arquivos/visualizar?id=${id}&pasta=AUTOS&nome=${encodeURIComponent(n)}`;
 const FZURL=p=>`https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/processo/${p}/detalhe`;
-P.sort((x,y)=>x.n.localeCompare(y.n,"pt",{sensitivity:"base"}));P.forEach((p,i)=>{p.i=i;p.N=norm(p.n);p.k=p.A.map(a=>ST[a.s][1]).reduce((x,y)=>RANK[y]>RANK[x]?y:x,"mute");p.rein=p.A.some(a=>a.rein);p.tr=[...new Set(p.A.map(a=>a.tr))];p.NF=[...new Set(p.A.map(a=>(a.nf||"").trim()).filter(Boolean))];p.F=norm(p.NF.join(" "));p.L=norm(p.A.map(a=>[a.loc,a.bai,"TPU "+(a.tpu||"")].join(" ")).join(" "));p.X=p.A.flatMap(a=>[a.tpu,a.spu,a.os,a.pid].filter(Boolean).map(x=>String(x).replace(/\D/g,"")))});
+P.sort((x,y)=>x.n.localeCompare(y.n,"pt",{sensitivity:"base"}));P.forEach((p,i)=>{p.i=i;p.N=norm(p.n);p.k=p.A.map(a=>ST[a.s][1]).reduce((x,y)=>RANK[y]>RANK[x]?y:x,"mute");p.rein=p.A.some(a=>(a.ant||[]).length>0);p.tr=[...new Set(p.A.map(a=>a.tr))];p.NF=[...new Set(p.A.map(a=>(a.nf||"").trim()).filter(Boolean))];p.F=norm(p.NF.join(" "));p.L=norm(p.A.map(a=>[a.loc,a.bai,"TPU "+(a.tpu||"")].join(" ")).join(" "));p.X=p.A.flatMap(a=>[a.tpu,a.spu,a.os,a.pid].filter(Boolean).map(x=>String(x).replace(/\D/g,"")))});
 const q=$("q"),clr=$("clr"),out=$("out"),cardEl=$("card");
 const TOUCH=matchMedia("(hover:none),(pointer:coarse)").matches;
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
@@ -237,11 +238,12 @@ function rowHtml(p,v,sel){
   return `<button type="button" class="prow k-${p.k}${sel?" on":""}" data-p="${p.i}"><span class="nm">${hl(p.n,v||"")}</span>${p.NF.length?`<span class="mt">🏪 ${hl(p.NF.join(" · "),v||"")}</span>`:""}<span class="mt">${p.d?hlDoc(p.d,v||""):"sem CPF"} · ${p.A.map(a=>fmtAuto(a.a)).join(", ")}</span><span class="tg">${tags}</span></button>`;
 }
 function legend(list){const ks=new Set(list.map(p=>p.k));if(ks.size<2)return "";
-  const LG={warn:"Revelia",info:"Em regularização",pmf:"Com defesa",amb:"Aguardando AR",mute:"Arquivado",closed:"Não localizado"};
-  return `<p class="legend">${Object.keys(LG).filter(k=>ks.has(k)).map(k=>`<span class="k-${k}">${LG[k]}</span>`).join("")}</p>`}
+  const LG={warn:"Revelia",pd:"Em prazo de defesa",info:"Em regularização",pmf:"Com defesa",amb:"Aguardando AR",nl:"Auto de papel não lançado",mute:"Arquivado",closed:"Não localizado"};
+  return `<p class="legend"><span class="lgt">Cor = situação mais grave dos autos do autuado:</span>${Object.keys(LG).filter(k=>ks.has(k)).map(k=>`<span class="k-${k}">${LG[k]}</span>`).join("")}</p>`}
 function listHtml(list,n){
   const t=list.length;
-  const title=flt==="all"?`${t} autuados`:`${FL[flt]}: ${t} ${t===1?"autuado":"autuados"}`;
+  const nAu=ST[flt]?list.reduce((s,p)=>s+p.A.filter(a=>a.s===flt||(flt==="CD"&&a.s==="DI")).length,0):0;
+  const title=flt==="all"?`${t} autuados`:`${FL[flt]}: ${ST[flt]&&nAu!==t?`${nAu} autos de `:""}${t} ${t===1?"autuado":"autuados"}`;
   if(!t)return `<div class="panel lost"><p>Nenhum autuado neste filtro.</p></div>`;
   return `<section class="panel list rise"><h2>${title}</h2>${legend(list)}<div class="rows">${list.map(p=>rowHtml(p,"",p===n)).join("")}</div></section>`;
 }
