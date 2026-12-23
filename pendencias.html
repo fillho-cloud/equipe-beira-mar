@@ -13,9 +13,10 @@
 </head>
 <body>
 <style>[hidden]{display:none!important}.pgi{background:#fff;border:2px solid #d6d9ef;border-left:6px solid var(--c,#c62828);border-radius:14px;padding:12px 14px;margin:10px 0}
-.pgi b{display:block;font-size:15.5px}.pgi p{margin:4px 0 0;font-size:14.5px;color:#3a3d55}.pgi .m{font-size:12.5px;color:#6a6d85;margin-top:6px}
+.pgi b{display:inline;font-size:15.5px}.pgi p{margin:4px 0 0;font-size:14.5px;color:#3a3d55}.pgi .m{font-size:12.5px;color:#6a6d85;margin-top:6px}
 .pgi a{color:#1d3bb8;font-weight:700}.vazio{color:#6a6d85;font-style:italic;margin:8px 0}.restr{max-width:520px;margin:60px auto;padding:24px;background:#fff;border-radius:18px;border:2px solid #d6d9ef;text-align:center}
 .restr h1{font-size:26px;margin:0 0 8px}.gtag{display:inline-block;background:#1b5e20;color:#fff;font:700 12px system-ui;padding:6px 10px;border-radius:999px;margin-top:8px}.ty{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;border:2px solid}.ty-E{color:#b71c1c;border-color:#e57373;background:#fdecea}.ty-P{color:#a84300;border-color:#ffb74d;background:#fff3e0}.ty-D{color:#4a148c;border-color:#ba68c8;background:#f3e5f5}
+.pgnav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.pgnav a{border:3px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:6px 12px;font:800 13.5px system-ui;text-decoration:none}.pgnav a b{margin-left:4px}.pgm{border:3px solid var(--c);border-radius:18px;background:#fff;padding:6px 12px 10px;margin:0 0 16px}.pgm>summary{font:800 20px Figtree,system-ui;color:var(--c);cursor:pointer;padding:8px 2px}.pga{margin:6px 0 10px;border-top:2px dashed #d6d9ef;padding-top:6px}.pga>summary{font:800 16px Figtree,system-ui;color:#2a2d45;cursor:pointer;padding:6px 2px}.pgm .sec{margin:8px 0 12px;padding:0;border:0;box-shadow:none;background:none}.pgm .sec h2{font-size:17px;margin:4px 0 6px}.pgm .sec h2 i{height:20px;width:8px}.pgm .vazio{font-size:13.5px;margin:0 0 4px}.pgm .pgi .m.op{display:none}.pgm small,.pga small{font-weight:600;color:#6a6d85}
 </style>
 <div id="restr" class="restr" hidden><h1>🔒 Acesso restrito</h1><p>Este módulo é só para os gestores (Erasmo e Aline). Entre pela página inicial com a senha de gestão.</p><p><a href="index.html">← Ir para o início</a></p></div>
 <div id="docs" hidden>
@@ -42,7 +43,7 @@
   </header>
   <div class="wrap" id="pgw"></div>
 </div>
-<script src="assets/gw.js?v=eecb4d41"></script>
+<script src="assets/gw.js?v=4f59a043"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script>
 (async function(){
@@ -52,7 +53,9 @@
  const o=await HUBOV();
  if(!o||!o.pg){document.getElementById("restr").hidden=false;return}
  document.getElementById("docs").hidden=false;
- document.getElementById("pgw").innerHTML=o.pg.map(g=>`<section class="sec" style="--c:${g.cor}"><h2><i></i>${esc(g.t)} <small style="font-weight:600;color:#6a6d85">(${g.itens.length})</small></h2>${g.d?`<p class="vazio" style="font-style:normal">${esc(g.d)}</p>`:""}${g.itens.length?g.itens.map(x=>`<label class="pgi" style="--c:${g.cor};display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-k="${esc(x.k||"")}" ${ck[x.k]?"checked":""} style="width:20px;height:20px;margin-top:2px;flex:none"><span><span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px">${x.ty?`<span class="ty ty-${x.tc}">${esc(x.ty)}</span>`:""}${x.op?`<span class="m" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">${esc(x.op)}</span>`:""}</span><span style="font-size:15px">${x.t}</span>${x.p?`<p>${esc(x.p)}</p>`:""}${x.m?`<div class="m">${esc(x.m)}</div>`:""}${x.u?`<div class="m"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||"Abrir")} ↗</a></div>`:""}</span></label>`).join(""):`<p class="vazio">Nada lançado ainda.</p>`}</section>`).join("");
+ const grp=g=>`<section class="sec" style="--c:${g.cor}"><h2><i></i>${esc(g.t)} <small style="font-weight:600;color:#6a6d85">(${g.itens.length})</small></h2>${g.d?`<p class="vazio" style="font-style:normal">${esc(g.d)}</p>`:""}${g.itens.map(x=>`<label class="pgi" style="--c:${g.cor};display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-k="${esc(x.k||"")}" ${ck[x.k]?"checked":""} style="width:20px;height:20px;margin-top:2px;flex:none"><span><span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px">${x.ty?`<span class="ty ty-${x.tc}">${esc(x.ty)}</span>`:""}${x.op?`<span class="m op" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">${esc(x.op)}</span>`:""}</span><span style="font-size:15px">${x.t}</span>${x.p?`<p>${esc(x.p)}</p>`:""}${x.m?`<div class="m">${esc(x.m)}</div>`:""}${x.u?`<div class="m"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||"Abrir")} ↗</a></div>`:""}</span></label>`).join("")}</section>`;
+ const n=a=>a.grupos.reduce((s,g)=>s+g.itens.length,0),nm=m=>m.anos.reduce((s,a)=>s+n(a),0);
+ document.getElementById("pgw").innerHTML=`<nav class="pgnav">${o.pg.map((m,i)=>`<a href="#pgm${i}" style="--c:${m.cor}">${esc(m.mod)} <b>${nm(m)}</b></a>`).join("")}</nav>`+o.pg.map((m,i)=>`<details class="pgm" id="pgm${i}" open style="--c:${m.cor}"><summary>${esc(m.mod)} <small>(${nm(m)})</small></summary>${m.anos.map(a=>`<details class="pga" ${a.ano==="2026"?"open":""}><summary>${esc(a.ano)} <small>(${n(a)})</small></summary>${a.grupos.map(grp).join("")}</details>`).join("")}</details>`).join("");
 })();
 </script>
 <style>body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}.hubback{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;display:grid;place-items:center;background:#3a3fb5;color:#fff!important;text-decoration:none;border-radius:50%;box-shadow:0 8px 20px -6px rgba(20,20,80,.6);opacity:.94}.hubback svg{width:22px;height:22px}</style><a class="hubback" href="index.html" aria-label="Voltar ao início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg></a>
