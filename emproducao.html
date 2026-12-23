@@ -41,7 +41,7 @@
   </header>
   <div class="wrap" id="pgw"></div>
 </div>
-<script src="assets/gw.js?v=9e140940"></script>
+<script src="assets/gw.js?v=fc9bce5f"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script>
 (async function(){
@@ -49,10 +49,11 @@
  const o=await HUBEP();
  if(!o){document.getElementById("restr").hidden=false;return}
  document.getElementById("docs").hidden=false;
- const K=t=>/publicado/.test(t)?["#1b5e20","Feito e publicado"]:/aguardando/.test(t)?["#ef6c00","Feito, aguardando publicação"]:/feito/.test(t)?["#1b5e20","Feito"]:["#5c6078","A fazer"];
- const n={};o.lotes.forEach(l=>{const k=K(l.s)[1];n[k]=(n[k]||0)+1});
- document.getElementById("pgw").innerHTML=`<section class="sec" style="--c:#3a3fb5"><h2><i></i>Resumo</h2><p class="vazio" style="font-style:normal">${Object.entries(n).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(" · ")}${o.atual?` · atualizado em ${esc(o.atual)}`:""}</p></section>`+
- `<section class="sec" style="--c:#3a3fb5"><h2><i></i>Lotes</h2>${o.lotes.map(l=>{const[c,t]=K(l.s);return `<div class="pgi" style="--c:${c}"><div class="m" style="margin:0 0 3px;font-weight:800;color:${c}">LOTE ${esc(l.n)} · ${esc(t.toUpperCase())}</div><b>${esc(l.d)}</b>${/\(\d/.test(l.s)?`<div class="m">${esc(l.s)}</div>`:""}</div>`}).join("")}</section>`+
+ const K=t=>/erasmo/i.test(t)?["#8e24aa","Depende do Erasmo",0]:/falta/.test(t)?["#ef6c00","Em parte",0]:/publicado|^feito|substitu/i.test(t)?["#1b5e20","Feito",1]:/aguardando/.test(t)?["#ef6c00","Feito, aguardando publicação",0]:["#c62828","A fazer",0];
+ const card=l=>{const[c,t]=K(l.s);return `<div class="pgi" style="--c:${c}"><div class="m" style="margin:0 0 3px;font-weight:800;color:${c}">LOTE ${esc(l.n)} · ${esc(t.toUpperCase())}</div><b>${esc(l.d)}</b>${l.s&&!/^(a fazer|feito( e publicado)?)$/i.test(l.s)?`<div class="m">${esc(l.s)}</div>`:""}</div>`};
+ const pen=o.lotes.filter(l=>!K(l.s)[2]),fei=o.lotes.filter(l=>K(l.s)[2]);
+ document.getElementById("pgw").innerHTML=`<section class="sec" style="--c:#c62828"><h2><i></i>Pendentes <small style="font-weight:600;color:#6a6d85">(${pen.length})</small></h2>${pen.length?pen.map(card).join(""):`<p class="vazio">Nada pendente.</p>`}</section>`+
+ `<details class="sec" style="--c:#1b5e20"><summary style="font:800 20px Figtree,system-ui;color:#1b5e20;cursor:pointer">Concluídos (${fei.length})${o.atual?` <small style="font-weight:600;color:#6a6d85">· atualizado em ${esc(o.atual)}</small>`:""}</summary>${fei.slice().reverse().map(card).join("")}</details>`+
  (o.regra?`<section class="sec" style="--c:#6a1b9a"><h2><i></i>Como funciona</h2><p class="vazio" style="font-style:normal">${esc(o.regra)}</p></section>`:"");
 })();
 </script>
