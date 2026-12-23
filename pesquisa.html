@@ -34,6 +34,7 @@
 .tg{font:700 12.5px/1 system-ui,sans-serif;padding:7px 9px;border-radius:999px;background:var(--b);color:var(--c)}
 .rf{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.45}.rf li{padding:6px 0;border-top:1px dashed #e1e3f3}
 .rf b{color:var(--c)}.cnt{font-size:13.5px;color:#5c6078;margin:4px 0}
+.hist{margin:12px 0 0;border:3px solid #0b6f66;border-radius:12px;padding:8px 10px;background:#f3fbfa}.hist h4{margin:0 0 4px;font-size:15.5px;color:#0b6f66}.hres{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#334}.hist ul{list-style:none;margin:0;padding:0}.hist li{border-top:1px solid #cfe7e3;padding:7px 0 4px;margin:0}.hist li:first-child{border-top:0}.ht{font-weight:700;font-size:14.5px;--c:#0b6f66}.hk{display:inline-block;font-size:11.5px;font-weight:700;color:#5a6;background:#e3f4f1;border-radius:8px;padding:1px 7px;margin-left:4px}
 .fora{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#7a1c00;background:#fff1e6;border:3px solid #e8541e;padding:9px 11px;border-radius:12px}.fora b{color:#c0390b}
 mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margin:6px 0 2px;font-size:14px;line-height:1.35}.rw{display:grid;grid-template-columns:118px 1fr;gap:2px 10px;padding:2px 0}.rw .k{color:#667;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}.au{margin:0;padding-left:16px}.au li{border:0;padding:1px 0;margin:0}.lk2{color:var(--c);font-weight:700}
 .lks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 2px}.lk{font-weight:700;color:var(--c);text-decoration:underline;text-underline-offset:3px;font-size:14px}
@@ -68,10 +69,10 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=96bb7417"></script>
+<script src="assets/gw.js?v=803c92dd"></script>
 <script src="assets/hubauth.js?v=603f54ce"></script>
 <script src="assets/hubcore.js?v=69e1861d"></script>
-<script src="assets/pesq.js?v=b23c60b1"></script>
+<script src="assets/pesq.js?v=515b25ee"></script>
 <script>
 (async function(){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -80,7 +81,7 @@ const dig=s=>String(s||"").replace(/\D/g,"");
 const M={polo:["Polo Artesanal","#b23b14","#ffe4da"],perm:["Permissionário Legal","#0b6f66","#d6f3ef"],orla:["Ordenamento da Orla","#1d5fa8","#dde9f8"],chk:["Check-in Seguro","#5a3fc0","#e7e2fb"]};
 const fmtDoc=d=>!d?"":d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5"):d.replace(/(.{3})(.{3})(.{3})(.{2})/,"$1.$2.$3-$4");
 let F=[];
-function idx(){F.forEach(f=>{f._n=norm(f.n);f._nf=norm(f.nf.join(" "));f._a=f.r.map(r=>dig(r.a||"")).filter(Boolean);f._t=f.r.map(r=>norm(r.tpu||"")).filter(Boolean);f._b=f.r.flatMap(r=>r.bx||[]).map(String);f._x=f.r.flatMap(r=>[r.os,r.spu,r.p,r.pid,r.id].filter(Boolean).map(x=>dig(String(x)))).filter(x=>x.length>=3)})}
+function idx(){F.forEach(f=>{f._n=norm(f.n);f._nf=norm(f.nf.join(" "));f._a=[...f.r.map(r=>dig(r.a||"")),...(f.h||[]).map(x=>dig(x.n))].filter(Boolean);f._t=f.r.map(r=>norm(r.tpu||"")).filter(Boolean);f._b=f.r.flatMap(r=>r.bx||[]).map(String);f._x=f.r.flatMap(r=>[r.os,r.spu,r.p,r.pid,r.id].filter(Boolean).map(x=>dig(String(x)))).filter(x=>x.length>=3)})}
 const FZ="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/";
 const go=(h,t)=>`<a class="lk" href="${h}">${t} ›</a>`,fz=(h,t)=>`<a class="lk fz" href="${FZ}${h}" target="_blank" rel="noopener">${t} ↗</a>`;
 const row=(k,v)=>v?`<div class="rw"><span class="k">${k}</span><span>${v}</span></div>`:"";
@@ -97,7 +98,7 @@ function refHtml(r){const[t,c]=M[r.m];let a="",l="",d="";
   l=go("permissionario-legal.html?q="+encodeURIComponent(dig(r.a)),"Ver o auto")+(r.fid?fz("autos/"+r.fid+"/detalhe","Auto no Fiscalize"):r.pid?fz("processo/"+r.pid+"/detalhe","Processo no Fiscalize"):"")+arq(r.fid,r.pdf,"PDF do auto")+arq(r.fid,r.adv,"Termo de advertência");
   d=row("Data",esc(r.dt))+row("Local",esc([r.loc,r.bai].filter(Boolean).join(" — ")))+row("Infração",esc(r.inf))+row("Fundamentação",esc(r.fund))+row("Penalidade",esc(r.termo))+row("Ciência",esc(r.cie))+row("Situação",esc(r.sit)+(r.ut?" · última movimentação "+esc(r.ut):""))+row("Processo do TPU",esc(r.spu))+row("OS",osl(r.os))+row("Autuação anterior",r.rein?"Sim":"")+row("Obs.",esc(r.obs))+row("Atenção",esc(r.av))
    +(r.tpuant&&r.tpuant.length?row("Vistorias no mesmo TPU",r.tpuant.map(x=>`auto ${esc(x[0])} em ${esc(x[1])} (${esc(x[2])})`).join("; ")+"; este auto, "+(r.tpuant.length+1)+"ª vistoria"):"")
-   +lst("Autos anteriores",(r.ant||[]).map(x=>`Auto ${esc(x[0])} · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}`))+lst("Autos posteriores",(r.pos||[]).map(x=>`Auto ${esc(x[0])} · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}`))}
+}
  else if(r.m==="orla"){if(r.inc){a=`${esc(r.g)} · citado no croqui`;d=row("No processo",esc(r.inc));l=go("ordenamento-orla.html","Ver o Ordenamento")}
   else{a=`${esc(r.g)}${r.pos?" · "+esc(r.pos):""}${r.tpu?" · TPU "+esc(r.tpu):""}${r.p?" · "+esc(r.p):""}`;
   l=go("ordenamento-orla.html?q="+encodeURIComponent(r.n||""),"Ver no Ordenamento");
@@ -108,6 +109,10 @@ function refHtml(r){const[t,c]=M[r.m];let a="",l="",d="";
    +(r.docs&&r.docs.length?`<div class="rw"><span class="k">Documentos fiscais</span><ul class="au">${r.docs.map(x=>`<li>${x[4]?`<a class="lk2" href="${FZ}autos/${esc(x[4])}/detalhe" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`:esc(x[0])} · ${esc(x[1])}${x[2]?" · "+esc(x[2]):""}${x[3]?" · "+esc(x[3]):""}</li>`).join("")}</ul></div>`:"")
    +lst("Retornos",(r.ret||[]).map(x=>`OS ${osl(x.p)}${x.sit?" · "+esc(x.sit):""}${x.vist?" · vistoria "+esc(x.vist):""}${x.res?" · "+esc(x.res):""}`))+lst("Observações",[...(r.aviso||[]),...(r.obs||[])].map(esc))}
  return `<li style="--c:${c}"><b>${t}</b> · ${a}${d?`<div class="det">${d}</div>`:""}${l?`<div class="lks">${l}</div>`:""}</li>`}
+function histHtml(f){const h=f.h;if(!h||!h.length)return "";const c={};h.forEach(x=>{const m=(x.art||"").match(/arts?\. ([\d, ]+)/);if(m)m[1].split(",").map(s=>s.trim()).filter(a=>a&&!/^95\d|^960$/.test(a)).forEach(a=>c[a]=(c[a]||0)+1)});
+ const rs=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`art. ${a} (${n}×)`).join(" · ");
+ return `<div class="hist"><h4>📋 Histórico de autos no Fiscalize · ${h.length}</h4>${rs?`<p class="hres">Infrações: ${rs}</p>`:""}<ul>${h.map(x=>`<li><div class="ht">${x.fid?`<a class="lk2" href="${FZ}autos/${esc(x.fid)}/detalhe" target="_blank" rel="noopener">Auto ${esc(x.n)} ↗</a>`:`Auto ${esc(x.n)}`} · ${esc(x.dt)} <span class="hk">${x.k==="pos"?"posterior":"anterior"} à operação</span></div><div class="det">`
+  +row("Situação",esc(x.sit))+row("Artigos",esc(x.art))+row("Infração",esc(x.desc))+row("Local",esc(x.loc))+row("Nome fantasia",esc(x.nf))+row("Multa",esc(x.multa))+row("Julgamento",esc(x.julg?"1ª instância em "+x.julg:""))+row("Trânsito",esc(x.tj?"em julgado em "+x.tj:""))+row("Fiscal",esc(x.fis))+row("Grupo",esc(x.gr))+`</div></li>`).join("")}</ul></div>`}
 function hl(s,q){if(!q)return esc(s);const n=norm(s),i=n.indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
 function busca(v){
  const q=norm(v).trim(),d=dig(v),out=document.getElementById("res"),cnt=document.getElementById("cnt");
@@ -117,7 +122,7 @@ function busca(v){
  else{const ws=q.split(/\s+/);m=F.filter(f=>ws.every(w=>f._n.includes(w)||f._nf.includes(w))||(d.length>=3&&(HUBCPF(f.d,d)||f.d.includes(d)||f._a.some(a=>a.startsWith(d))||f._x.some(x=>x.includes(d))||f._t.includes(q))))}
  m.sort((a,b)=>a.n.localeCompare(b.n,"pt",{sensitivity:"base"}));
  cnt.textContent=m.length?`${m.length} ${m.length===1?"ficha encontrada":"fichas encontradas"}${m.length>60?" (mostrando 60)":""}`:"Nada encontrado. Tente só uma parte do nome ou os números do CPF ou do auto.";
- out.innerHTML=m.slice(0,60).map(f=>{const ms=[...new Set(f.r.map(r=>r.m))];return `<article class="fx"><h3>${hl(f.n,bx?"":q)}</h3>${f.d?`<div class="doc">${f.d.length===14?"CNPJ":"CPF"} ${esc(fmtDoc(f.d))}</div>`:""}${f.nf.length?`<div class="nf">🏪 ${esc(f.nf.join(" · "))}</div>`:""}${(()=>{const fo=f.r.find(r=>r.fora);return fo?`<p class="fora">⚠️ ${fo.fora}</p>`:""})()}<div class="tags">${ms.map(k=>`<span class="tg" style="--c:${M[k][1]};--b:${M[k][2]}">${M[k][0]}</span>`).join("")}</div><ul class="rf">${f.r.map(refHtml).join("")}</ul></article>`}).join("")}
+ out.innerHTML=m.slice(0,60).map(f=>{const ms=[...new Set(f.r.map(r=>r.m))];return `<article class="fx"><h3>${hl(f.n,bx?"":q)}</h3>${f.d?`<div class="doc">${f.d.length===14?"CNPJ":"CPF"} ${esc(fmtDoc(f.d))}</div>`:""}${f.nf.length?`<div class="nf">🏪 ${esc(f.nf.join(" · "))}</div>`:""}${(()=>{const fo=f.r.find(r=>r.fora);return fo?`<p class="fora">⚠️ ${fo.fora}</p>`:""})()}<div class="tags">${ms.map(k=>`<span class="tg" style="--c:${M[k][1]};--b:${M[k][2]}">${M[k][0]}</span>`).join("")}</div><ul class="rf">${f.r.map(refHtml).join("")}</ul>${histHtml(f)}</article>`}).join("")}
 async function tryPw(p){const key=await BM.key(p,PESQ.s,PESQ.n);const d=await BM.open(PESQ,key);F=d.f;
  const o=await HUBOV();if(o&&o.pesq){for(const i in o.pesq){if(F[i])F[i].d=o.pesq[i]}}
  idx();document.getElementById("lockwrap").remove();document.getElementById("docs").hidden=false;
