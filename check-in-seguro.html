@@ -261,6 +261,17 @@ const FINAL=/arquivad|transitad|julgad|cancelad|conclu[ií]d|cumprid|encerrad/i;
 const procOk=l=>{if(l.id==='9')return false;const ret=l.ret||[];const docs=l.docs.concat(...ret.map(r=>r.au||[]));
  const dem=ret.length?ret.every(r=>/conclu|constatad/i.test(r.sit||'')):!docs.length&&l.conforme==='Sim';
  return dem&&docs.every(d=>FINAL.test(d.sit||''))};
+/* O que falta para o processo ser concluído (pedido do Erasmo, 23/12/2026) */
+function falta(l){const f=[];if(procOk(l))return f;
+ if(l.id==='9'){f.push('Vistoria do local (em construção; a demanda foi devolvida ao fiscal)');return f}
+ const ret=l.ret||[],seen=new Set(),docs=l.docs.concat(...ret.map(r=>r.au||[])).filter(d=>!seen.has(d.n)&&seen.add(d.n));
+ if(!ret.length&&docs.length)f.push('Vistoria de retorno ainda não programada');
+ ret.forEach(r=>{if(!/conclu|constatad/i.test(r.sit||''))f.push(`OS de retorno ${r.p}: ${r.vist?'vistoria feita, falta concluir a OS':'vistoria ainda não feita'} (${r.sit||'sem situação'})`)});
+ if(!ret.length&&!docs.length&&l.conforme!=='Sim')f.push('Confirmar a conformidade do local');
+ docs.forEach(d=>{if(FINAL.test(d.sit||''))return;const st=(d.sit||'').split(' · ')[0],nt=/notifica/i.test(d.tipo||'')||/^notifica/i.test(st);
+  const o=/papel/i.test(st)?'lançar no Fiscalize':nt?`em aberto no Fiscalize${d.inf?' ('+d.inf.toLowerCase()+')':''}`:/com defesa/i.test(st)?'defesa aguardando julgamento':/revelia/i.test(st)?'revelia; aguarda o trânsito em julgado':/prazo de defesa/i.test(st)?st.toLowerCase():/sem defesa|ativo/i.test(st)?'ativo, sem defesa; aguarda o fim do prazo e o julgamento':st||'sem situação';
+  f.push(`${nt?'Notificação':'Auto'} ${d.n}: ${o}`)});
+ return f}
 function F(){return [
  {k:'todos',l:'Todos os locais',f:l=>true,t:'brand'},
  {k:'doc',l:'Com documento fiscal',f:l=>l.docs.length>0,t:'bad',s:()=>{const n=L.filter(l=>l.docs.length&&l.grupo==='parte').length;return n?`${n} deles entre os tratados à parte`:''}},
@@ -287,7 +298,7 @@ function renderFilters(){
 function renderGrid(title){
   const sts=[...new Map(curList.map(l=>{const s=status(l);return [s.t,s.b]})).entries()];   // legenda = situações que aparecem na grade
   const leg=sts.length>1?`<div class="legend">${sts.map(([t,b])=>`<span class="chip c-${b}">${esc(t)}</span>`).join('')}</div>`:'';
-  $('gridwrap').innerHTML=`<div class="small" style="margin-top:10px">${esc(title)}: ${curList.length} ${curList.length===1?'local':'locais'}. Toque para abrir.</div>${leg}<div class="grid">${curList.map(l=>{const s=status(l);return `<button class="gitem b-${s.b}" data-id="${l.id}" type="button"><div class="gt">${esc(l.nome)}</div><div class="gs">${l.docs.length?l.docs.length+' documento'+(l.docs.length>1?'s':'')+' · ':''}${s.t} · ${l.equipe}</div></button>`}).join('')}</div>`;
+  $('gridwrap').innerHTML=`<div class="small" style="margin-top:10px">${esc(title)}: ${curList.length} ${curList.length===1?'local':'locais'}. Toque para abrir.</div>${leg}<div class="grid">${curList.map(l=>{const s=status(l);return `<button class="gitem b-${s.b}" data-id="${l.id}" type="button"><div class="gt">${esc(l.nome)}</div><div class="gs">${l.docs.length?l.docs.length+' documento'+(l.docs.length>1?'s':'')+' · ':''}${s.t} · ${l.equipe}</div>${curFilter==='pabe'?`<div class="gs" style="color:#b35400;font-weight:700">Falta: ${falta(l).length} ${falta(l).length===1?'item':'itens'}</div>`:''}</button>`}).join('')}</div>`;
   $('gridwrap').querySelectorAll('.gitem').forEach(b=>b.onclick=()=>{openLocal(b.dataset.id,curList);window.scrollTo({top:0,behavior:'smooth'})});
 }
 
@@ -334,6 +345,7 @@ function renderCard(l){
   if(l.docs.length)chips.push(`<span class="chip c-bad">${l.docs.length} documento${l.docs.length>1?'s':''}</span>`);
   if(l.aviso.length&&!/conferir/i.test(s.t))chips.push(`<span class="chip c-purple">A conferir</span>`);
   let h=`<div class="card" id="card"><div class="chead"><div class="plate">${plate}</div><div style="flex:1;min-width:0"><div class="ttl">${esc(l.nome)}</div><div class="sub">${esc(l.razao[0])}</div><div class="chips">${chips.join('')}</div></div></div><div class="cbody">`;
+  {const fx=falta(l);h+=fx.length?`<div class="blk" style="border:3px solid #e8740c;background:#fff4e8;border-radius:14px;padding:10px 14px"><h3 style="color:#b35400;margin-top:0">⏳ Falta para concluir o processo</h3><ul style="margin:4px 0 0;padding-left:20px">${fx.map(x=>`<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ul></div>`:`<div class="blk" style="border:3px solid #17803d;background:#e9f6ee;border-radius:14px;padding:10px 14px"><h3 style="color:#17803d;margin:0">✓ Processo concluído</h3></div>`;}
   h+=`<div class="blk"><h3>Dados do local</h3><dl class="kv">`;
   h+=`<dt>CNPJ</dt><dd>${l.cnpj.map((c,i)=>esc(c)+(l.cnpj.length>1?(i?' (condomínio)':' (hotel)'):'')).join('<br>')}</dd>`;
   if(l.razao.length>1)h+=`<dt>Razão social</dt><dd>${l.razao.map(esc).join('<br>')}</dd>`;
