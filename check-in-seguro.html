@@ -256,6 +256,11 @@ function sitChip(s){
 
 /* ---------- filtros ---------- */
 const hasDefesa=l=>l.docs.some(d=>/com defesa/i.test(d.sit));
+/* Processo concluído (regra do Erasmo, 23/12/2026): demanda/OS concluída E todos os autos e notificações com situação final */
+const FINAL=/arquivad|transitad|julgad|cancelad|conclu[ií]d|cumprid|encerrad/i;
+const procOk=l=>{if(l.id==='9')return false;const ret=l.ret||[];const docs=l.docs.concat(...ret.map(r=>r.au||[]));
+ const dem=ret.length?ret.every(r=>/conclu|constatad/i.test(r.sit||'')):!docs.length&&l.conforme==='Sim';
+ return dem&&docs.every(d=>FINAL.test(d.sit||''))};
 function F(){return [
  {k:'todos',l:'Todos os locais',f:l=>true,t:'brand'},
  {k:'doc',l:'Com documento fiscal',f:l=>l.docs.length>0,t:'bad',s:()=>{const n=L.filter(l=>l.docs.length&&l.grupo==='parte').length;return n?`${n} deles entre os tratados à parte`:''}},
@@ -263,6 +268,8 @@ function F(){return [
  {k:'feito',l:'Retorno feito',f:l=>l.rstat==='feito',t:'info',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
  {k:'pend',l:'Retorno pendente',f:l=>l.rstat==='pendente',t:'bad',s:()=>`de ${L.filter(l=>l.rstat!=='sem').length} locais com retorno`},
  {k:'def',l:'Com defesa',f:hasDefesa,t:'info'},
+ {k:'pconc',l:'Processos concluídos',f:procOk,t:'ok',s:()=>'demanda/OS concluída e autos encerrados'},
+ {k:'pabe',l:'Processos não concluídos',f:l=>!procOk(l),t:'warn',s:()=>'demanda/OS ou auto em andamento'},
  {k:'parte',l:'A tratar à parte',f:l=>l.grupo==='parte',t:'purple'},
  
  {k:'hot',l:'Hotéis',f:l=>l.cat==='Hotel',t:'brand'},
