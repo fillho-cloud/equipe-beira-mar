@@ -64,7 +64,7 @@ function render(){
 function maps(){
   $('maps').innerHTML=D.maps.map(function(m){return '<button class="mp" data-map="'+m.id+'" style="--c:'+m.c+'">'+esc(m.t)+'<small>'+esc(m.s||'')+'</small></button>'}).join('');
 }
-function inc(){if(!D.inc||!D.inc.length){var e=$('inc');if(e)e.remove();return}
+function inc(){if(!D.inc||!D.inc.length){var e=$('inc');if(e){var t=e.previousElementSibling;if(t&&t.classList.contains('sec'))t.remove();e.remove()}return}
   var by={};D.inc.forEach(function(x){(by[x.g]=by[x.g]||[]).push(x.t)});
   var h='<summary>'+D.inc.length+' pontos para conferir com a Regional 2</summary>';
   Object.keys(by).forEach(function(g){h+='<h3>'+esc(g)+'</h3><ul>'+by[g].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'});
@@ -97,7 +97,7 @@ function start(d){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMap()});
   window.addEventListener('resize',function(){if($('vw').classList.contains('on'))fit()});
   $('sair').addEventListener('click',function(){HUBOUT();location.replace('index.html')});
-  try{var u=new URLSearchParams(location.search).get('q');if(u){$('q').value=u;q=u;$('clr').hidden=false;render()}}catch(_){}
+  try{var u=new URLSearchParams(location.search).get('q');if(u){$('q').value=u;q=u;$('clr').hidden=false;render();var rs1=D.R.filter(match);if(rs1.length===1){openId=D.R.indexOf(rs1[0]);render()}}}catch(_){}
 }
 async function tryPw(p){key=await BM.key(p,ORLA.s,ORLA.n);var d=await BM.open(ORLA,key);d=await HUBFULL('orla',d);start(d);return true}
 var s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
