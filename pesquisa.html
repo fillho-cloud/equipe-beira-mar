@@ -73,10 +73,10 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=76303f55"></script>
+<script src="assets/gw.js?v=58ae923d"></script>
 <script src="assets/hubauth.js?v=8acc59cd"></script>
 <script src="assets/hubcore.js?v=e049c0ec"></script>
-<script src="assets/pesq.js?v=28ba45d7"></script>
+<script src="assets/pesq.js?v=8e0c33ab"></script>
 <script>
 (async function(){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -123,6 +123,7 @@ function pessoaHtml(f){const it=[];const bxs=new Set();
  f.r.forEach(r=>{
   if(r.m==="orla"){if(r.inc){it.push(`<li><div class="ht">${esc(r.g)} · citado no croqui</div><div class="det">${row("No processo",esc(r.inc))}</div><div class="lks">${go("ordenamento-orla.html","Ver o Ordenamento")}</div></li>`);return}
    it.push(`<li><div class="ht">${esc(r.g)}${r.pos?" · "+esc(r.pos):""}${r.tpu?" · TPU "+esc(r.tpu):""}</div><div class="det">`+row("Local",esc(r.loc))+row("Atividade",esc(r.tip||r.tipm))+row("Processo SPU",esc(r.p))+row("Nome no croqui",r.mapn&&r.mapn!==r.n?esc(r.mapn):"")+row("Também em",esc((r.tb||[]).join("; ")))+row("Obs.",esc(r.x))+lst("Alertas",(r.al||[]).map(esc))+`</div><div class="lks">${go("ordenamento-orla.html?q="+encodeURIComponent(r.n||""),"Ver no Ordenamento")}</div></li>`)}
+  else if(r.dem&&r.m==="perm")it.push(`<li><div class="ht">Operação Permissionário Legal · ${esc(r.loc)} · vistoria sem auto</div><div class="det">`+row("Vistoria",esc(r.dt))+row("Resultado",esc(r.res))+row("TPU",esc(r.tpu))+row("Processo do TPU",esc(r.spu))+row("OS",osl(r.os)+" · "+esc(r.oss))+`</div></li>`);
   else if(r.dem)it.push(`<li><div class="ht">Box ${r.bx.join(" e ")} do Polo Artesanal (Feirinha) · demanda de ${esc(r.dt)}, sem auto</div><div class="det">`+row("TPU",esc(r.tpu))+row("Processo do TPU",esc(r.spu))+row("Atividade",esc(r.tip))+row("Vencimento",esc(r.ven))+row("OS",osl(r.os)+" · "+esc(r.oss)+" · sem auto no Fiscalize em "+esc(r.vf))+row("Autos de 2024",esc(r.cmp))+`</div><div class="lks">${go("polo-artesanal.html?q="+r.bx[0],"Ver o box")}</div></li>`);
   else if(r.m==="polo")(r.bx||[]).forEach(b=>bxs.add(+b));
   else if(r.m==="chk")it.push(`<li><div class="ht">${esc(r.nome)} <span class="hk">${OPN.chk}</span></div><div class="det">`+row("Tipo",esc([r.cat,r.tipo,r.bai,r.eq?"Equipe "+r.eq:""].filter(Boolean).join(" · ")))+row("Endereço",esc(r.end))+row("Situação",esc(r.sit))+row("Vistoria",esc(r.dt))+row("Conforme",esc(r.conf))+row("Demanda",osl(r.os)+(r.oss?" · "+esc(r.oss):""))
@@ -133,7 +134,7 @@ function pessoaHtml(f){const it=[];const bxs=new Set();
 function autosHtml(f){const L=[],by={};
  const add=o=>{const k=dig(o.n);if(k&&by[k]){const x=by[k];for(const [kk,v] of Object.entries(o))if(v&&!x[kk])x[kk]=v;return}L.push(o);if(k)by[k]=o};
  f.r.forEach(r=>{
-  if(r.m==="perm")add({n:r.a,dt:r.dt,op:"perm",sit:r.sit+(r.ut?" · última movimentação "+r.ut:""),art:r.fund,inf:r.inf,loc:[r.loc,r.bai].filter(Boolean).join(" — "),tpu:r.tpu,pen:r.termo,cie:r.cie,spu:r.spu,os:r.os,oss:r.oss,obs:r.obs,av:r.av,tpuant:r.tpuant,fid:r.fid,pid:r.pid,pdf:r.pdf,adv:r.adv,ver:"permissionario-legal.html?q="+encodeURIComponent(dig(r.a))});
+  if(r.m==="perm"&&!r.dem)add({n:r.a,dt:r.dt,op:"perm",sit:r.sit+(r.ut?" · última movimentação "+r.ut:""),art:r.fund,inf:r.inf,loc:[r.loc,r.bai].filter(Boolean).join(" — "),tpu:r.tpu,pen:r.termo,cie:r.cie,spu:r.spu,os:r.os,oss:r.oss,obs:r.obs,av:r.av,tpuant:r.tpuant,fid:r.fid,pid:r.pid,pdf:r.pdf,adv:r.adv,ver:"permissionario-legal.html?q="+encodeURIComponent(dig(r.a))});
   else if(r.m==="polo"&&!r.dem)add({n:r.a,dt:r.dt||String(r.ano||""),op:"polo",sit:r.sit,art:r.base,inf:r.inf,loc:r.bx&&r.bx.length?"Polo Artesanal, box "+r.bx.map(b=>String(b).padStart(2,"0")).join(" e "):"",pen:r.termo,fase:r.fase,spu:r.spu,os:r.os,oss:r.oss,obs:r.obs,fid:r.fid,pid:r.pid,pdf:r.pdf,adv:r.adv,ver:r.bx&&r.bx.length?"polo-artesanal.html?q="+r.bx[0]:""});
   else if(r.m==="chk")(r.docs||[]).forEach(x=>add({n:x[0],tipo:x[1],dt:x[5]||"",op:"chk",sit:x[3],inf:x[2],loc:r.nome,fid:x[4],pdf:x[6],ver:"check-in-seguro.html?id="+encodeURIComponent(r.id)}))});
  (f.h||[]).forEach(x=>add({n:x.n,tipo:x.tipo,dt:x.dt,sit:x.sit,art:x.art,inf:x.desc,loc:x.loc,nf:x.nf,multa:x.multa,julg:x.julg,tj:x.tj,fis:x.fis,gr:x.gr,fid:x.fid}));

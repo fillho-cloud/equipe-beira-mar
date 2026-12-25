@@ -149,7 +149,7 @@ textarea.cp{width:100%;min-height:160px;margin-top:8px;font:13px/1.4 ui-monospac
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="light only">
 <style id="selfix">.stat{position:relative;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}.stat[aria-checked="true"]{background:rgba(120,110,255,.22);background:color-mix(in srgb,var(--c,var(--accent)) 30%,var(--surface));border:3px solid var(--c,var(--accent));border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--accent)) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c,var(--accent)) 75%,transparent);transform:translateY(-3px)}.stat[aria-checked="true"] span,.stat[aria-checked="true"] small{color:var(--ink);font-weight:600}.stat[aria-checked="true"]::before{content:"✓";position:absolute;top:8px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--c,var(--accent));color:#fff;font:900 15px/26px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 6px rgba(0,0,0,.3)}.fbtn{position:relative;--c:var(--accent);transition:transform .18s,box-shadow .18s,background .18s}.fbtn.t-ok{--c:var(--ok)}.fbtn.t-bad{--c:var(--bad)}.fbtn.t-warn{--c:var(--warn)}.fbtn.t-info{--c:var(--info)}.fbtn.t-purple{--c:var(--purple)}.fbtn.t-brand{--c:var(--brand)}.fbtn.on{outline:0;background:color-mix(in srgb,var(--c) 30%,var(--card));border:3px solid var(--c);border-top-width:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 12px 26px -8px color-mix(in srgb,var(--c) 75%,transparent);transform:translateY(-3px)}.fbtn.on .l{color:var(--ink);font-weight:700}.fbtn.on::before{content:"✓";position:absolute;top:5px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:900 13px/22px system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}.stat.stat>span{order:-1;font-family:var(--body);font-weight:800;font-size:17px;line-height:1.2;color:var(--ink)}.stat.stat>b{order:0;margin-top:4px;font-family:var(--body);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink2)}.stat.stat>small{order:1}.stat.stat[aria-checked="true"]>b{color:var(--ink)}.stat.stat[aria-checked="true"]{overflow:visible}.stat.stat[aria-checked="true"]::before{top:-12px;right:-10px;left:auto;box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.3);z-index:1}.fbtn.fbtn .l{order:-1;font-weight:800;font-size:17px;line-height:1.2;color:var(--ink)}.fbtn.fbtn .s{order:1;margin-top:2px;font-size:13px;line-height:1.3;color:var(--muted)}.fbtn.fbtn .n{margin-top:4px;font-size:20px;font-weight:700;color:var(--muted)}.fbtn.fbtn.on .n{color:var(--ink)}.fbtn.fbtn.on::before{top:-11px;right:-9px;left:auto;box-shadow:0 0 0 3px #fff;z-index:1}</style>
-<script src="assets/gw.js?v=76303f55"></script><script src="assets/hubauth.js?v=8acc59cd"></script>
+<script src="assets/gw.js?v=58ae923d"></script><script src="assets/hubauth.js?v=8acc59cd"></script>
 </head>
 <body>
 <style>.fzbar{margin:0;padding:10px 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.fzbar b{font-weight:800}.fzbar a{color:#1d3bb8;font-weight:800;text-decoration:underline;white-space:nowrap}.fzbar small{display:block;width:100%;font-size:12.5px;color:#5a4a00}</style><div class="fzbar" role="note"><span>⚠️ <b>Fonte oficial: Fiscalize.</b> Antes de qualquer decisão importante, confira no Fiscalize.</span><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a><small>Última consulta deste módulo ao Fiscalize: 23/12/2026 (demandas: 25/12/2026).</small></div>
@@ -183,7 +183,7 @@ textarea.cp{width:100%;min-height:160px;margin-top:8px;font:13px/1.4 ui-monospac
     <h2 class="sec">Filtros</h2>
     <div class="filters" id="filters"></div>
     <h2 class="sec" id="sec-dem">Situação das demandas no Fiscalize</h2>
-    <div class="filters" id="filters2"></div>
+    <div class="filters" id="filters2"></div><h2 class="sec">Demandas por fase</h2><div class="filters" id="filters3"></div>
     <div id="gridwrap"></div>
 
     <h2 class="sec">Indicadores do plano</h2>
@@ -296,12 +296,16 @@ function F(){return [
 const DEMC={"Concluída":"#51658c","Constatada":"#17803d","Não constatada":"#7b3fb5","Em fiscalização":"#e08600","Em Fiscalização O.S. Direta":"#c62828"};
 const demL=l=>[[l.demanda,l.dsit]].concat((l.dem2||[]).map(r=>[r.p,r.sit]),(l.ret||[]).map(r=>[r.p,r.sit])).filter(x=>x[0]&&x[1]);
 function FD(){const D=new Map();L.forEach(l=>demL(l).forEach(([p,s])=>D.set(p,s)));const V=[...D.values()];return Object.keys(DEMC).filter(s=>V.includes(s)).map(s=>({k:'D:'+s,l:s,n:V.filter(x=>x===s).length,tot:D.size,c:DEMC[s],f:l=>demL(l).some(x=>x[1]===s),s:()=>{const n=L.filter(l=>demL(l).some(x=>x[1]===s)).length;return `${n} ${n===1?'local':'locais'}`}}))}
-const FT=()=>F().concat(FD());
+/* Demandas por fase (25/12/2026): 1ª fase = vistoria inicial; 2ª fase = retorno */
+const FASE={"1ª fase · Vistoria inicial":["#0f8a8a",l=>[l.demanda].concat((l.dem2||[]).map(r=>r.p))],"2ª fase · Retorno":["#c2187a",l=>(l.ret||[]).map(r=>r.p)]};
+function FF(){return Object.keys(FASE).map(s=>{const g=FASE[s][1],n=L.filter(l=>g(l).filter(Boolean).length).length;return {k:'D:'+s,l:s,n:new Set(L.flatMap(g).filter(Boolean)).size,c:FASE[s][0],f:l=>g(l).filter(Boolean).length>0,s:()=>`${n} ${n===1?'local':'locais'}`}})}
+const FT=()=>F().concat(FD(),FF());
 function renderFilters(){
   const fd=FD();$('sec-dem').textContent=`Situação das ${fd[0]?fd[0].tot:0} demandas no Fiscalize`;
-  $('filters2').innerHTML=fd.map(x=>`<button class="fbtn${curFilter===x.k?' on':''}" data-k="${x.k}" type="button" style="--c:${x.c};border-top:4px solid ${x.c}"><span class="n">${x.n}</span><span class="l">${x.l}</span><span class="s">${x.s()}</span></button>`).join('');
+  const cx=v=>v.map(x=>`<button class="fbtn${curFilter===x.k?' on':''}" data-k="${x.k}" type="button" style="--c:${x.c};border-top:4px solid ${x.c}"><span class="n">${x.n}</span><span class="l">${x.l}</span><span class="s">${x.s()}</span></button>`).join('');
+  $('filters2').innerHTML=cx(fd);$('filters3').innerHTML=cx(FF());
   $('filters').innerHTML=F().map(x=>`<button class="fbtn t-${x.t}${curFilter===x.k?' on':''}" data-k="${x.k}" type="button"><span class="n">${L.filter(x.f).length}</span><span class="l">${x.l}</span>${x.s&&x.s()?`<span class="s">${x.s()}</span>`:""}</button>`).join('');
-  document.querySelectorAll('#filters .fbtn,#filters2 .fbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters .fbtn,#filters2 .fbtn,#filters3 .fbtn').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k; if(curFilter===k){curFilter=null;curList=null;$('gridwrap').innerHTML='';renderFilters();return}
     curFilter=k; const x=FT().find(y=>y.k===k); curList=L.filter(x.f); renderFilters(); if(k.startsWith('D:'))dmGrid(x.l);else renderGrid(x.l);
   });
@@ -309,9 +313,9 @@ function renderFilters(){
 /* Lista de demandas ao tocar no card de situação (pedido do Erasmo, 25/12/2026): cada linha abre a demanda no Fiscalize */
 const DML=(sit,cor,L,tudo)=>{const k=20,V=tudo?L:L.slice(0,k);return `<div class="dml" style="--c:${cor}"><h3>${esc(sit)}: ${L.length} ${L.length===1?"demanda":"demandas"}</h3><p>Toque na demanda para abrir no Fiscalize. Toque de novo no card para fechar.</p>${V.map(d=>`<div class="dmi"><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/${String(d.os).slice(-7)}/detalhe" target="_blank" rel="noopener"><b>${esc(d.n)}</b><span>${esc(d.t)}</span><span>Demanda ${esc(d.os)} · criada em ${d.os.slice(4,6)}/${d.os.slice(2,4)}/20${d.os.slice(0,2)}</span><i>Abrir no Fiscalize ↗</i></a>${d.b||""}</div>`).join("")}${V.length<L.length?`<button type="button" class="dmm">Mostrar todas as ${L.length} demandas</button>`:""}</div>`};
 const dmOrd=L=>L.sort((a,b)=>b.os.localeCompare(a.os));
-function dmGrid(s,tudo){const M=new Map();L.forEach(l=>{const add=(p,t,x)=>{if(p&&x===s&&!M.has(p))M.set(p,{os:String(p),n:l.nome,t,b:`<button type="button" class="dmv" data-id="${l.id}">Ver o local</button>`})};
+function dmGrid(s,tudo){const M=new Map();L.forEach(l=>{const add=(p,t,x)=>{const r=/^Retorno/.test(t),ok=FASE[s]?r===/Retorno/.test(s):x===s;if(p&&ok&&!M.has(p))M.set(p,{os:String(p),n:l.nome,t:FASE[s]?t+' · '+x:t,b:`<button type="button" class="dmv" data-id="${l.id}">Ver o local</button>`})};
   add(l.demanda,'Vistoria inicial',l.dsit);(l.dem2||[]).forEach(r=>add(r.p,'Vistoria inicial (segunda demanda)',r.sit));(l.ret||[]).forEach(r=>add(r.p,'Retorno'+(r.vist?' · vistoria em '+r.vist:''),r.sit))});
- $('gridwrap').innerHTML=DML(s,DEMC[s],dmOrd([...M.values()]),tudo);
+ $('gridwrap').innerHTML=DML(s,DEMC[s]||FASE[s][0],dmOrd([...M.values()]),tudo);
  $('gridwrap').querySelectorAll('.dmv').forEach(b=>b.onclick=()=>{openLocal(b.dataset.id,curList);window.scrollTo({top:0,behavior:'smooth'})});
  const m=$('gridwrap').querySelector('.dmm');if(m)m.onclick=()=>dmGrid(s,true)}
 function renderGrid(title){
