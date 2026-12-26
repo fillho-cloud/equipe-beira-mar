@@ -73,11 +73,11 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:3px}.det{margi
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=3b9349c8"></script>
+<script src="assets/gw.js?v=87772ea0"></script>
 <script src="assets/hubauth.js?v=6e9b5158"></script>
 <script src="assets/hubcore.js?v=e049c0ec"></script>
 <script src="assets/pesqcore.js?v=8776336a"></script>
-<script src="assets/pesq.js?v=6c06a1e1"></script>
+<script src="assets/pesq.js?v=02965a7f"></script>
 <script>
 (async function(){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -149,7 +149,7 @@ function autosHtml(f){const L=[],by={};
   +(x.tpuant&&x.tpuant.length?row("Vistorias no mesmo TPU",x.tpuant.map(y=>`auto ${esc(y[0])} em ${esc(y[1])} (${esc(y[2])})`).join("; ")+"; este auto, "+(x.tpuant.length+1)+"ª vistoria"):"")+row("Obs.",esc(x.obs))+row("Atenção",esc(x.av))
   +`</div>${(()=>{const l=(x.ver?go(x.ver,"Ver no módulo"):"")+(!x.fid&&x.pid?fz("processo/"+x.pid+"/detalhe","Processo no Fiscalize"):"")+arq(x.fid,x.pdf,"PDF")+arq(x.fid,x.adv,"Termo de advertência");return l?`<div class="lks">${l}</div>`:""})()}</li>`).join("")}</ul></div>`}
 function hl(s,q){if(!q)return esc(s);const n=norm(s),i=n.indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
-const cartao=q=>f=>{const ms=[...new Set(f.r.map(r=>r.m))];return `<article class="fx"><h3>${hl(f.n,q)}</h3>${f.an&&f.an.length?`<div class="an">Também registrado como: ${esc(f.an.join(" · "))}</div>`:""}${f.d?`<div class="doc">${f.d.length===14?"CNPJ":"CPF"} ${esc(fmtDoc(f.d))}</div>`:""}${f.nf.length?`<div class="nf">🏪 ${esc(f.nf.join(" · "))}</div>`:""}${(()=>{const fo=f.r.find(r=>r.fora);return fo?`<p class="fora">⚠️ ${fo.fora}</p>`:""})()}<div class="tags">${ms.map(k=>`<span class="tg" style="--c:${M[k][1]};--b:${M[k][2]}">${M[k][0]}</span>`).join("")}</div>${f._c?`<div class="an">Citado nesta ficha: “…${esc(f._c)}…”</div>`:""}${pessoaHtml(f)}${autosHtml(f)}</article>`};
+const cartao=q=>f=>{const ms=[...new Set(f.r.map(r=>r.m))];return `<article class="fx"><h3>${hl(f.n,q)}</h3>${f.an&&f.an.length?`<div class="an">Também registrado como: ${esc(f.an.join(" · "))}</div>`:""}${f.d?`<div class="doc">${f.d.length===14?"CNPJ":"CPF"} ${esc(fmtDoc(f.d))}</div>`:""}${f.nf.length?`<div class="nf">🏪 ${esc(f.nf.join(" · "))}</div>`:""}${(()=>{const fo=f.r.find(r=>r.fora);return fo?`<p class="fora">⚠️ ${fo.fora}</p>`:""})()}<div class="tags">${ms.map(k=>`<span class="tg" style="--c:${M[k][1]};--b:${M[k][2]}">${M[k][0]}</span>`).join("")}</div>${f._c?`<div class="an">Citado nesta ficha: “…${esc(f._c)}…”</div>`:""}${f.r.some(r=>r.m!=="chk")?`<div class="lks">${go("vistoria.html?f="+F.indexOf(f),"🧭 Vou vistoriar")}</div>`:""}${pessoaHtml(f)}${autosHtml(f)}</article>`};
 let LIM=60,ult="";
 function busca(v){
  const q=norm(v).trim(),d=dig(v),out=document.getElementById("res"),cnt=document.getElementById("cnt");if(q!==ult){ult=q;LIM=60}
