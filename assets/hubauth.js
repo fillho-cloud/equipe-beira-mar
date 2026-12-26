@@ -33,8 +33,8 @@ window.HUBGKEY=async function(){var g=HUBG();if(!g||!window.BMG)return null;try{
 window.HUBEP=async function(){var e=get(E);if(!e||!window.BMG||!BMG.p)return null;try{return BMJ(await dec(await imp(u8(e)),BMG.p))}catch(x){return null}};
 window.HUBOV=async function(){var k=await HUBGKEY();if(!k)return null;try{return BMJ(await dec(k,BMG.g))}catch(e){return null}};
 function badge(){if(document.getElementById('gbadge'))return;var b=document.createElement('div');b.id='gbadge';b.textContent='🔓 Gestão · CPF completo';
- b.style.cssText='position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;background:#1b5e20;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:8px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:.92;pointer-events:none';
- (document.body||document.documentElement).appendChild(b)}
+ b.style.cssText='display:table;align-self:flex-start;justify-self:start;width:max-content;margin:10px 0 0;background:#1b5e20;color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;padding:8px 12px;border-radius:999px';
+ var h=document.querySelector('.dhead .in')||document.querySelector('header')||document.body;h.appendChild(b)}
 /* devolve os CPFs completos (só com a chave de gestão nesta sessão) */
 window.HUBFULL=async function(mod,p){var o=await HUBOV();if(!o)return p;try{
  if(mod==='perm'){p.forEach(function(x,i){if(o.perm[i])x.d=o.perm[i]})}
@@ -45,3 +45,11 @@ window.HUBFULL=async function(mod,p){var o=await HUBOV();if(!o)return p;try{
 /* CPF mascarado (***xxxxxx**): acha pelo CPF completo ou pelos números do meio */
 window.HUBCPF=function(d,q){d=String(d||'');if(!q)return false;if(d.indexOf(q)>=0)return true;return q.length===11&&d.charAt(0)==='*'&&d.slice(3,9)===q.slice(3,9)};
 })();
+/* casinha: some ao descer a página e volta ao subir, para não cobrir botões (26/12/2026) */
+(function(){var y=0;addEventListener('scroll',function(){var h=document.querySelector('.hubback'),n=scrollY;if(!h)return;if(Math.abs(n-y)<6)return;var fim=innerHeight+n>document.documentElement.scrollHeight-60;h.classList.toggle('hbx',n>y&&n>60&&!fim);y=n},{passive:true})})();
+/* uso sem internet: sw.js guarda no aparelho as páginas (cifradas, como no site). Aviso quando a rede não responde */
+(function(){if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+ addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+  var av=function(on){var b=document.getElementById('offb');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='offb';b.setAttribute('role','status');b.style.cssText='background:#1c1e3a;color:#fff;font:700 14px/1.4 Figtree,system-ui,sans-serif;padding:10px 16px;text-align:center;position:relative;z-index:70';b.textContent='📴 Sem internet ou com sinal fraco: mostrando a cópia guardada neste aparelho'+(window.BMD?', com dados de '+BMD:'')+'.';document.body.insertBefore(b,document.body.firstChild)};
+  var t=function(){var c=window.AbortController?new AbortController():null,k=setTimeout(function(){if(c)c.abort()},6000);fetch('robots.txt?p='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){clearTimeout(k);av(!r.ok)}).catch(function(){clearTimeout(k);av(true)})};
+  t();addEventListener('online',t);addEventListener('offline',function(){av(true)})})})();

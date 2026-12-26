@@ -1,5 +1,5 @@
 (async function(){
-var key,D,flt='*',q='',shown=60,openId=null;
+var key,D,flt='*',q='',shown=20,openId=null;
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var nrm=function(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase()};
@@ -55,6 +55,18 @@ function detail(r,i){
 function foraHtml(x){return '<div class="fi"><b>'+esc(title(x.n))+'</b><span>'+esc(x.loc)+'</span>'+esc(x.m)+'<br>'+x.a.map(function(a){return '<a href="permissionario-legal.html?v='+LINKV.perm+'&q='+encodeURIComponent(dig(a[0]))+'">Auto '+esc(a[0])+' · '+esc(a[1])+' ›</a>'}).join('')+'</div>'}
 function fora(){var X=D.X||[],e=$('fr');if(!X.length)return;e.hidden=false;
   e.innerHTML='<summary>⚠️ '+X.length+' autuados fora da relação da Regional 2<small>Toque para ver os nomes e o motivo</small></summary><p>Foram autuados na Operação Permissionário Legal, mas não estão na lista que a Regional 2 enviou (Ofício nº 1097/2026). Isso não prova que estejam irregulares: é preciso conferir com a Regional 2.</p>'+X.map(foraHtml).join('')}
+/* Lista para a ronda (26/12/2026): Trechos 1 a 4, quem ainda não tem auto na operação; refeita sozinha a cada abertura */
+function rdSub(r){return [r.pos||'',r.tpu?'TPU nº '+r.tpu:'',r.tip?title(r.tip):''].filter(Boolean).join(' · ')}
+function rdGrupos(){var kc=function(r){var m=(r.pos||'').match(/^Ilha (\S+) · ponto ([A-Z]+)(\d+)/);return m?[m[1]==='Equipamentos'?999:+m[1],m[2],+m[3]]:[500,'',+(dig(r.tpu)||0)]};
+ return D.G.filter(function(g){return /^Trecho \d$/.test(g.k)}).map(function(g){var L=D.R.filter(function(r){return r.g===g.k&&!r.pl}).sort(function(a,b){var x=kc(a),y=kc(b);return x[0]-y[0]||(x[1]<y[1]?-1:x[1]>y[1]?1:0)||x[2]-y[2]});return{g:g,t:D.R.filter(function(r){return r.g===g.k}).length,s:L.filter(function(r){return !r.vd}),v:L.filter(function(r){return r.vd})}})}
+function ronda(){var X=rdGrupos(),e=$('rd'),n=X.reduce(function(a,x){return a+x.s.length+x.v.length},0);if(!n)return;e.hidden=false;
+ var it=function(r){return '<div class="fi"><b>'+esc(title(r.n))+'</b><span>'+esc(rdSub(r))+'</span>'+(r.nf?esc(r.nf.join('; '))+'<br>':'')+(r.vd||[]).map(function(d){return 'Vistoria de '+esc(d.dt)+': '+esc(d.res)}).join('<br>')+'<a href="ordenamento-orla.html?q='+encodeURIComponent(r.n)+'">Ver os dados ›</a></div>'};
+ e.innerHTML='<summary>📋 Lista para a ronda: '+n+' permissionários sem auto<small>Trechos 1 a 4, na ordem das ilhas</small></summary><p>Estão na relação da Regional 2 e não têm auto na Operação Permissionário Legal. Isso não quer dizer que estejam irregulares, nem que nunca foram abordados: vistoria sem auto só aparece aqui quando está registrada no site.</p>'
+  +X.map(function(x,i){return '<details><summary>'+esc(x.g.nome)+': '+(x.s.length+x.v.length)+' de '+x.t+'<small>'+esc(x.g.curto)+'</small></summary><button type="button" class="cp" data-r="'+i+'">Copiar a lista do '+esc(x.g.nome)+'</button>'+(x.v.length?'<h4>Com vistoria sem auto ('+x.v.length+')</h4>'+x.v.map(it).join('')+'<h4>Sem vistoria registrada no site ('+x.s.length+')</h4>':'')+x.s.map(it).join('')+'</details>'}).join('');
+ e.addEventListener('click',async function(ev){var b=ev.target.closest('.cp');if(!b)return;var x=X[+b.dataset.r],ln=function(r){return '- '+title(r.n)+' ('+rdSub(r)+')'};
+  var t=x.g.nome+': permissionários sem auto na operação ('+(x.s.length+x.v.length)+')\n'+(x.v.length?'Com vistoria sem auto:\n'+x.v.map(ln).join('\n')+'\nSem vistoria registrada:\n':'')+x.s.map(ln).join('\n'),old=b.textContent,ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}
+  b.textContent=ok?'✓ Lista copiada':'Não consegui copiar';setTimeout(function(){b.textContent=old},2200)})}
 function foraBusca(){var Q=nrm(q).trim();if(!Q||flt!=='*')return [];var dq=dig(Q);
   if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length)return (D.X||[]).filter(function(x){return HUBCPF(x.d,dq)||x.a.some(function(a){return dig(a[0]).indexOf(dq)===0})});
   var t=Q.split(/\s+/);return Q.length<3||/^[A-Z]*\s*\d+$/.test(Q)?[]:(D.X||[]).filter(function(x){var N=nrm(x.n+' '+x.nf);return t.every(function(w){return N.indexOf(w)>=0})})}
@@ -96,12 +108,12 @@ function closeMap(){$('vw').classList.remove('on');document.body.style.overflow=
 function start(d){
   D=d;$('lockwrap').remove();$('app').hidden=false;
   $('sub').innerHTML=d.sub;$('rules').innerHTML=d.regras;$('src').innerHTML=d.src;
-  stats();render();maps();inc();fora();
-  $('stats').addEventListener('click',function(e){var b=e.target.closest('.st');if(!b)return;flt=b.dataset.k;shown=60;openId=null;stats();render();$('rtitle').scrollIntoView({behavior:'smooth',block:'start'})});
-  var t;$('q').addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){q=$('q').value;$('clr').hidden=!q;shown=60;openId=null;render()},120)});
+  stats();render();maps();inc();fora();ronda();
+  $('stats').addEventListener('click',function(e){var b=e.target.closest('.st');if(!b)return;flt=b.dataset.k;shown=20;openId=null;stats();render();$('rtitle').scrollIntoView({behavior:'smooth',block:'start'})});
+  var t;$('q').addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){q=$('q').value;$('clr').hidden=!q;shown=20;openId=null;render()},120)});
   $('clr').addEventListener('click',function(){$('q').value='';q='';$('clr').hidden=true;render();$('q').focus()});
   $('list').addEventListener('click',function(e){var m=e.target.closest('[data-map]');if(m){openMap(m.dataset.map);return}var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;openId=openId===i?null:i;render()});
-  $('more').addEventListener('click',function(){shown+=100;render()});
+  $('more').addEventListener('click',function(){shown+=40;render()});
   $('maps').addEventListener('click',function(e){var m=e.target.closest('[data-map]');if(m)openMap(m.dataset.map)});
   $('vx').addEventListener('click',closeMap);$('vp').addEventListener('click',function(){zoom(1.4)});$('vm').addEventListener('click',function(){zoom(1/1.4)});$('vf').addEventListener('click',fit);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMap()});
