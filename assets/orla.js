@@ -44,6 +44,7 @@ function detail(r,i){
   if(r.tb)h+='<dt>Também em</dt><dd>'+esc(r.tb.join('; '))+'</dd>';
   h+='</dl>';
   (r.al||[]).forEach(function(a){h+='<div class="al">⚠️ '+esc(a)+'</div>'});
+  if(r.vd){h+='<p class="sec" style="margin:12px 0 4px">Vistoria sem auto na Operação Permissionário Legal</p>';r.vd.forEach(function(d){h+='<a class="au" target="_blank" rel="noopener" href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/'+d.os.slice(-7)+'/detalhe"><b>Vistoria de '+esc(d.dt)+'</b><br>'+esc(d.res)+'<br>Demanda '+esc(d.os)+' · '+esc(d.oss)+'<span class="go">Abrir a demanda no Fiscalize ↗</span></a>'})}
   if(r.pl){h+='<p class="sec" style="margin:12px 0 4px">Autos na Operação Permissionário Legal</p>';r.pl.forEach(function(a){h+='<a class="au" href="permissionario-legal.html?v='+LINKV.perm+'&q='+encodeURIComponent(dig(a.a))+'"><b>Auto '+esc(a.a)+'</b> · '+esc(a.dt)+'<br>'+esc(a.s)+(a.loc?' · '+esc(a.loc):'')+'<span class="go">Abrir na Operação Permissionário Legal ›</span></a>'})}
   if(r.po)h+='<div class="au" style="border-left-color:#ff7a59"><b>Autos no Polo Artesanal:</b> '+esc(r.po.join(', '))+'</div>';
   (g.maps||[]).forEach(function(m){var M=D.maps.filter(function(x){return x.id===m})[0];if(M)h+='<button class="mbtn" data-map="'+M.id+'">🗺️ '+esc(M.btn||M.t)+'</button>'});

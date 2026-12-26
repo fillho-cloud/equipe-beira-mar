@@ -343,7 +343,9 @@ function render(){
     if(m&&m.length>1)c=`<button type="button" class="btn back" id="back">← Voltar aos ${m.length} autuados encontrados</button>`+c;
   }else if(m){
     const dg=v.replace(/\D/g,"");
-    if(!m.length)c=`<div class="panel lost rise"><h2>Nenhum autuado encontrado</h2><p>${/^\d/.test(norm(v))?(dg.length<3?"Digite pelo menos 3 números do CPF.":"Nenhum CPF da operação tem esses números. Confira o que foi digitado."):(norm(v).replace(/[^A-Z]/g,"").length<2?"Digite pelo menos 2 letras do nome.":"Nenhum nome nem nome fantasia da operação combina com o que foi digitado. Tente só uma palavra do nome.")}</p></div>`;
+    const vd=norm(v).replace(/[^A-Z]/g,"").length>1?DP.filter(p=>norm(v).split(" ").every(w=>norm(p.n).includes(w))):[];
+    if(!m.length&&vd.length)c=vd.map(p=>`<div class="panel rise"><h2>${esc(p.n)}</h2>${p.dm.map(d=>`<p><b>Vistoria sem auto</b> em ${esc(d.dt)} · ${esc(d.loc)}</p><p>${esc(d.res)}</p><p><a href="${FZURL(d.os.slice(-7)).replace("/processo/","/demandas/")}" target="_blank" rel="noopener">Abrir a demanda ${esc(d.os)} no Fiscalize ↗</a></p>`).join("")}<p><a href="pesquisa.html?q=${encodeURIComponent(p.n)}">Ver a ficha completa ›</a></p></div>`).join("");
+    else if(!m.length)c=`<div class="panel lost rise"><h2>Nenhum autuado encontrado</h2><p>${/^\d/.test(norm(v))?(dg.length<3?"Digite pelo menos 3 números do CPF.":"Nenhum CPF da operação tem esses números. Confira o que foi digitado."):(norm(v).replace(/[^A-Z]/g,"").length<2?"Digite pelo menos 2 letras do nome.":"Nenhum nome nem nome fantasia da operação combina com o que foi digitado. Tente só uma palavra do nome.")}</p></div>`;
     else c=`<section class="panel list rise"><h2>${m.length} autuados encontrados</h2><p class="note" style="margin:-6px 0 12px">${TOUCH?"Toque":"Clique"} no nome para abrir.</p><div class="rows">${m.map(p=>rowHtml(p,v,false)).join("")}</div></section>`;
   }
   cardEl.innerHTML=c;
