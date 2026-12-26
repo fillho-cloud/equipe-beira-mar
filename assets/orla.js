@@ -15,7 +15,7 @@ function match(r){
   if(/^[ABLEMC]\d{1,2}$/.test(Q.replace(/\s/g,''))){var c=Q.replace(/\s/g,'');return (r.pos&&r.pos.split('· ')[1].replace('ponto ','')===c)||nrm(r.tpu).replace(/\s/g,'')===c||nrm(r.tpu).split(/,\s*/).indexOf(c)>=0}
   var mb=Q.match(/^BOX\s*(\d+)$/); if(mb)return r.g==='Mercado dos Peixes'&&dig(r.tpu)===String(+mb[1]);
   if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length) return HUBCPF(r.d,dq)||dig(r.p).indexOf(dq)>=0||(dq.length<=3&&dig(r.tpu)===dq)||(r.pl||[]).some(function(x){return dig(x.a).indexOf(dq)===0});
-  var toks=Q.split(/\s+/),N=nrm(r.n+' '+(r.mapn||'')+' '+(r.tip||'')+' '+(r.tipm||''));
+  var toks=Q.split(/\s+/),N=nrm(r.n+' '+(r.nf||[]).join(' ')+' '+(r.mapn||'')+' '+(r.tip||'')+' '+(r.tipm||''));
   return toks.every(function(t){return N.indexOf(t)>=0});
 }
 function stats(){
@@ -41,12 +41,14 @@ function detail(r,i){
   if(r.tip)h+='<dt>Tipo</dt><dd>'+esc(title(r.tip))+'</dd>';
   if(r.pos)h+='<dt>Ilha e ponto</dt><dd>'+esc(r.pos)+'</dd>';
   h+='<dt>Local</dt><dd>'+esc(g.local)+'</dd>';
+  if(r.nf)h+='<dt>Nome fantasia</dt><dd>'+esc(r.nf.join('; '))+'</dd>';
   if(r.tb)h+='<dt>Também em</dt><dd>'+esc(r.tb.join('; '))+'</dd>';
   h+='</dl>';
   (r.al||[]).forEach(function(a){h+='<div class="al">⚠️ '+esc(a)+'</div>'});
   if(r.vd){h+='<p class="sec" style="margin:12px 0 4px">Vistoria sem auto na Operação Permissionário Legal</p>';r.vd.forEach(function(d){h+='<a class="au" target="_blank" rel="noopener" href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/'+d.os.slice(-7)+'/detalhe"><b>Vistoria de '+esc(d.dt)+'</b><br>'+esc(d.res)+'<br>Demanda '+esc(d.os)+' · '+esc(d.oss)+'<span class="go">Abrir a demanda no Fiscalize ↗</span></a>'})}
-  if(r.pl){h+='<p class="sec" style="margin:12px 0 4px">Autos na Operação Permissionário Legal</p>';r.pl.forEach(function(a){h+='<a class="au" href="permissionario-legal.html?v='+LINKV.perm+'&q='+encodeURIComponent(dig(a.a))+'"><b>Auto '+esc(a.a)+'</b> · '+esc(a.dt)+'<br>'+esc(a.s)+(a.loc?' · '+esc(a.loc):'')+'<span class="go">Abrir na Operação Permissionário Legal ›</span></a>'})}
+  if(r.pl){h+='<p class="sec" style="margin:12px 0 4px">Autos na Operação Permissionário Legal</p>';r.pl.forEach(function(a){h+='<a class="au" href="permissionario-legal.html?v='+LINKV.perm+'&q='+encodeURIComponent(dig(a.a))+'"><b>Auto '+esc(a.a)+'</b> · '+esc(a.dt)+'<br>'+esc(a.s)+(a.loc?' · '+esc(a.loc):'')+(a.os?'<br>Demanda '+esc(a.os)+(a.oss?' · '+esc(a.oss):''):'')+'<span class="go">Abrir na Operação Permissionário Legal ›</span></a>'})}
   if(r.po)h+='<div class="au" style="border-left-color:#ff7a59"><b>Autos no Polo Artesanal:</b> '+esc(r.po.join(', '))+'</div>';
+  (r.cx||[]).forEach(function(x){h+='<a class="au" href="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><span class="go">Abrir ›</span></a>'});
   (g.maps||[]).forEach(function(m){var M=D.maps.filter(function(x){return x.id===m})[0];if(M)h+='<button class="mbtn" data-map="'+M.id+'">🗺️ '+esc(M.btn||M.t)+'</button>'});
   return h+'</div>';
 }
