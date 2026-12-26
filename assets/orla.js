@@ -50,6 +50,12 @@ function detail(r,i){
   (g.maps||[]).forEach(function(m){var M=D.maps.filter(function(x){return x.id===m})[0];if(M)h+='<button class="mbtn" data-map="'+M.id+'">🗺️ '+esc(M.btn||M.t)+'</button>'});
   return h+'</div>';
 }
+function foraHtml(x){return '<div class="fi"><b>'+esc(title(x.n))+'</b><span>'+esc(x.loc)+'</span>'+esc(x.m)+'<br>'+x.a.map(function(a){return '<a href="permissionario-legal.html?v='+LINKV.perm+'&q='+encodeURIComponent(dig(a[0]))+'">Auto '+esc(a[0])+' · '+esc(a[1])+' ›</a>'}).join('')+'</div>'}
+function fora(){var X=D.X||[],e=$('fr');if(!X.length)return;e.hidden=false;
+  e.innerHTML='<summary>⚠️ '+X.length+' autuados fora da relação da Regional 2<small>Toque para ver os nomes e o motivo</small></summary><p>Foram autuados na Operação Permissionário Legal, mas não estão na lista que a Regional 2 enviou (Ofício nº 1097/2026). Isso não prova que estejam irregulares: é preciso conferir com a Regional 2.</p>'+X.map(foraHtml).join('')}
+function foraBusca(){var Q=nrm(q).trim();if(!Q||flt!=='*')return [];var dq=dig(Q);
+  if(dq.length>=3&&dq.length===Q.replace(/[\s.\-\/P]/g,'').length)return (D.X||[]).filter(function(x){return HUBCPF(x.d,dq)||x.a.some(function(a){return dig(a[0]).indexOf(dq)===0})});
+  var t=Q.split(/\s+/);return Q.length<3||/^[A-Z]*\s*\d+$/.test(Q)?[]:(D.X||[]).filter(function(x){var N=nrm(x.n+' '+x.nf);return t.every(function(w){return N.indexOf(w)>=0})})}
 function render(){
   var rs=D.R.filter(match),h='';
   if(flt==='*'||flt==='@autos')rs=rs.slice().sort(function(x,y){return x.n.localeCompare(y.n,'pt',{sensitivity:'base'})});
@@ -58,8 +64,9 @@ function render(){
   rs.slice(0,shown).forEach(function(r){var i=D.R.indexOf(r),g=G(r.g),op=openId===i;
     h+='<div class="it'+(op?' open':'')+'" style="--c:'+g.cor+'"><button data-i="'+i+'" aria-expanded="'+op+'"><div class="nm">'+esc(title(r.n))+'</div><div class="sub">'+esc(rowSub(r))+'</div>'
      +(r.pl?'<span class="bd r">'+r.pl.length+(r.pl.length>1?' autos':' auto')+'</span>':'')+(r.al&&r.al.length?'<span class="bd w">alerta</span>':'')+(r.tb?'<span class="bd b">em 2 grupos</span>':'')+'</button>'+(op?detail(r,i):'')+'</div>'});
-  if(!rs.length)h='<div class="empty">Ninguém encontrado na relação oficial.<br><b>Atenção:</b> não estar na relação não prova irregularidade nos trechos ainda em reordenamento (do Trecho 5 em diante).</div>';
-  $('list').innerHTML=h;$('more').hidden=rs.length<=shown;
+  var fb=foraBusca(),fh=fb.length?'<p class="sec" style="margin:14px 0 6px">Fora da relação da Regional 2</p>'+fb.map(foraHtml).join(''):'';
+  if(!rs.length&&!fb.length)h='<div class="empty">Ninguém encontrado na relação oficial.<br><b>Atenção:</b> não estar na relação não prova irregularidade nos trechos ainda em reordenamento (do Trecho 5 em diante).</div>';
+  $('list').innerHTML=h+fh;$('more').hidden=rs.length<=shown;
   var W=$('resw'),SG=$('secg');if(q){if(W.nextElementSibling!==SG)SG.parentNode.insertBefore(W,SG)}else if($('stats').nextElementSibling!==W)$('stats').after(W);
 }
 function maps(){
@@ -87,7 +94,7 @@ function closeMap(){$('vw').classList.remove('on');document.body.style.overflow=
 function start(d){
   D=d;$('lockwrap').remove();$('app').hidden=false;
   $('sub').innerHTML=d.sub;$('rules').innerHTML=d.regras;$('src').innerHTML=d.src;
-  stats();render();maps();inc();
+  stats();render();maps();inc();fora();
   $('stats').addEventListener('click',function(e){var b=e.target.closest('.st');if(!b)return;flt=b.dataset.k;shown=60;openId=null;stats();render();$('rtitle').scrollIntoView({behavior:'smooth',block:'start'})});
   var t;$('q').addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){q=$('q').value;$('clr').hidden=!q;shown=60;openId=null;render()},120)});
   $('clr').addEventListener('click',function(){$('q').value='';q='';$('clr').hidden=true;render();$('q').focus()});
