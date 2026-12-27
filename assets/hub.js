@@ -1,10 +1,9 @@
 (async function(){
 var hub;
 function chips(d){document.querySelectorAll('.chips[data-k]').forEach(function(ul){var a=d.chips[ul.dataset.k]||[];ul.innerHTML=a.map(function(t){return '<li>'+t.replace(/</g,'&lt;')+'</li>'}).join('')})}
-/* resumo dos prazos: contado no aparelho, pela data de hoje */
-function prazos(L){var e=document.getElementById('pzh');if(!e||!L.length)return;var h=new Date();h=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate());var dd=function(s){var p=s.split('/');return Math.round((Date.UTC(+p[2],p[1]-1,+p[0])-h)/864e5)};
- var v=0,s=0,d=0;L.forEach(function(x){var r=x[0]?dd(x[0]):null,f=x[1]?dd(x[1]):null,n=r!==null&&r>=0?r:f;if(n===null)return;if(n<0)v++;else if(n<=7)s++;else d++});
- e.innerHTML='<b>⏰ Prazos</b><span><strong>'+s+'</strong> '+(s===1?'vence':'vencem')+' nos próximos 7 dias · <strong>'+v+'</strong> '+(v===1?'vencido':'vencidos')+' · <strong>'+d+'</strong> mais adiante</span><i>Ver os prazos →</i>';e.hidden=false}
+/* resumo das demandas: só para a gestão */
+var dmOk=false;async function demandas(){if(dmOk)return;dmOk=true;var o=await HUBOV(),e=document.getElementById('dmh');if(!o||!o.dm||!e){dmOk=false;return}var n=function(k){return o.dm.L.filter(function(x){return x.g===k}).length};
+ e.innerHTML='<b>📋 Demandas</b><span><strong>'+n('d')+'</strong> devolvidas para correção · <strong>'+n('s')+'</strong> sem resposta · <strong>'+n('r')+'</strong> respondidas, com a gerência</span><i>Ver as demandas →</i>';e.hidden=false}
 /* pesquisa na página inicial: o índice só é baixado quando a pessoa toca no campo */
 function busca(){var q=document.getElementById('hq'),o=document.getElementById('hqr'),F=null,ca=null,N={polo:'Polo Artesanal',perm:'Permissionário Legal',orla:'Ordenamento da Orla',chk:'Check-in Seguro'};if(!q)return;
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -23,7 +22,7 @@ function open(d){
  var h=new Date().getHours(),g=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  document.getElementById('gate').remove();
  var hi=document.getElementById('hi');hi.hidden=false;document.getElementById('greet').textContent=g+', equipe! 🌴';
- chips(d);prazos(d.pz||[]);busca();if(d.upd)document.getElementById('upd').textContent=d.upd;document.getElementById('mods').hidden=false;var gchk=function(){if(window.HUBG&&HUBG()){['mod-gest','mod-pn'].forEach(function(i){var mg=document.getElementById(i);if(mg)mg.hidden=false})}if(window.HUBE&&HUBE()){var me=document.getElementById('mod-ep');if(me)me.hidden=false}};gchk();[300,1000,2500].forEach(function(t){setTimeout(gchk,t)});
+ chips(d);busca();if(d.upd)document.getElementById('upd').textContent=d.upd;document.getElementById('mods').hidden=false;var gchk=function(){if(window.HUBG&&HUBG()){demandas().catch(function(){dmOk=false});['mod-gest','mod-pn'].forEach(function(i){var mg=document.getElementById(i);if(mg)mg.hidden=false})}if(window.HUBE&&HUBE()){var me=document.getElementById('mod-ep');if(me)me.hidden=false}};gchk();[300,1000,2500].forEach(function(t){setTimeout(gchk,t)});
  var ft=document.getElementById('foot');if(ft)ft.hidden=false;
  document.getElementById('sair').addEventListener('click',function(){HUBOUT();location.replace(location.pathname+'?sair='+Date.now())});
 }
