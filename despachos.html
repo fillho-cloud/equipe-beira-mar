@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3a3fb5"><meta name="color-scheme" content="light only">
-<title>Despachos prontos · Equipe Beira Mar</title>
+<title>Sugestões de despacho · Equipe Beira Mar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/hub.css?v=477a67ae">
@@ -45,63 +45,52 @@ details[open]>:not(summary){animation:bmAbre .2s ease-out}
 <body>
 <style>details.fzbar{margin:0;padding:0 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif}.fzbar summary{cursor:pointer;min-height:40px!important;display:flex;align-items:center;gap:6px;list-style:none;white-space:nowrap;overflow:hidden}.fzbar summary::-webkit-details-marker{display:none}.fzbar summary::after{content:"▾";margin-left:auto;font-size:16px}.fzbar[open] summary::after{content:"▴"}.fzbar b{font-weight:800}.fzbar p{margin:0 0 6px}.fzbar a{display:inline-block;color:#1d3bb8;font-weight:800;text-decoration:underline;padding:4px 0 10px}.fzbar small{display:block;font-size:13px;color:#5a4a00}</style><details class="fzbar"><summary><span>⚠️ <b>Fonte oficial: Fiscalize</b> · 28/12/2026</span></summary><p>Antes de qualquer decisão importante, confira no Fiscalize.</p><small>Última consulta deste módulo ao Fiscalize: 28/12/2026 (demandas: 28/12/2026).</small><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a></details>
 
-<div class="lockbox" id="lockwrap">
-  <h1 style="font-size:34px;color:var(--ink)">Despachos prontos</h1>
-  <form id="gate" class="gate" autocomplete="off">
-    <label for="pw">Senha da equipe</label>
-    <div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Digite a senha"><button type="button" id="eye" aria-label="Mostrar senha" aria-pressed="false">👁</button></div>
-    <label class="rem"><input type="checkbox" id="rem" checked> Lembrar neste aparelho</label>
-    <button id="go" type="submit">Entrar</button>
-    <div id="msg" role="alert"></div>
-  </form>
-</div>
-<style>[hidden]{display:none!important}
+<style>[hidden]{display:none!important}.restr{max-width:520px;margin:60px auto;padding:24px;background:#fff;border-radius:18px;border:2px solid #d6d9ef;text-align:center}.restr h1{font-size:26px;margin:0 0 8px}.restr a{color:#1d3bb8;font-weight:700}.gtag{display:inline-block;background:#1b5e20;color:#fff;font:700 13px system-ui;padding:8px 12px;border-radius:999px;margin-top:8px}
 .fl{display:flex;flex-wrap:wrap;gap:8px}.fl button{border:2px solid #c9cfee;background:#fff;color:#1c1e3a;border-radius:999px;padding:9px 14px;font:700 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;min-height:44px}.fl button[aria-checked=true]{background:#3a3fb5;border-color:#3a3fb5;color:#fff}
 .lb{margin:0 0 6px;font:800 16px/1.3 Figtree,system-ui,sans-serif;color:#1c1e3a}
 .cm{background:#eef0fb;border-radius:14px;padding:12px 14px;margin:0;font-size:15px;line-height:1.5;color:#1c1e3a}
 .dp{background:#fff;border:2px solid #17663a;border-left-width:7px;border-radius:14px;padding:13px 14px;font:500 15px/1.45 Figtree,system-ui,sans-serif;color:#1c1e3a}.dp.pp{border-color:#8a6100}.dp h2{margin:0;font:800 17px/1.25 Figtree,system-ui,sans-serif}.dp em{display:block;font-style:normal;font-size:14px;color:#4a4f6a}
-.dp .tx{margin:10px 0;padding:11px 12px;background:#f4faf6;border:1px solid #c5e0cf;border-radius:10px;line-height:1.5;user-select:text;overflow-wrap:anywhere}
+.dp .sg{margin:10px 0 0;font:800 14px/1.3 Figtree,system-ui,sans-serif;color:#17663a}.dp .tx{margin:6px 0 10px;padding:11px 12px;background:#f4faf6;border:1px solid #c5e0cf;border-radius:10px;line-height:1.5;user-select:text;overflow-wrap:anywhere}
 .dp .an{margin:10px 0 0;padding:10px 12px;background:#fff7e0;border-radius:10px;font-size:14.5px}.dp .an p{margin:3px 0 0}
 .dp nav{display:flex;flex-wrap:wrap;gap:8px}.dp nav a,.dp nav button{flex:1 1 170px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font:800 15px/1.2 Figtree,system-ui,sans-serif;padding:10px 12px;cursor:pointer;text-decoration:none}.dp nav button{border:2px solid #17663a;background:#17663a;color:#fff}.dp nav button.ok{background:#fff;color:#17663a}.dp nav a{border:2px solid #9aa0cc;color:#1d3bb8;background:#fff}
 #ls{display:flex;flex-direction:column;gap:14px}.wrap.wz{gap:14px}.av{margin:0;font-size:14px;line-height:1.45;color:#4a4f6a}
 </style>
+<div id="restr" class="restr" hidden><h1>🔒 Acesso restrito</h1><p>Este módulo é só para os gestores. Entre pela página inicial com a senha de gestão.</p><p><a href="index.html">← Ir para o início</a></p></div>
 <div id="docs" hidden>
-  <header class="dhead"><div class="in"><span class="eyebrow">Equipe Beira Mar</span><h1>Despachos prontos</h1><p>Texto para responder a demanda no Fiscalize, feito com os dados do auto.</p></div></header>
+  <header class="dhead"><div class="in"><span class="eyebrow">Equipe Beira Mar</span><h1>Sugestões de despacho</h1><p>Texto sugerido pelo site, feito com os dados do auto.</p><span class="gtag">🔓 Gestão</span></div></header>
   <div class="wrap wz">
-    <p class="cm"><b>Como usar:</b> copie o despacho, confira com o auto, abra a OS no Fiscalize, marque <b>Constatada</b> e cole o texto.</p>
-    <div><p class="lb" id="lf">Quem é você?</p><div class="fl" id="ff" role="radiogroup" aria-labelledby="lf"></div></div>
+    <p class="cm"><b>É só uma sugestão.</b> Não é o despacho registrado no Fiscalize: estas demandas ainda não têm resposta válida lá.</p>
+    <p class="cm"><b>Como usar:</b> copie a sugestão, confira com o auto, abra a OS no Fiscalize, marque <b>Constatada</b> e cole o texto.</p>
+    <div><p class="lb" id="lf">Filtrar por fiscal</p><div class="fl" id="ff" role="radiogroup" aria-labelledby="lf"></div></div>
     <p class="av" id="ct" aria-live="polite"></p>
     <div id="ls"></div>
     <p class="av" id="obs"></p>
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script>const DP={"s": "sKVvkgeUjyebDH9YvkkDPA==", "i": "6+xSqTMWG/YuyGtn", "c": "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", "n": 310000};</script>
-<script src="assets/gw.js?v=c32cd847"></script>
+<script src="assets/gw.js?v=169d8b44"></script>
 <script src="assets/hubauth.js?v=323916e6"></script>
-<script src="assets/hubcore.js?v=e049c0ec"></script>
 <script>
 (async function(){
 const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FZ="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/",OP={perm:"Permissionário Legal",polo:"Polo Artesanal",chk:"Check-in Seguro"};
 let D,fi="*",os=(new URLSearchParams(location.search)).get("os")||"";
 try{fi=localStorage.getItem("bm-desp-f")||"*"}catch(_){}
-function card(x){return `<div class="dp${x.t?"":" pp"}"><h2>${esc(x.n)}</h2><em>${esc(OP[x.op]+" · "+x.l)}</em><em>OS ${esc(x.p)} · ${esc(x.f.join(", "))}</em>${x.co?`<div class="an"><b>Antes de responder, corrija no Fiscalize:</b>${x.co.map(c=>`<p>${esc(c)}</p>`).join("")}</div>`:""}${x.t?`<div class="tx">${esc(x.t)}</div>`:`<div class="an" style="margin-bottom:10px"><b>Primeiro lance no Fiscalize o auto de papel ${esc(x.pp.join(", "))}.</b><p>O despacho aparece aqui na atualização seguinte do site.</p></div>`}<nav>${x.t?`<button type="button" data-c="${esc(x.p)}">Copiar despacho</button>`:""}<a href="${FZ}${x.p.slice(-7)}/detalhe" target="_blank" rel="noopener">Abrir a OS no Fiscalize ↗</a></nav></div>`}
+function card(x){return `<div class="dp${x.t?"":" pp"}"><h2>${esc(x.n)}</h2><em>${esc(OP[x.op]+" · "+x.l)}</em><em>OS ${esc(x.p)}</em><em>${x.eq?"Fiscais da demanda (assinaturas do auto não identificadas)":x.f.length>1?"Assinaram o auto":"Assinou o auto"}: <b>${esc(x.f.join(", "))}</b>${x.ac?" · Associou à demanda: <b>"+esc(x.ac.join(", "))+"</b>":""}</em>${x.co?`<div class="an"><b>Antes de responder, corrija no Fiscalize:</b>${x.co.map(c=>`<p>${esc(c)}</p>`).join("")}</div>`:""}${x.t?`<p class="sg">Sugestão de despacho (não é o do Fiscalize)</p><div class="tx">${esc(x.t)}</div>`:`<div class="an" style="margin-bottom:10px"><b>Primeiro lance no Fiscalize o auto de papel ${esc(x.pp.join(", "))}.</b><p>A sugestão aparece aqui na atualização seguinte do site.</p></div>`}<nav>${x.t?`<button type="button" data-c="${esc(x.p)}">Copiar sugestão</button>`:""}<a href="${FZ}${x.p.slice(-7)}/detalhe" target="_blank" rel="noopener">Abrir a OS no Fiscalize ↗</a></nav></div>`}
 function render(){const N=[...new Set(D.L.flatMap(x=>x.f))].sort((a,b)=>a.localeCompare(b,"pt"));if(fi!=="*"&&!N.includes(fi))fi="*";
  $("ff").innerHTML=[["*","Todos"],...N.map(n=>[n,n])].map(([k,n])=>`<button type="button" role="radio" aria-checked="${k===fi}" data-f="${esc(k)}">${esc(n)}</button>`).join("");
  const L=os?D.L.filter(x=>x.p===os):D.L.filter(x=>fi==="*"||x.f.includes(fi));
- $("ct").innerHTML=os?(L.length?'Mostrando uma demanda. ':'Esta demanda não tem despacho pronto. ')+'<a href="despachos.html">Ver todas</a>':L.length===1?"1 demanda":L.length+" demandas";
- $("ls").innerHTML=L.map(card).join("")||(os?"":'<p class="av">Nenhum despacho no momento.</p>')}
-async function tryPw(p){D=await BM.open(DP,await BM.key(p,DP.s,DP.n));$("lockwrap").remove();$("docs").hidden=false;
- $("obs").textContent="Situação das demandas lida no Fiscalize em "+D.dt+": se você já respondeu depois disso, desconsidere. Só aparecem demandas com auto já lavrado. O texto usa apenas os dados do auto; confira antes de colar.";render();return true}
+ $("ct").innerHTML=os?(L.length?'Mostrando uma demanda. ':'Esta demanda não tem sugestão de despacho. ')+'<a href="despachos.html">Ver todas</a>':L.length===1?"1 demanda":L.length+" demandas";
+ $("ls").innerHTML=L.map(card).join("")||(os?"":'<p class="av">Nenhuma sugestão no momento.</p>')}
+const o=await HUBOV();if(!o||!o.dsp){$("restr").hidden=false;return}
+D=o.dsp;$("docs").hidden=false;
+ $("obs").textContent="Situação das demandas lida no Fiscalize em "+D.dt+". Só aparecem demandas com auto já lavrado. O texto usa apenas os dados do auto; confira antes de colar.";render();
 $("sair").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){fi=b.dataset.f;os="";try{localStorage.setItem("bm-desp-f",fi)}catch(_){}render()}
  else if(b.dataset.c){const x=D.L.find(y=>y.p===b.dataset.c);let ok=false;try{await navigator.clipboard.writeText(x.t);ok=true}catch(_){}
   if(!ok){const r=document.createRange();r.selectNodeContents(b.closest(".dp").querySelector(".tx"));const s=getSelection();s.removeAllRanges();s.addRange(r)}
-  b.classList.toggle("ok",ok);b.textContent=ok?"✓ Copiado. Confira e cole":"Texto selecionado: toque em copiar";setTimeout(()=>{b.classList.remove("ok");b.textContent="Copiar despacho"},3500)}});
-const s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
-BM.wire(tryPw);
+  b.classList.toggle("ok",ok);b.textContent=ok?"✓ Copiado. Confira e cole":"Texto selecionado: toque em copiar";setTimeout(()=>{b.classList.remove("ok");b.textContent="Copiar sugestão"},3500)}});
 })();
 </script>
 <style>body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
@@ -118,8 +107,8 @@ BM.wire(tryPw);
 @media (min-width:620px){.bs{align-items:center}.bs>div{border-radius:22px}.bs nav{grid-template-columns:1fr 1fr 1fr}}
 @media print{.bn,.bs{display:none!important}}</style>
 <nav class="bn" id="bn" aria-label="Navegação do site"><button type="button" id="bnv" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><button type="button" id="bnm" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Módulos</button><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>Início</a></nav>
-<script>(function(){var M=[['pesquisa','🔎','Pesquisa','#3a3fb5'],['despachos','📝','Despachos prontos','#17663a'],['polo-artesanal','🧺','Polo Artesanal','#d9532f'],['permissionario-legal','📄','Permissionário Legal','#0b8f84'],['check-in-seguro','🏨','Check-in Seguro','#7b6cf6'],['ordenamento-orla','🌴','Ordenamento da Orla','#2e86de'],['artigos','⚖️','Roteiro do ambulante','#0f5c52'],['documentos','📁','Documentos','#b98900']],
- S=[['demandas','📋','Demandas','#c2410c'],['pendencias','🔒','Pendências e erros','#c62828'],['painel','📊','Painel','#0b6f66']],E=[['emproducao','🛠️','Em produção','#3a3fb5']];
+<script>(function(){var M=[['pesquisa','🔎','Pesquisa','#3a3fb5'],['polo-artesanal','🧺','Polo Artesanal','#d9532f'],['permissionario-legal','📄','Permissionário Legal','#0b8f84'],['check-in-seguro','🏨','Check-in Seguro','#7b6cf6'],['ordenamento-orla','🌴','Ordenamento da Orla','#2e86de'],['artigos','⚖️','Roteiro do ambulante','#0f5c52'],['documentos','📁','Documentos','#b98900']],
+ S=[['demandas','📋','Demandas','#c2410c'],['despachos','📝','Sugestões de despacho','#17663a'],['pendencias','🔒','Pendências e erros','#c62828'],['painel','📊','Painel','#0b6f66']],E=[['emproducao','🛠️','Em produção','#3a3fb5']];
  var aqui=location.pathname.split('/').pop().replace('.html',''),v=document.getElementById('bnv'),m=document.getElementById('bnm'),bn=document.getElementById('bn'),bs=null;
  /* Voltar: só acende quando a página anterior é do próprio site */
  function pode(){try{if(window.navigation&&navigation.currentEntry)return navigation.currentEntry.index>0}catch(e){}return history.length>1&&document.referrer.indexOf(location.origin+location.pathname.replace(/[^/]*$/,''))===0}
