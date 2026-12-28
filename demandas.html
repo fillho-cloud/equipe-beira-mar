@@ -80,7 +80,7 @@ details[open]>:not(summary){animation:bmAbre .2s ease-out}
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=ac711970"></script>
+<script src="assets/gw.js?v=4f7c9bd1"></script>
 <script src="assets/hubauth.js?v=323916e6"></script>
 <script>document.getElementById("sair").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});</script>
 <script>
@@ -101,7 +101,8 @@ function card(x){const l=[];
  if(x.g==="r")l.push(`<span class="mt">${esc(x.s)}</span> · respondida por ${esc(x.por)} em ${d10(x.r)} (${ha(x.r)})`);
  if(x.g==="r"&&x.au&&x.au.length){const mm=/^n/i.test(x.s);l.push(`${mm?'<span class="mt">':""}${x.au.length>1?"Autos associados":"Auto associado"}: ${x.au.map(a=>esc(a.n)+(a.dt?` (${esc(a.dt)}${ms(a.dt)<ms(x.c)-864e5?", anterior à criação desta OS":""})`:"")).join(", ")}${mm?"</span>":""}`)}
  if(x.cf==="b")l.push('<span class="mt">Nenhum auto associado no Fiscalize</span>');
- if(x.g!=="c"&&x.fis&&x.fis.length)l.push(`Fiscais${x.eq?" ("+esc(x.eq)+")":""}: ${esc(x.fis.join(", "))}`);
+ if(x.fa)l.push(`${x.ft==="auto"?(x.fa.length>1?"Fiscais que lavraram o auto":"Fiscal que lavrou o auto"):"Quem associou o auto"}${x.eq?" ("+esc(x.eq)+")":""}: <b>${esc(x.fa.join(", "))}</b>`);
+ else if(x.g!=="c"&&x.fis&&x.fis.length)l.push(`Fiscais${x.eq?" ("+esc(x.eq)+")":""}: ${esc(x.fis.join(", "))}`);
  return `<div class="dm"><b class="n">${esc(x.n)}</b><em>${esc([OP[x.op],x.l].join(" · "))}</em>${l.join("<br>")}<nav><a href="${FZ}${x.p.slice(-7)}/detalhe" target="_blank" rel="noopener">OS ${esc(x.p)} ↗</a><a href="${esc(x.u)}">Ver no site</a></nav></div>`}
 function lista(k,B){return B.filter(x=>eh(x,k)).sort((a,b)=>k==="c"?b.p.localeCompare(a.p):ms(a.dv||a.r||a.c)-ms(b.dv||b.r||b.c)||a.p.localeCompare(b.p))}
 function render(){const B=base();
@@ -113,7 +114,7 @@ function render(){const B=base();
  $("ls").innerHTML=ks.map(k=>{const L=lista(k,B);if(!L.length)return fg?`<p class="av">Nenhuma demanda nesta situação${fe!=="*"&&k==="c"?". Nas concluídas, o site não guarda a equipe":""}.</p>`:"";const X=k==="c"?L.slice(0,lim):fg?L:L.slice(0,4);return `<section class="gr" style="--c:${GG[k][2]}"><h2>${GG[k][0]}: ${L.length}</h2><p>${GG[k][1]}</p>${X.map(card).join("")}${X.length<L.length?!fg?`<button type="button" class="dmm" data-g="${k}" data-v="1">Ver as ${L.length} demandas</button>`:`<button type="button" class="dmm lmais" id="lmais">Mostrar mais ${Math.min(40,L.length-X.length)} de ${L.length-X.length}</button>`:""}</section>`}).join("");
  $("cp").textContent=RC();$("cp").hidden=!(fg[0]==="x"?B.some(x=>eh(x,fg)):B.some(x=>x.g==="d"||x.g==="s"))}
 function RC(){return fg[0]==="x"?"Copiar esta lista para o WhatsApp":"Copiar a cobrança para o WhatsApp"}
-function texto(){const B=base(),o=[];if(fg[0]==="x"){const L=lista(fg,B);return `*${GG[fg][0]} (${L.length})*\n\n`+L.map(x=>`- OS ${x.p}, ${x.n}, ${x.l}: respondida por ${x.por} em ${d10(x.r)}${x.au&&x.au.length?". Auto: "+x.au.map(a=>a.n).join(", "):""}`).join("\n")+`\n\nConferir se a resposta está certa. Situação lida no Fiscalize em ${o_dt}.`}for(const k of ["d","s"]){const L=lista(k,B);if(!L.length)continue;o.push(`*${G[k][0]} (${L.length})*`);for(const eq of ["AN","GC","AN e GC",""]){const M=L.filter(x=>(x.eq||"")===eq);if(!M.length)continue;o.push(eq?`Equipe ${eq}:`:"Sem equipe registrada:");M.forEach(x=>o.push(`- OS ${x.p}, ${x.n}, ${x.l}: ${k==="d"?"devolvida em "+d10(x.dv):"aberta em "+d10(x.c)}`))}o.push("")}
+function texto(){const B=base(),o=[];if(fg[0]==="x"){const L=lista(fg,B);return `*${GG[fg][0]} (${L.length})*\n\n`+L.map(x=>`- OS ${x.p}, ${x.n}, ${x.l}: respondida por ${x.por} em ${d10(x.r)}${x.au&&x.au.length?". Auto: "+x.au.map(a=>a.n).join(", "):""}`).join("\n")+`\n\nConferir se a resposta está certa. Situação lida no Fiscalize em ${o_dt}.`}for(const k of ["d","s"]){const L=lista(k,B);if(!L.length)continue;o.push(`*${G[k][0]} (${L.length})*`);for(const eq of ["AN","GC","AN e GC",""]){const M=L.filter(x=>(x.eq||"")===eq);if(!M.length)continue;o.push(eq?`Equipe ${eq}:`:"Sem equipe registrada:");M.forEach(x=>o.push(`- OS ${x.p}, ${x.n}, ${x.l}: ${k==="d"?"devolvida em "+d10(x.dv):"aberta em "+d10(x.c)}${x.fa?" ("+x.fa.join(", ")+")":""}`))}o.push("")}
  return "Demandas para responder no Fiscalize\n\n"+o.join("\n").trim()+`\n\nSituação lida no Fiscalize em ${o_dt}.`}
 const o_dt=o.dm.dt;
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
