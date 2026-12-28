@@ -17,6 +17,8 @@
 <style>[hidden]{display:none!important}.restr{max-width:520px;margin:60px auto;padding:24px;background:#fff;border-radius:18px;border:2px solid #d6d9ef;text-align:center}.restr h1{font-size:26px;margin:0 0 8px}.restr a{color:#1d3bb8;font-weight:700}
 .gtag{display:inline-block;background:#1b5e20;color:#fff;font:700 13px system-ui;padding:8px 12px;border-radius:999px;margin-top:8px}
 .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tot button{border:2px solid var(--c);border-top-width:7px;border-radius:14px;background:#fff;padding:10px 12px;text-align:center;cursor:pointer;color:#1c1e3a;font:800 15px/1.25 Figtree,system-ui,sans-serif}.tot b{display:block;font-size:26px;line-height:1.15;color:var(--c);margin-top:2px}.tot button[aria-checked=true]{background:var(--c);color:#fff}.tot button[aria-checked=true] b{color:#fff}
+.tot small{display:block;font:500 13px/1.35 Figtree,system-ui,sans-serif;color:#4a4f6a;margin-top:4px}.tot button[aria-checked=true] small{color:#fff}
+.gl{background:#fff;border:2px solid #9aa0cc;border-radius:14px;padding:0 14px}.gl>summary{cursor:pointer;padding:12px 0;font:800 16px/1.3 Figtree,system-ui,sans-serif;color:#1d3bb8}.gl dl{margin:0 0 6px}.gl dt{font:800 15px/1.3 Figtree,system-ui,sans-serif;color:#1c1e3a;border-left:6px solid var(--c);padding-left:10px}.gl dd{margin:2px 0 12px;padding-left:16px;font-size:14.5px;line-height:1.45;color:#3a3d55}
 .fl{display:flex;flex-wrap:wrap;gap:8px}.fl button{border:2px solid #c9cfee;background:#fff;color:#1c1e3a;border-radius:999px;padding:9px 13px;font:700 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;min-height:40px}.fl button[aria-checked=true]{background:#3a3fb5;border-color:#3a3fb5;color:#fff}
 .gr{background:#fff;border:2px solid var(--c);border-top-width:7px;border-radius:16px;padding:14px}.gr h2{margin:0 0 4px;font:800 19px/1.25 Figtree,system-ui,sans-serif;color:var(--c)}.gr>p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#4a4f6a}
 .dm{border:2px solid #d6d9ef;border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;margin:0 0 10px;font:500 14.5px/1.45 Figtree,system-ui,sans-serif;color:#1c1e3a}.dm b.n{display:block;font:800 16px/1.25 Figtree,system-ui,sans-serif}.dm em{display:block;font-style:normal;font-size:14px;color:#4a4f6a}.dm .mt{color:var(--c);font-weight:700}.dm nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.dm nav a{border:2px solid #c9cfee;border-radius:999px;padding:7px 12px;font:700 14px/1.2 Figtree,system-ui,sans-serif;color:#1d3bb8;text-decoration:none}
@@ -28,6 +30,14 @@
   <header class="dhead"><div class="in"><span class="eyebrow">Equipe Beira Mar</span><h1>Demandas</h1><p>Quais demandas das três operações os fiscais já responderam no Fiscalize e quais ainda faltam.</p><span class="gtag">🔓 Gestão</span></div></header>
   <div class="wrap wz">
     <div class="tot" id="tot" role="radiogroup" aria-label="Filtrar por situação"></div>
+    <details class="gl"><summary>O que significa cada situação no Fiscalize</summary><dl>
+      <dt style="--c:#8a6100">Em fiscalização · Em Fiscalização O.S. Direta</dt><dd>A demanda está com os fiscais e ainda não foi respondida. "O.S. Direta" é a que foi criada já em nome dos fiscais. Mesmo com o auto lavrado, ela só sai daqui quando o fiscal registra a resposta.</dd>
+      <dt style="--c:#b3261e">Em fiscalização, depois de "Retornado para o fiscal"</dt><dd>O fiscal respondeu, mas a demanda foi devolvida para corrigir algo. O Fiscalize volta a mostrar "Em fiscalização"; a devolução e o motivo só aparecem no histórico. Aqui ela fica em "Devolvidas para correção".</dd>
+      <dt style="--c:#6a3fc0">Em fiscalização, com nota da DIOP</dt><dd>Nova vistoria pedida depois que a anterior foi concluída, com prazo de 1 mês, para verificar se a licença foi emitida. Aqui ela fica em "Retorno em 1 mês".</dd>
+      <dt style="--c:#1d5fa8">Constatada</dt><dd>O fiscal foi ao local, respondeu e registrou que encontrou a irregularidade. Falta a gerência concluir.</dd>
+      <dt style="--c:#1d5fa8">Não constatada</dt><dd>O fiscal respondeu e registrou que não encontrou a irregularidade; numa vistoria de retorno, que ela foi sanada. Falta a gerência concluir.</dd>
+      <dt style="--c:#17663a">Concluída</dt><dd>A gerência encerrou a demanda. O auto ligado a ela segue o próprio andamento (prazo, defesa, julgamento).</dd>
+    </dl></details>
     <div class="fl" id="fo" role="radiogroup" aria-label="Filtrar por operação"></div>
     <div class="fl" id="fe" role="radiogroup" aria-label="Filtrar por equipe"></div>
     <div><button type="button" class="cp" id="cp">Copiar a cobrança para o WhatsApp</button></div>
@@ -36,7 +46,7 @@
     <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
   </div>
 </div>
-<script src="assets/gw.js?v=e6fc0f38"></script>
+<script src="assets/gw.js?v=72b2fdc2"></script>
 <script src="assets/hubauth.js?v=6e9b5158"></script>
 <script>document.getElementById("sair").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});</script>
 <script>
@@ -45,7 +55,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"
 const o=await HUBOV();if(!o||!o.dm){$("restr").hidden=false;return}
 $("docs").hidden=false;
 const D=o.dm.L,OP={perm:"Permissionário Legal",polo:"Polo Artesanal",chk:"Check-in Seguro"},FZ="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/";
-const G={d:["Devolvidas para correção","O fiscal respondeu, mas a demanda voltou para ele. Falta corrigir e responder de novo.","#b3261e"],s:["Sem resposta","O fiscal ainda não registrou a resposta no Fiscalize.","#8a6100"],p:["Retorno em 1 mês","Novas vistorias pedidas em dezembro pela DIOP, para verificar se a licença foi emitida.","#6a3fc0"],r:["Respondidas","O fiscal já respondeu. Falta a gerência concluir.","#1d5fa8"],c:["Concluídas","Encerradas no Fiscalize.","#17663a"]};
+const G={d:["Devolvidas para correção","O fiscal respondeu, mas a demanda voltou para ele. Falta corrigir e responder de novo.","#b3261e","Voltaram para o fiscal corrigir"],s:["Sem resposta","O fiscal ainda não registrou a resposta no Fiscalize.","#8a6100","Ainda com o fiscal"],p:["Retorno em 1 mês","Novas vistorias pedidas em dezembro pela DIOP, para verificar se a licença foi emitida.","#6a3fc0","Nova vistoria, pedida pela DIOP"],r:["Respondidas","O fiscal já respondeu. Falta a gerência concluir.","#1d5fa8","Com a gerência, para concluir"],c:["Concluídas","Encerradas no Fiscalize.","#17663a","Encerradas pela gerência"]};
 let fg="",fo="*",fe="*",lim=30;
 const h=new Date(),H=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate()),ms=s=>{const m=String(s||"").match(/(\d\d)\/(\d\d)\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):0},ha=s=>{const n=Math.round((H-ms(s))/864e5);return n<=0?"hoje":n===1?"há 1 dia":`há ${n} dias`},d10=s=>String(s||"").slice(0,10);
 const base=()=>D.filter(x=>(fo==="*"||x.op===fo)&&(fe==="*"||x.g==="c"&&false||String(x.eq||"").includes(fe)));
@@ -58,7 +68,7 @@ function card(x){const l=[];
  return `<div class="dm"><b class="n">${esc(x.n)}</b><em>${esc([OP[x.op],x.l].join(" · "))}</em>${l.join("<br>")}<nav><a href="${FZ}${x.p.slice(-7)}/detalhe" target="_blank" rel="noopener">OS ${esc(x.p)} ↗</a><a href="${esc(x.u)}">Ver no site</a></nav></div>`}
 function lista(k,B){return B.filter(x=>x.g===k).sort((a,b)=>k==="c"?b.p.localeCompare(a.p):ms(a.dv||a.r||a.c)-ms(b.dv||b.r||b.c)||a.p.localeCompare(b.p))}
 function render(){const B=base();
- $("tot").innerHTML=Object.entries(G).map(([k,g])=>`<button type="button" role="radio" aria-checked="${fg===k}" data-g="${k}" style="--c:${g[2]}">${g[0]}<b>${B.filter(x=>x.g===k).length}</b></button>`).join("");
+ $("tot").innerHTML=Object.entries(G).map(([k,g])=>`<button type="button" role="radio" aria-checked="${fg===k}" data-g="${k}" style="--c:${g[2]}">${g[0]}<b>${B.filter(x=>x.g===k).length}</b><small>${g[3]}</small></button>`).join("");
  const bt=(v,at,L)=>L.map(([k,n])=>`<button type="button" role="radio" aria-checked="${k===v}" data-${at}="${k}">${n}</button>`).join("");
  $("fo").innerHTML=bt(fo,"o",[["*","Todas as operações"],...Object.entries(OP)]);$("fe").innerHTML=bt(fe,"e",[["*","Todas as equipes"],["AN","Equipe AN"],["GC","Equipe GC"]]);
  const ks=fg?[fg]:["d","s","p","r"];
