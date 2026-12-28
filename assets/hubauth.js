@@ -45,8 +45,6 @@ window.HUBFULL=async function(mod,p){var o=await HUBOV();if(!o)return p;try{
 /* CPF mascarado (***xxxxxx**): acha pelo CPF completo ou pelos números do meio */
 window.HUBCPF=function(d,q){d=String(d||'');if(!q)return false;if(d.indexOf(q)>=0)return true;return q.length===11&&d.charAt(0)==='*'&&d.slice(3,9)===q.slice(3,9)};
 })();
-/* casinha: some ao descer a página e volta ao subir, para não cobrir botões (26/12/2026) */
-(function(){var y=0;addEventListener('scroll',function(){var h=document.querySelector('.hubback'),n=scrollY;if(!h)return;if(Math.abs(n-y)<6)return;var fim=innerHeight+n>document.documentElement.scrollHeight-60;h.classList.toggle('hbx',n>y&&n>60&&!fim);y=n},{passive:true})})();
 /* uso sem internet: sw.js guarda no aparelho as páginas (cifradas, como no site). Aviso quando a rede não responde */
 (function(){if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
