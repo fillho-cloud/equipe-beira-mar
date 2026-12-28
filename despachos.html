@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3a3fb5"><meta name="color-scheme" content="light only">
+<title>Despachos prontos · Equipe Beira Mar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css?v=477a67ae">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style id="transfix">@view-transition{navigation:auto}
+details.fzbar:not([open]){view-transition-name:fzbar}.bn{view-transition-name:bmnav}
+::view-transition-old(root){animation:.16s ease-in both bmSai}::view-transition-new(root){animation:.26s ease-out both bmVem}
+html:active-view-transition-type(volta)::view-transition-old(root){animation-name:bmSaiV}html:active-view-transition-type(volta)::view-transition-new(root){animation-name:bmVemV}
+@keyframes bmSai{to{opacity:0;transform:translateX(-24px)}}@keyframes bmVem{from{opacity:0;transform:translateX(40px)}}@keyframes bmSaiV{to{opacity:0;transform:translateX(40px)}}@keyframes bmVemV{from{opacity:0;transform:translateX(-24px)}}
+@keyframes bmAbre{from{opacity:0}}@keyframes bmGira{to{transform:rotate(1turn)}}
+html.abrindo #lockwrap,html.abrindo #gate,html.abrindo #lock,html.abrindo #login{visibility:hidden!important}
+html.abrindo::after{content:"";position:fixed;left:50%;top:42%;width:34px;height:34px;margin:-17px;border:4px solid #c9cfee;border-top-color:#3a3fb5;border-radius:50%;z-index:90;animation:bmGira .8s linear infinite,bmAbre .2s .35s both}
+html.aberta #docs,html.aberta #app,html.aberta #mods,html.aberta main{animation:bmAbre .22s ease-out}
+details[open]>:not(summary){animation:bmAbre .2s ease-out}
+@supports not (view-transition-name:none){body{animation:bmAbre .22s ease-out}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.bn,.bs,.bs>div{transition:none!important}html.abrindo::after{animation:none!important}}</style>
+<script>(function(){var R=document.documentElement,pw=null;try{pw=localStorage.getItem('bm-hub-pw')||sessionStorage.getItem('bm-hub-pw')}catch(e){}
+ /* direção: voltar no histórico ou ir ao início anda para trás; o resto, para a frente */
+ function dir(a){if(!a)return 'ida';try{if(a.navigationType==='traverse')return a.entry.index<a.from.index?'volta':'ida';return /\/(index\.html)?([?#]|$)/.test(a.entry.url)?'volta':'ida'}catch(e){return 'ida'}}
+ addEventListener('pageswap',function(e){if(e.viewTransition&&e.viewTransition.types)e.viewTransition.types.add(dir(e.activation))});
+ addEventListener('pagereveal',function(e){if(e.viewTransition&&e.viewTransition.types&&window.navigation)e.viewTransition.types.add(dir(navigation.activation))});
+ /* troca de tela dentro da própria página, com a mesma transição */
+ window.BMT=function(f,v){if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();try{document.startViewTransition({update:f,types:[v?'volta':'ida']})}catch(e){f()}};
+ /* guarda a busca e a posição da página, para o Voltar cair no mesmo lugar */
+ var K='bm-tela:'+location.pathname+location.search;function campo(){return document.querySelector('input[type=search],input#q')}
+ addEventListener('pagehide',function(){try{var c=campo();sessionStorage.setItem(K,JSON.stringify({q:c?c.value:'',y:Math.round(scrollY)}))}catch(e){}});
+ function volta(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;try{var d=JSON.parse(sessionStorage.getItem(K)||'null');if(!d)return;var c=campo();if(c&&d.q&&c.value!==d.q){c.value=d.q}if(c&&d.q)c.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(function(){scrollTo(0,d.y)},80)}catch(e){}}
+ function vis(s){var e=document.querySelector(s);return e&&!e.hidden&&!e.classList.contains('hidden')}
+ function pronta(){if(document.querySelector('#lockwrap,#gate,#lock')||vis('#login'))return false;var d=document.querySelector('#docs'),r=document.querySelector('#restr'),a=document.querySelector('#app');if(d)return vis('#docs')||(r&&!r.hidden);return a?vis('#app'):true}
+ if(pw)R.classList.add('abrindo');
+ function fim(ok){R.classList.remove('abrindo');if(ok){R.classList.add('aberta');volta();setTimeout(function(){R.classList.remove('aberta')},400)}}
+ document.addEventListener('DOMContentLoaded',function(){if(pronta())return fim(true);var t,o=new MutationObserver(function(){if(pronta()){o.disconnect();clearTimeout(t);fim(true)}else{var p=null;try{p=localStorage.getItem('bm-hub-pw')||sessionStorage.getItem('bm-hub-pw')}catch(e){}if(!p)R.classList.remove('abrindo')}});o.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+  /* senha lembrada que não serve mais: mostra a tela de senha */
+  t=setTimeout(function(){R.classList.remove('abrindo')},9000);var i=setInterval(function(){if(!R.classList.contains('abrindo'))return clearInterval(i);var p=null;try{p=localStorage.getItem('bm-hub-pw')||sessionStorage.getItem('bm-hub-pw')}catch(e){}if(!p){R.classList.remove('abrindo');clearInterval(i)}},200)});
+})();</script>
+</head>
+<body>
+<style>details.fzbar{margin:0;padding:0 16px;background:#fff7e0;border-bottom:3px solid #f5b400;color:#3b2f00;font:500 14.5px/1.4 system-ui,sans-serif}.fzbar summary{cursor:pointer;min-height:40px!important;display:flex;align-items:center;gap:6px;list-style:none;white-space:nowrap;overflow:hidden}.fzbar summary::-webkit-details-marker{display:none}.fzbar summary::after{content:"▾";margin-left:auto;font-size:16px}.fzbar[open] summary::after{content:"▴"}.fzbar b{font-weight:800}.fzbar p{margin:0 0 6px}.fzbar a{display:inline-block;color:#1d3bb8;font-weight:800;text-decoration:underline;padding:4px 0 10px}.fzbar small{display:block;font-size:13px;color:#5a4a00}</style><details class="fzbar"><summary><span>⚠️ <b>Fonte oficial: Fiscalize</b> · 28/12/2026</span></summary><p>Antes de qualquer decisão importante, confira no Fiscalize.</p><small>Última consulta deste módulo ao Fiscalize: 28/12/2026 (demandas: 28/12/2026).</small><a href="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/" target="_blank" rel="noopener">Abrir o Fiscalize ↗</a></details>
+
+<div class="lockbox" id="lockwrap">
+  <h1 style="font-size:34px;color:var(--ink)">Despachos prontos</h1>
+  <form id="gate" class="gate" autocomplete="off">
+    <label for="pw">Senha da equipe</label>
+    <div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Digite a senha"><button type="button" id="eye" aria-label="Mostrar senha" aria-pressed="false">👁</button></div>
+    <label class="rem"><input type="checkbox" id="rem" checked> Lembrar neste aparelho</label>
+    <button id="go" type="submit">Entrar</button>
+    <div id="msg" role="alert"></div>
+  </form>
+</div>
+<style>[hidden]{display:none!important}
+.fl{display:flex;flex-wrap:wrap;gap:8px}.fl button{border:2px solid #c9cfee;background:#fff;color:#1c1e3a;border-radius:999px;padding:9px 14px;font:700 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;min-height:44px}.fl button[aria-checked=true]{background:#3a3fb5;border-color:#3a3fb5;color:#fff}
+.lb{margin:0 0 6px;font:800 16px/1.3 Figtree,system-ui,sans-serif;color:#1c1e3a}
+.cm{background:#eef0fb;border-radius:14px;padding:12px 14px;margin:0;font-size:15px;line-height:1.5;color:#1c1e3a}
+.dp{background:#fff;border:2px solid #17663a;border-left-width:7px;border-radius:14px;padding:13px 14px;font:500 15px/1.45 Figtree,system-ui,sans-serif;color:#1c1e3a}.dp.pp{border-color:#8a6100}.dp h2{margin:0;font:800 17px/1.25 Figtree,system-ui,sans-serif}.dp em{display:block;font-style:normal;font-size:14px;color:#4a4f6a}
+.dp .tx{margin:10px 0;padding:11px 12px;background:#f4faf6;border:1px solid #c5e0cf;border-radius:10px;line-height:1.5;user-select:text;overflow-wrap:anywhere}
+.dp .an{margin:10px 0 0;padding:10px 12px;background:#fff7e0;border-radius:10px;font-size:14.5px}.dp .an p{margin:3px 0 0}
+.dp nav{display:flex;flex-wrap:wrap;gap:8px}.dp nav a,.dp nav button{flex:1 1 170px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font:800 15px/1.2 Figtree,system-ui,sans-serif;padding:10px 12px;cursor:pointer;text-decoration:none}.dp nav button{border:2px solid #17663a;background:#17663a;color:#fff}.dp nav button.ok{background:#fff;color:#17663a}.dp nav a{border:2px solid #9aa0cc;color:#1d3bb8;background:#fff}
+#ls{display:flex;flex-direction:column;gap:14px}.wrap.wz{gap:14px}.av{margin:0;font-size:14px;line-height:1.45;color:#4a4f6a}
+</style>
+<div id="docs" hidden>
+  <header class="dhead"><div class="in"><span class="eyebrow">Equipe Beira Mar</span><h1>Despachos prontos</h1><p>Texto para responder a demanda no Fiscalize, feito com os dados do auto.</p></div></header>
+  <div class="wrap wz">
+    <p class="cm"><b>Como usar:</b> copie o despacho, confira com o auto, abra a OS no Fiscalize, marque <b>Constatada</b> e cole o texto.</p>
+    <div><p class="lb" id="lf">Quem é você?</p><div class="fl" id="ff" role="radiogroup" aria-labelledby="lf"></div></div>
+    <p class="av" id="ct" aria-live="polite"></p>
+    <div id="ls"></div>
+    <p class="av" id="obs"></p>
+    <button class="sair" id="sair" type="button">Sair e esquecer a senha neste aparelho</button>
+  </div>
+</div>
+<script>const DP={"s": "sKVvkgeUjyebDH9YvkkDPA==", "i": "6+xSqTMWG/YuyGtn", "c": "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", "n": 310000};</script>
+<script src="assets/gw.js?v=c32cd847"></script>
+<script src="assets/hubauth.js?v=323916e6"></script>
+<script src="assets/hubcore.js?v=e049c0ec"></script>
+<script>
+(async function(){
+const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FZ="https://fiscalize.agefis.fortaleza.ce.gov.br/v2/#/demandas/",OP={perm:"Permissionário Legal",polo:"Polo Artesanal",chk:"Check-in Seguro"};
+let D,fi="*",os=(new URLSearchParams(location.search)).get("os")||"";
+try{fi=localStorage.getItem("bm-desp-f")||"*"}catch(_){}
+function card(x){return `<div class="dp${x.t?"":" pp"}"><h2>${esc(x.n)}</h2><em>${esc(OP[x.op]+" · "+x.l)}</em><em>OS ${esc(x.p)} · ${esc(x.f.join(", "))}</em>${x.co?`<div class="an"><b>Antes de responder, corrija no Fiscalize:</b>${x.co.map(c=>`<p>${esc(c)}</p>`).join("")}</div>`:""}${x.t?`<div class="tx">${esc(x.t)}</div>`:`<div class="an" style="margin-bottom:10px"><b>Primeiro lance no Fiscalize o auto de papel ${esc(x.pp.join(", "))}.</b><p>O despacho aparece aqui na atualização seguinte do site.</p></div>`}<nav>${x.t?`<button type="button" data-c="${esc(x.p)}">Copiar despacho</button>`:""}<a href="${FZ}${x.p.slice(-7)}/detalhe" target="_blank" rel="noopener">Abrir a OS no Fiscalize ↗</a></nav></div>`}
+function render(){const N=[...new Set(D.L.flatMap(x=>x.f))].sort((a,b)=>a.localeCompare(b,"pt"));if(fi!=="*"&&!N.includes(fi))fi="*";
+ $("ff").innerHTML=[["*","Todos"],...N.map(n=>[n,n])].map(([k,n])=>`<button type="button" role="radio" aria-checked="${k===fi}" data-f="${esc(k)}">${esc(n)}</button>`).join("");
+ const L=os?D.L.filter(x=>x.p===os):D.L.filter(x=>fi==="*"||x.f.includes(fi));
+ $("ct").innerHTML=os?(L.length?'Mostrando uma demanda. ':'Esta demanda não tem despacho pronto. ')+'<a href="despachos.html">Ver todas</a>':L.length===1?"1 demanda":L.length+" demandas";
+ $("ls").innerHTML=L.map(card).join("")||(os?"":'<p class="av">Nenhum despacho no momento.</p>')}
+async function tryPw(p){D=await BM.open(DP,await BM.key(p,DP.s,DP.n));$("lockwrap").remove();$("docs").hidden=false;
+ $("obs").textContent="Situação das demandas lida no Fiscalize em "+D.dt+": se você já respondeu depois disso, desconsidere. Só aparecem demandas com auto já lavrado. O texto usa apenas os dados do auto; confira antes de colar.";render();return true}
+$("sair").addEventListener("click",()=>{HUBOUT();location.replace("index.html")});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){fi=b.dataset.f;os="";try{localStorage.setItem("bm-desp-f",fi)}catch(_){}render()}
+ else if(b.dataset.c){const x=D.L.find(y=>y.p===b.dataset.c);let ok=false;try{await navigator.clipboard.writeText(x.t);ok=true}catch(_){}
+  if(!ok){const r=document.createRange();r.selectNodeContents(b.closest(".dp").querySelector(".tx"));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.classList.toggle("ok",ok);b.textContent=ok?"✓ Copiado. Confira e cole":"Texto selecionado: toque em copiar";setTimeout(()=>{b.classList.remove("ok");b.textContent="Copiar despacho"},3500)}});
+const s=HUBPW();if(s){try{await tryPw(s);return}catch(e){HUBOUT()}}
+BM.wire(tryPw);
+})();
+</script>
+<style>body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;background:#fff;border-top:2px solid #c9cfee;box-shadow:0 -6px 18px -10px rgba(20,20,80,.35);padding:4px 8px calc(4px + env(safe-area-inset-bottom));transition:transform .22s ease}
+.bn.bnx{transform:translateY(110%)}
+.bn button,.bn a{flex:1 1 0;max-width:170px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:#3a3fb5!important;font:700 13px/1.1 Figtree,system-ui,sans-serif;text-decoration:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bn svg{width:23px;height:23px}.bn button:disabled{color:#8a8fa3!important;cursor:default}.bn button:not(:disabled):active,.bn a:active{background:#e6e7fb}.bn :focus-visible{outline:3px solid #1c1e3a;outline-offset:-3px}
+@media (hover:hover){.bn button:not(:disabled):hover,.bn a:hover{background:#f0f1fd}}
+.bs{position:fixed;inset:0;z-index:80;background:rgba(18,20,60,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.bs.on{opacity:1;visibility:visible}
+.bs>div{background:#f3f4fb;width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .24s ease;box-sizing:border-box}.bs.on>div{transform:none}
+.bs header{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:0!important;background:none!important;border:0!important}.bs header b{font:800 22px/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif;color:#1c1e3a}.bs header button{border:2px solid #c9cfee;background:#fff;color:#1d3bb8;border-radius:999px;min-height:42px;padding:8px 16px;font:700 14px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.bs nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bs nav a{display:flex;align-items:center;gap:10px;min-height:58px;box-sizing:border-box;background:#fff;border:2px solid #c9cfee;border-left:7px solid var(--c);border-radius:14px;padding:8px 10px;font:700 15px/1.2 Figtree,system-ui,sans-serif;color:#1c1e3a;text-decoration:none}.bs nav a i{font-style:normal;font-size:22px;flex:none}.bs nav a small{display:block;font:500 13px/1.2 Figtree,system-ui,sans-serif;color:#4a4f6a}.bs nav a[aria-current]{background:#e6e7fb;border-color:var(--c)}
+.bs h3{grid-column:1/-1;margin:6px 0 0;font:800 14px/1.2 Figtree,system-ui,sans-serif;color:#4a4f6a}
+@media (min-width:620px){.bs{align-items:center}.bs>div{border-radius:22px}.bs nav{grid-template-columns:1fr 1fr 1fr}}
+@media print{.bn,.bs{display:none!important}}</style>
+<nav class="bn" id="bn" aria-label="Navegação do site"><button type="button" id="bnv" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><button type="button" id="bnm" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Módulos</button><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>Início</a></nav>
+<script>(function(){var M=[['pesquisa','🔎','Pesquisa','#3a3fb5'],['despachos','📝','Despachos prontos','#17663a'],['polo-artesanal','🧺','Polo Artesanal','#d9532f'],['permissionario-legal','📄','Permissionário Legal','#0b8f84'],['check-in-seguro','🏨','Check-in Seguro','#7b6cf6'],['ordenamento-orla','🌴','Ordenamento da Orla','#2e86de'],['artigos','⚖️','Roteiro do ambulante','#0f5c52'],['documentos','📁','Documentos','#b98900']],
+ S=[['demandas','📋','Demandas','#c2410c'],['pendencias','🔒','Pendências e erros','#c62828'],['painel','📊','Painel','#0b6f66']],E=[['emproducao','🛠️','Em produção','#3a3fb5']];
+ var aqui=location.pathname.split('/').pop().replace('.html',''),v=document.getElementById('bnv'),m=document.getElementById('bnm'),bn=document.getElementById('bn'),bs=null;
+ /* Voltar: só acende quando a página anterior é do próprio site */
+ function pode(){try{if(window.navigation&&navigation.currentEntry)return navigation.currentEntry.index>0}catch(e){}return history.length>1&&document.referrer.indexOf(location.origin+location.pathname.replace(/[^/]*$/,''))===0}
+ v.disabled=!pode();addEventListener('pageshow',function(){v.disabled=!pode();fecha()});v.addEventListener('click',function(){history.back()});
+ function it(x){return '<a href="'+x[0]+'.html" style="--c:'+x[3]+'"'+(x[0]===aqui?' aria-current="page"':'')+'><i aria-hidden="true">'+x[1]+'</i><span>'+x[2]+(x[0]===aqui?'<small>Você está aqui</small>':'')+'</span></a>'}
+ function fecha(){if(bs&&bs.classList.contains('on')){bs.classList.remove('on');bs.inert=true;m.focus({preventScroll:true})}}
+ function abre(){if(!bs){bs=document.createElement('div');bs.className='bs';bs.setAttribute('role','dialog');bs.setAttribute('aria-modal','true');bs.setAttribute('aria-label','Módulos');document.body.appendChild(bs);bs.addEventListener('click',function(e){if(e.target===bs||e.target.closest('[data-x]'))return fecha();var a=e.target.closest('a[aria-current]');if(a){e.preventDefault();fecha()}});document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()})}
+  var g=window.HUBG&&HUBG(),e=window.HUBE&&HUBE();bs.innerHTML='<div><header><b>Ir para</b><button type="button" data-x="1">Fechar</button></header><nav>'+M.map(it).join('')+(g||e?'<h3>Só da gestão</h3>'+(g?S.map(it).join(''):'')+(e?E.map(it).join(''):''):'')+'</nav></div>';
+  bs.inert=false;void bs.offsetWidth;bs.classList.add('on');bs.querySelector('[data-x]').focus({preventScroll:true})}
+ m.addEventListener('click',abre);
+ /* a barra some ao descer a página e volta ao subir */
+ var y=0;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<6)return;bn.classList.toggle('bnx',n>y&&n>60&&innerHeight+n<document.documentElement.scrollHeight-60);y=n},{passive:true});
+})();</script>
+<style id="stdfix">/* 11.4/11.5: rótulos e botões de documentos iguais em todos os módulos */a.fzlink,a.y26a,a.lk,.lks a,.det a.lk2{display:inline-flex!important;align-items:center;gap:4px;margin:6px 8px 0 0!important;padding:7px 12px!important;border:2px solid #c9cfee!important;border-radius:999px!important;background:#fff!important;color:#1d3bb8!important;font:700 14px/1.2 Figtree,system-ui,sans-serif!important;text-decoration:none!important;letter-spacing:0!important;text-transform:none!important;float:none!important;width:auto!important;box-shadow:none!important}a.fzlink:hover,a.y26a:hover,a.lk:hover,.lks a:hover{border-color:#1d3bb8!important}.fact .k,.rw .k,.kv dt{font:700 12px/1.3 Figtree,system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#5c6078!important}.kv dd,.rw>span:not(.k),.fact .v{color:#1b1d33}html,body{background:#f3f4fa!important}.hubback{left:auto!important;right:max(12px,env(safe-area-inset-right))!important}#logout:not(.x),#sair:not(.x){display:block!important;margin:28px auto 8px!important;width:auto!important;height:auto!important;font:700 14px/1.2 Figtree,system-ui,sans-serif!important;color:#4a4f6a!important;background:#fff!important;border:2px solid #c9cce0!important;border-radius:12px!important;padding:12px 18px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}#logout:not(.x):hover,#sair:not(.x):hover{border-color:#c62222!important;color:#c62222!important}.dhead{min-height:0!important;display:block!important;color:#1c1e3a!important;background:none!important}.dhead .art,.dhead .photo,.dhead .shade{display:none!important}.dhead .in{max-width:760px!important;padding:22px 16px 6px!important}.dhead .eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3a3fb5;margin-bottom:4px}.dhead h1{font:800 clamp(30px,6vw,46px)/1.05 "Bricolage Grotesque",Figtree,system-ui,sans-serif!important;letter-spacing:-.02em;margin:0;color:#1c1e3a!important}.dhead p{color:#5c6078!important;text-shadow:none!important;font-size:16px!important;line-height:1.45}.dhead h1,.dhead .eyebrow{text-shadow:none!important}body:not(:has(#hero)) h1:not(.x){font-size:clamp(30px,6vw,46px)!important;line-height:1.05!important}details>summary{min-height:32px}.dml{margin:14px 0 4px;border:2px solid var(--c);border-top-width:6px;border-radius:16px;background:#fff;padding:14px;color:#1c1e3a;text-align:left}.dml h3{margin:0;font:800 19px/1.25 Figtree,system-ui,sans-serif;color:#1c1e3a;text-transform:none;letter-spacing:0}.dml p{margin:3px 0 10px;font:500 14px/1.4 Figtree,system-ui,sans-serif;color:#4a4f6a}.dmi{display:flex;align-items:center;gap:10px;border:2px solid #d6d9ef;border-left:6px solid var(--c);border-radius:12px;margin:0 0 8px;padding:10px 12px}.dmi:hover{border-color:var(--c)}.dmi a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#1c1e3a}.dmi b{font:800 16px/1.25 Figtree,system-ui,sans-serif}.dmi span{font:500 14px/1.35 Figtree,system-ui,sans-serif;color:#4a4f6a}.dmi i{font:700 14px/1.3 Figtree,system-ui,sans-serif;color:#1d3bb8}.lmais{margin:14px 0 0;min-height:46px}@media(max-width:560px){.file{flex-wrap:wrap}.file .finfo{flex:1 1 calc(100% - 70px)}.file .fbtn{margin-left:58px;min-height:40px}}.dmv,.dmm{font:700 14px/1.2 Figtree,system-ui,sans-serif;color:#1c1e3a;background:#fff;border:2px solid #c9cfee;border-radius:999px;padding:9px 12px;cursor:pointer;flex:none}.dmm{display:block;width:100%;color:#1d3bb8}@media (max-width:480px){.dmi{flex-direction:column;align-items:stretch}.dmv{align-self:flex-start}}p.grp.grp,h2.sec.sec,p.sec.sec:not([style]){display:flex!important;align-items:center;gap:10px;grid-column:1/-1;margin:26px 0 10px!important;font:800 clamp(20px,5.4vw,24px)/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:#1c1e3a!important}p.grp.grp::before,h2.sec.sec::before,p.sec.sec:not([style])::before{content:"";flex:none;width:8px;height:26px;border-radius:5px;background:#3a3fb5}header p.eb{font:600 13px/1.3 Figtree,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#3a3fb5!important}</style>
+</body>
+</html>
