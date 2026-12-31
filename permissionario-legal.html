@@ -306,7 +306,7 @@ function autoHtml(a,p){
     <header><span class="anum"><small>Auto</small>${esc(fmtAuto(a.a))}</span><span class="tag k-${k}">${esc(lb)}</span></header>
     <div class="grid2">
       <div class="fact"><span class="k">Data e hora</span><span class="v strong">${esc(a.dt)} · ${esc(a.h)}</span></div>
-      <div class="fact"><span class="k">Termo</span><span class="v">${esc(a.termo==="Nenhum"?"Sem termo":a.termo)}${a.cie?` · ciência ${esc(a.cie)}`:""}</span></div>
+      <div class="fact"><span class="k">Termo lavrado</span><span class="v">${esc(a.termo==="Nenhum"||!TP(a.termo)[0]?"Sem termo":TP(a.termo)[0])}${a.cie?` · ciência ${esc(a.cie)}`:""}</span></div>${TP(a.termo)[1]?`<div class="fact"><span class="k">Penalidades previstas</span><span class="v">${esc(TP(a.termo)[1])}</span></div>`:""}
       <div class="fact wide"><span class="k">Local · Trecho ${esc(a.tr.padStart(2,"0"))}</span><span class="v">${esc(a.loc)} — ${esc(a.bai)}</span></div>
       ${extra.map(x=>`<div class="fact"><span class="k">${x[0]}</span><span class="v">${esc(x[1])}</span></div>`).join("")}
       <div class="fact wide"><span class="k">Descrição</span><p class="desc">${esc(a.desc)}</p></div>
@@ -321,6 +321,7 @@ function autoHtml(a,p){
     ${histHtml(a)}
   </article>`;
 }
+const TP=t=>{const P=String(t||"").split(/;\s*|(?<=Advertência) e (?=multa)/).filter(Boolean),T=P.filter(s=>/advert|^nenhum|^não inf/i.test(s));return[T.join(" · "),P.filter(s=>!T.includes(s)).join("; ")]}; /* termo lavrado × penalidades previstas (30/12/2026) */
 function cardHtml(p){
   const {pv,nx}=neighbors(p);
   const outras=new Set();p.A.forEach(a=>{a.ant.forEach(x=>outras.add(x[0]));a.pos.forEach(x=>outras.add(x[0]))});
